@@ -2,7 +2,7 @@
 title: "Parrainage Trade Republic : 50€ en actions offerts pour démarrer !"
 slug: parrainage-trade-republic-50-euros
 date: 2026-06-15 21:44:18+02:00
-updated: 2026-12-01T13:40:36
+updated: 2026-12-01T13:43:08
 categorie: Bons plans & Parrainage
 categories:
 - Bons plans & Parrainage
@@ -21,9 +21,9 @@ link_anchors:
 - text: parrainage trade republic 50€
   max: 5
 cta_enabled: true
-cta_text: Parrainage Trade Republic 100€
+cta_text: "Parrainage Trade Republic jusqu'à 500€"
 cta_color: "#0f1a2d"
-cta_link: https://refnocode.trade.re/vv8fp9xz
+cta_link: https://clikme.xyz/TradeRepublic
 cta_button: En profiter
 cta_btn_color: "#ff8181"
 ---
