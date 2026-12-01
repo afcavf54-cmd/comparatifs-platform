@@ -2,7 +2,7 @@
 title: "Parrainage Trade Republic : 50€ en actions offerts pour démarrer !"
 slug: parrainage-trade-republic-50-euros
 date: 2026-06-15 21:44:18+02:00
-updated: 2026-12-01T13:33:04
+updated: 2026-12-01T13:40:36
 categorie: Bons plans & Parrainage
 categories:
 - Bons plans & Parrainage
@@ -30,7 +30,7 @@ cta_btn_color: "#ff8181"
 
 <p><strong>Vous cherchez le parrainage Trade Republic à 100 € ?</strong> Les conditions générales du programme prévoient une récompense de <strong>5 € à 200 €</strong> sous forme d’action ou d’ETF pour les nouveaux clients éligibles. Les 100 € sont donc possibles, et le tirage au sort détermine le montant reçu.</p>
 
-<p><a href="URL_PARRAINAGE" target="_blank" rel="nofollow sponsored"><strong>👉 J’ouvre mon compte Trade Republic avec l’offre de parrainage</strong></a></p>
+<p><a href="https://clikme.xyz/TradeRepublic" target="_blank" rel="noopener noreferrer nofollow"><strong>👉 J’ouvre mon compte Trade Republic avec l’offre de parrainage</strong></a></p>
 
 <h2>Le parrainage Trade Republic, comment ça marche vraiment ?</h2>
 
