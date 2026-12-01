@@ -2,7 +2,7 @@
 title: Comment se conformer à la réforme de la facturation électronique ?
 slug: comment-se-conformer-a-la-reforme-de-la-facturation-electronique
 date: 2026-11-27 12:40:42+02:00
-updated: 2026-12-01T09:40:12
+updated: 2026-12-01T09:40:21
 categorie: Finance & Comptabilité
 categories:
 - Finance & Comptabilité
