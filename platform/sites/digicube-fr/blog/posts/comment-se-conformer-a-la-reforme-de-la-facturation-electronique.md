@@ -2,13 +2,13 @@
 title: Comment se conformer à la réforme de la facturation électronique ?
 slug: comment-se-conformer-a-la-reforme-de-la-facturation-electronique
 date: 2026-11-27 12:40:42+02:00
-updated: 2026-11-27T12:40:42
+updated: 2026-12-01T09:40:12
 categorie: Finance & Comptabilité
 categories:
 - Finance & Comptabilité
 meta_title: Tout savoir sur la facturation électronique pour les entreprises
 meta_description: "Réforme de la facturation électronique : ce que chaque dirigeant de TPE ou PME doit savoir pour se conformer aux nouvelles obligations B2B avant les échéances."
-featured_image: ""
+featured_image: /blog/comment-se-conformer-a-la-reforme-de-la-facturation-electronique/featured-4532.jpg
 status: draft
 min_words: 1200
 show_toc: true
@@ -149,3 +149,4 @@ show_toc: true
 <p>Et j'aurais mieux documenté notre ancienne organisation avant de migrer. En partant trop vite, on a perdu quelques paramétrages personnalisés qu'on avait dans l'ancien outil et qu'on a dû recréer.</p>
 
 <p>La réforme de la facturation électronique n'est pas une contrainte qu'on peut ignorer indéfiniment. Mais avec la bonne approche et le bon outil, c'est aussi une vraie occasion de remettre de l'ordre dans ses process. Et franchement, depuis qu'on a migré, je ne regretterais pas de l'avoir fait, même si certains matins il y a encore des petits bugs à gérer.</p>
+
