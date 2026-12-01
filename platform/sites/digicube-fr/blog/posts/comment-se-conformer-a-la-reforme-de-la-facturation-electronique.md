@@ -2,18 +2,24 @@
 title: Comment se conformer à la réforme de la facturation électronique ?
 slug: comment-se-conformer-a-la-reforme-de-la-facturation-electronique
 date: 2026-12-01 09:47:29+02:00
-updated: 2026-12-01T09:47:29
+updated: 2026-12-01 09:47:29
 categorie: Finance & Comptabilité
 categories:
 - Finance & Comptabilité
 meta_title: Tout savoir sur la facturation électronique pour les entreprises
-meta_description: "Réforme de la facturation électronique : ce que chaque dirigeant de TPE ou PME doit savoir pour se conformer aux nouvelles obligations B2B avant les échéances."
+meta_description: 'Réforme de la facturation électronique : ce que chaque dirigeant
+  de TPE ou PME doit savoir pour se conformer aux nouvelles obligations B2B avant
+  les échéances.'
 featured_image: /blog/comment-se-conformer-a-la-reforme-de-la-facturation-electronique/featured-4532.jpg
 status: published
 min_words: 1200
 show_toc: true
+related_posts:
+- 4648-trezor-avis-est-ce-le-portefeuille-crypto-que-je-recommanderais
+- 6723-roce-comprendre-cet-indicateur-de-rentabilite-financiere
+- 5840-enerfip-investir-dans-les-energies-renouvelables-est-il-rentable-avis
+- 1498-enky-invest-avis-le-mobilier-peut-il-devenir-un-investissement-interessant
 ---
-
 <p>J'avoue que quand j'ai entendu parler de la réforme de la facturation électronique pour la première fois, j'ai vaguement écouté. On avait d'autres urgences. Et puis les dates ont bougé, les textes ont changé, et là je me suis dit qu'il fallait vraiment s'y mettre sérieusement.</p>
 
 <p>Je gère une boîte à Marseille, une centaine de salariés, et notre process de facturation était... artisanal, disons. Des PDF envoyés par mail, quelques relances à la main, un comptable qui ressaisissait tout. Ça fonctionnait, mais à quel prix en temps perdu.</p>
