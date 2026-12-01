@@ -196,6 +196,7 @@ async function gzipToBase64(str: string): Promise<string> {
 export default function ClassementsPage() {
   const { siteId } = useParams()
   const [classements, setClassements] = useState<Record<string, any>>({})
+  const prodBaselineRef = useRef<Record<string, string>>({})   // fiches marques telles que sur GitHub
   const [products, setProducts] = useState<any[]>([])
   const [selected, setSelected] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -308,6 +309,12 @@ export default function ClassementsPage() {
             if (k.startsWith('classement-prod-')) prods[k] = v
             else if (k.startsWith('classement-')) cls[k] = v
           }
+          // Version de référence de chaque fiche marque (telle que sur GitHub) :
+          // sert à repérer, à la sauvegarde, la copie réellement modifiée.
+          prodBaselineRef.current = {}
+          for (const [prodKey, prodVal] of Object.entries(prods)) {
+            prodBaselineRef.current[prodKey.replace('classement-prod-', '')] = JSON.stringify(prodVal)
+          }
           for (const [clsKey, clsVal] of Object.entries(cls)) {
             const cat_slug = clsKey.replace('classement-', '')
             for (const [prodKey, prodVal] of Object.entries(prods)) {
@@ -338,6 +345,26 @@ export default function ClassementsPage() {
     const d = await r.json()
     setMsg(d.success ? '✓ Déploiement lancé' : '✗ Erreur déploiement')
     setDeploying(false)
+  }
+
+  // Après une sauvegarde réussie : la version enregistrée devient la référence,
+  // et chaque classement reçoit la même copie de chaque fiche marque.
+  function syncSavedProds(saved: Record<string, any>) {
+    for (const [key, val] of Object.entries(saved)) {
+      prodBaselineRef.current[key.replace('classement-prod-', '')] = JSON.stringify(val)
+    }
+    setClassements(prev => {
+      const next: Record<string, any> = {}
+      for (const [k, v] of Object.entries(prev)) {
+        const c: any = { ...(v as any) }
+        for (const [key, val] of Object.entries(saved)) {
+          const f = `prod_${key.replace('classement-prod-', '')}`
+          if (f in c) c[f] = val
+        }
+        next[k] = c
+      }
+      return next
+    })
   }
 
   async function save() {
@@ -377,9 +404,13 @@ export default function ClassementsPage() {
       const extractedProds: Record<string, any> = {}
       for (const [slug, copies] of Object.entries(prodCopies)) {
         const key = `classement-prod-${slug}`
-        const original = JSON.stringify(allEditorial[key] || {})
-        const edited = copies.find(c => JSON.stringify(c) !== original)
-        extractedProds[key] = edited !== undefined ? edited : copies[0]
+        // Copie modifiée = celle qui diffère de la version chargée / dernière
+        // sauvegarde. Sinon on garde la version GitHub (jamais une copie périmée).
+        const base = prodBaselineRef.current[slug]
+        const edited = base === undefined ? copies[0] : copies.find(c => JSON.stringify(c) !== base)
+        if (edited !== undefined) extractedProds[key] = edited
+        else if (allEditorial[key] !== undefined) extractedProds[key] = allEditorial[key]
+        else extractedProds[key] = copies[0]
       }
       // Merge : existant top-level + classements nettoyés + produits extraits.
       // Les produits extraits écrasent ceux d'existant (dernière édition gagne).
@@ -412,6 +443,7 @@ export default function ClassementsPage() {
         const wd = await safeJson(wr, `POST /api/github (editorial save)`)
         if (!wd) { setMsg(`✗ Réponse invalide (status ${wr.status}, voir console)`); return }
         setMsg(wd.ok ? `✓ Tout sauvegardé (${payloadSizeMb.toFixed(2)} MB)` : `✗ ${wd.error || 'Erreur editorial'}`)
+        if (wd.ok) syncSavedProds(extractedProds)
       } else {
         // ── Chunking : split par clés, gzip chaque chunk, PUT séquentiel ─
         // Le serveur en mode 'merge' lit editorial.json, applique le chunk, PUT.
@@ -469,6 +501,7 @@ export default function ClassementsPage() {
           }
         }
         setMsg(`✓ Tout sauvegardé (${payloadSizeMb.toFixed(2)} MB en ${chunks.length} chunks)`)
+        syncSavedProds(extractedProds)
       }
     } catch (e: any) {
       console.error('[save] Exception non gérée :', e)
@@ -557,6 +590,19 @@ export default function ClassementsPage() {
   }
 
   function updateField(catKey: string, field: string, value: string) {
+    if (field.startsWith('prod_')) {
+      // Une fiche marque (prod_<slug>) est commune à tous les classements : on
+      // met à jour toutes ses copies, pour qu'aucune copie périmée ne l'écrase.
+      setClassements(prev => {
+        const next: Record<string, any> = {}
+        for (const [k, v] of Object.entries(prev)) {
+          const has = v && typeof v === 'object' && field in (v as any)
+          next[k] = (k === catKey || has) ? { ...(v as any), [field]: value } : v
+        }
+        return next
+      })
+      return
+    }
     setClassements(prev => ({ ...prev, [catKey]: { ...prev[catKey], [field]: value } }))
   }
 
