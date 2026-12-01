@@ -2,7 +2,7 @@
 title: "Parrainage Trade Republic : jusqu’à 500 euros offerts"
 slug: parrainage-trade-republic-500-euros
 date: 2026-06-15T21:44:18+02:00
-updated: 2026-12-01T13:24:32
+updated: 2026-12-01T13:40:28
 categorie: Bons plans & Parrainage
 categories:
 - Bons plans & Parrainage
@@ -30,7 +30,7 @@ cta_btn_color: "#ff8181"
 
 <p>Vous cherchez un <strong>parrainage Trade Republic à 100 € ou à 50 €</strong> ? Les conditions générales du programme prévoient une récompense tirée au sort d'une valeur de <strong>5 € à 200 €</strong> à l'attribution, sous forme d'action ou d'ETF. Les conditions de l'offre qui vous concerne s'affichent dans l'application Trade Republic.</p>
 
-<p><a href="URL_PARRAINAGE" target="_blank" rel="nofollow sponsored"><strong>👉 Voir l’offre de parrainage Trade Republic</strong></a></p>
+<p><a href="https://clikme.xyz/TradeRepublic" target="_blank" rel="noopener noreferrer nofollow"><strong>👉 Voir l’offre de parrainage Trade Republic</strong></a></p>
 
 <h2>Le parrainage Trade Republic, c'est vraiment aussi généreux que ça en a l'air ?</h2>
 
