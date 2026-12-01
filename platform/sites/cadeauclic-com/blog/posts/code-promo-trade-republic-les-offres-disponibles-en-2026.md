@@ -2,7 +2,7 @@
 title: "Code promo Trade Republic : les offres disponibles en 2026"
 slug: code-promo-trade-republic-les-offres-disponibles-en-2026
 date: 2026-09-19T07:00:00+02:00
-updated: 2026-12-01T13:40:43
+updated: 2026-12-01T13:42:51
 categorie: Bons plans & Parrainage
 categories:
 - Bons plans & Parrainage
@@ -20,6 +20,11 @@ related_posts:
 link_anchors:
 - text: utiliser un code promo Trade Republic
   max: 5
+cta_enabled: true
+cta_text: "Parrainage Trade Republic jusqu'à 500€"
+cta_color: "#0f1a2d"
+cta_link: https://clikme.xyz/TradeRepublic
+cta_btn_color: "#ff8181"
 ---
 
 <p>Tu cherches un <strong>code promo Trade Republic</strong> en 2026 ? Trade Republic prévoit bien des codes promotionnels lors de certaines campagnes, en plus du parrainage entre proches. Dans les deux cas, les conditions générales prévoient une récompense sous forme d’action ou d’ETF tiré au sort, d’une valeur de <strong>5 € à 200 €</strong> à l’attribution. Pour en profiter, il faut passer par le lien de la campagne ou par le lien personnel d’un proche dès le début de l’inscription.</p>
