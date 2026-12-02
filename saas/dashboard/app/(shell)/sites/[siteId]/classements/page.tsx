@@ -367,6 +367,62 @@ export default function ClassementsPage() {
     })
   }
 
+  // ── Positions VENDUES (sponsoring à vie) ────────────────────────────────
+  // Stockées par classement : classement-<cat>.sponsored_positions[slug] =
+  // { position, contact, prix, date }. Le générateur place la marque à cette
+  // position exacte, quoi qu'il arrive au reste du classement.
+  type Lock = { position: number; contact?: string; prix?: number | string | null; date?: string }
+  function locksOf(d: any): Record<string, Lock> {
+    const l = d?.sponsored_positions
+    return l && typeof l === 'object' ? l : {}
+  }
+  // Ordre effectif (identique au générateur) : manuel / note, puis marques
+  // vendues replacées à leur position.
+  function effectiveOrder(list: any[], d: any): any[] {
+    const om: Record<string, number> = d?.products_order || {}
+    const sorted = [...list].sort((a: any, b: any) => {
+      const oa = om[a.slug]; const ob = om[b.slug]
+      if (oa != null && ob != null) return oa - ob
+      if (oa != null) return -1
+      if (ob != null) return 1
+      return (parseFloat(b.note_redaction) || 0) - (parseFloat(a.note_redaction) || 0)
+    })
+    const locks = locksOf(d)
+    const locked = Object.entries(locks)
+      .map(([slug, v]) => [Number((v as any)?.position) || 0, slug] as [number, string])
+      .filter(([pos, slug]) => pos >= 1 && sorted.some(p => p.slug === slug))
+      .sort((a, b) => a[0] - b[0])
+    if (!locked.length) return sorted
+    const lockedSet = new Set(locked.map(([, sl]) => sl))
+    const rest = sorted.filter(p => !lockedSet.has(p.slug))
+    for (const [pos, sl] of locked) rest.splice(Math.min(pos - 1, rest.length), 0, sorted.find(p => p.slug === sl))
+    return rest
+  }
+  function setLock(slug: string, value: Lock | null) {
+    if (!selected) return
+    const cur = { ...locksOf(selectedData) }
+    if (value) cur[slug] = value; else delete cur[slug]
+    updateField(selected, 'sponsored_positions', cur as any)
+  }
+  // Après sauvegarde : met à jour le registre affiché dans « Vente de liens ».
+  async function syncSponsoredRegistry() {
+    const items: any[] = []
+    for (const [k, v] of Object.entries(classements)) {
+      const locks = locksOf(v)
+      for (const [slug, l] of Object.entries(locks)) {
+        const pd: any = (v as any)?.[`prod_${slug}`] || {}
+        items.push({
+          classement: k, categorie: (v as any)?.categorie || k.replace('classement-', ''),
+          slug, marque: prettyName(pd.nom || pd.marque || slug),
+          position: Number(l.position) || 0, contact: l.contact || '', prix: l.prix ?? null, date: l.date || '',
+        })
+      }
+    }
+    try {
+      await fetch('/api/sponsored-positions', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteId, items }) })
+    } catch { /* non bloquant */ }
+  }
+
   async function save() {
     // v6 : tous les fetch passent par safeJson() pour diagnostiquer
     // l'erreur "JSON.parse unexpected character" qui crashait silencieusement.
@@ -443,7 +499,7 @@ export default function ClassementsPage() {
         const wd = await safeJson(wr, `POST /api/github (editorial save)`)
         if (!wd) { setMsg(`✗ Réponse invalide (status ${wr.status}, voir console)`); return }
         setMsg(wd.ok ? `✓ Tout sauvegardé (${payloadSizeMb.toFixed(2)} MB)` : `✗ ${wd.error || 'Erreur editorial'}`)
-        if (wd.ok) syncSavedProds(extractedProds)
+        if (wd.ok) { syncSavedProds(extractedProds); syncSponsoredRegistry() }
       } else {
         // ── Chunking : split par clés, gzip chaque chunk, PUT séquentiel ─
         // Le serveur en mode 'merge' lit editorial.json, applique le chunk, PUT.
@@ -502,6 +558,7 @@ export default function ClassementsPage() {
         }
         setMsg(`✓ Tout sauvegardé (${payloadSizeMb.toFixed(2)} MB en ${chunks.length} chunks)`)
         syncSavedProds(extractedProds)
+        syncSponsoredRegistry()
       }
     } catch (e: any) {
       console.error('[save] Exception non gérée :', e)
@@ -1209,39 +1266,50 @@ export default function ClassementsPage() {
                     {(() => {
                       const orderMap: Record<string, number> = selectedData.products_order || {}
                       const hasManual = Object.keys(orderMap).length > 0
-                      // Affiche les marques dans l'ordre EFFECTIF : ordre manuel si
-                      // défini, sinon par note décroissante (aperçu fidèle).
-                      const ordered = [...catProducts].sort((a: any, b: any) => {
-                        const oa = orderMap[a.slug]; const ob = orderMap[b.slug]
-                        if (oa != null && ob != null) return oa - ob
-                        if (oa != null) return -1
-                        if (ob != null) return 1
-                        return (parseFloat(b.note_redaction) || 0) - (parseFloat(a.note_redaction) || 0)
-                      })
-                      // Déplacer une marque d'un cran : on réécrit un products_order
-                      // propre et séquentiel (1..N) pour TOUTE la catégorie.
+                      const locks = locksOf(selectedData)
+                      const isLocked = (slug: string) => (Number(locks[slug]?.position) || 0) >= 1
+                      // Ordre EFFECTIF (aperçu fidèle du site) : manuel ou note,
+                      // puis marques vendues 🔒 replacées à leur position.
+                      const ordered = effectiveOrder(catProducts, selectedData)
+                      // Déplacer une marque d'un cran, en sautant les positions vendues :
+                      // on réécrit un products_order séquentiel des marques NON bloquées.
                       const move = (idx: number, dir: number) => {
+                        let j = idx + dir
+                        while (j >= 0 && j < ordered.length && isLocked(ordered[j].slug)) j += dir
+                        if (j < 0 || j >= ordered.length) return
                         const arr = [...ordered]
-                        const j = idx + dir
-                        if (j < 0 || j >= arr.length) return
                         const tmp = arr[idx]; arr[idx] = arr[j]; arr[j] = tmp
                         const newMap: Record<string, number> = {}
-                        arr.forEach((p: any, i: number) => { newMap[p.slug] = i + 1 })
+                        arr.filter((p: any) => !isLocked(p.slug)).forEach((p: any, i: number) => { newMap[p.slug] = i + 1 })
                         updateField(selected, 'products_order', newMap as any)
+                      }
+                      const canMove = (idx: number, dir: number) => {
+                        if (isLocked(ordered[idx].slug)) return false
+                        let j = idx + dir
+                        while (j >= 0 && j < ordered.length && isLocked(ordered[j].slug)) j += dir
+                        return j >= 0 && j < ordered.length
                       }
                       return (
                         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6 }}>
-                          {ordered.map((prod: any, idx: number) => (
-                            <div key={prod.slug} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: '#0A0E1A', borderRadius: 8, border: '1px solid #1E2D3D' }}>
-                              <span style={{ width: 22, textAlign: 'center' as const, fontSize: 13, fontWeight: 700, color: hasManual ? '#00D4AA' : '#8B9CB0' }}>{idx + 1}</span>
+                          {ordered.map((prod: any, idx: number) => {
+                            const lk = isLocked(prod.slug)
+                            const up = canMove(idx, -1), down = canMove(idx, 1)
+                            const lockedAt = Number(locks[prod.slug]?.position) || 0
+                            return (
+                            <div key={prod.slug} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: lk ? 'rgba(212,164,60,.08)' : '#0A0E1A', borderRadius: 8, border: `1px solid ${lk ? 'rgba(212,164,60,.45)' : '#1E2D3D'}` }}>
+                              <span style={{ width: 22, textAlign: 'center' as const, fontSize: 13, fontWeight: 700, color: lk ? '#D4A43C' : hasManual ? '#00D4AA' : '#8B9CB0' }}>{idx + 1}</span>
                               <span style={{ flex: 1, fontSize: 13, color: '#E5E9F0' }}>{prettyName(prod.nom)}</span>
+                              {lk && <span title={`Position ${lockedAt} vendue${locks[prod.slug]?.contact ? ' — ' + locks[prod.slug]?.contact : ''}`}
+                                style={{ fontSize: 11, fontWeight: 700, color: '#D4A43C', background: 'rgba(212,164,60,.14)', padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' as const }}>
+                                🔒 € position {lockedAt}{lockedAt !== idx + 1 ? ` (→ ${idx + 1}, classement trop court)` : ''}</span>}
                               {prod.note_redaction && <span style={{ fontSize: 11, color: '#4A5568' }}>★ {prod.note_redaction}</span>}
-                              <button onClick={() => move(idx, -1)} disabled={idx === 0} title="Monter"
-                                style={{ width: 28, height: 28, borderRadius: 6, border: '1px solid #1E2D3D', background: idx === 0 ? '#0A0E1A' : '#0D1117', color: idx === 0 ? '#2A3441' : '#8B9CB0', cursor: idx === 0 ? 'default' : 'pointer', fontSize: 14, lineHeight: 1 }}>↑</button>
-                              <button onClick={() => move(idx, 1)} disabled={idx === ordered.length - 1} title="Descendre"
-                                style={{ width: 28, height: 28, borderRadius: 6, border: '1px solid #1E2D3D', background: idx === ordered.length - 1 ? '#0A0E1A' : '#0D1117', color: idx === ordered.length - 1 ? '#2A3441' : '#8B9CB0', cursor: idx === ordered.length - 1 ? 'default' : 'pointer', fontSize: 14, lineHeight: 1 }}>↓</button>
+                              <button onClick={() => move(idx, -1)} disabled={!up} title={lk ? 'Position vendue : bloquée' : 'Monter'}
+                                style={{ width: 28, height: 28, borderRadius: 6, border: '1px solid #1E2D3D', background: !up ? '#0A0E1A' : '#0D1117', color: !up ? '#2A3441' : '#8B9CB0', cursor: !up ? 'default' : 'pointer', fontSize: 14, lineHeight: 1 }}>↑</button>
+                              <button onClick={() => move(idx, 1)} disabled={!down} title={lk ? 'Position vendue : bloquée' : 'Descendre'}
+                                style={{ width: 28, height: 28, borderRadius: 6, border: '1px solid #1E2D3D', background: !down ? '#0A0E1A' : '#0D1117', color: !down ? '#2A3441' : '#8B9CB0', cursor: !down ? 'default' : 'pointer', fontSize: 14, lineHeight: 1 }}>↓</button>
                             </div>
-                          ))}
+                            )
+                          })}
                           {hasManual && (
                             <button onClick={() => updateField(selected, 'products_order', {} as any)}
                               style={{ alignSelf: 'flex-start' as const, marginTop: 4, padding: '5px 12px', borderRadius: 7, border: '1px solid #1E2D3D', background: 'transparent', color: '#8B9CB0', cursor: 'pointer', fontSize: 12 }}>↺ Réinitialiser (tri auto)</button>
@@ -1334,14 +1402,7 @@ export default function ClassementsPage() {
                       </div>
                     )}
 
-                    {[...catProducts].sort((a: any, b: any) => {
-                      const om: Record<string, number> = selectedData.products_order || {}
-                      const oa = om[a.slug]; const ob = om[b.slug]
-                      if (oa != null && ob != null) return oa - ob
-                      if (oa != null) return -1
-                      if (ob != null) return 1
-                      return (parseFloat(b.note_redaction) || 0) - (parseFloat(a.note_redaction) || 0)
-                    }).map((prod: any) => {
+                    {effectiveOrder(catProducts, selectedData).map((prod: any) => {
                       const prodKey = prod.slug
                       const prodData = selectedData[`prod_${prodKey}`] || {}
                       const isExpanded = expandedBrands[prodKey] || false
@@ -1372,11 +1433,61 @@ export default function ClassementsPage() {
                                     <div style={{ fontSize: 11, color: '#4A5568', marginTop: 6, maxWidth: 240 }}>PNG/JPG/WebP, format paysage (~16/10). Remplace l'image partagée, uniquement sur ce site.</div>
                                   </div>
                                 </div>
-                                <button onClick={() => removeBrand(prodKey)}
+                                <button onClick={() => {
+                                    const l = locksOf(selectedData)[prodKey]
+                                    if (l && !confirm(`⚠ Cette marque a acheté la position ${l.position} dans ce classement${l.contact ? ' (' + l.contact + ')' : ''}.\n\nLa retirer quand même ?`)) return
+                                    if (l) setLock(prodKey, null)
+                                    removeBrand(prodKey)
+                                  }}
                                   style={{ marginTop: 12, padding: '7px 14px', borderRadius: 7, border: '1px solid #FC8181', background: 'transparent', color: '#FC8181', fontWeight: 600, fontSize: 12.5, cursor: 'pointer' }}>
                                   🗑 Retirer cette marque du classement
                                 </button>
                               </div>
+                              {(() => {
+                                const all = locksOf(selectedData)
+                                const lock = all[prodKey]
+                                const on = !!lock
+                                const pos = Number(lock?.position) || 0
+                                const clash = on && pos >= 1 && Object.entries(all).some(([s, v]) => s !== prodKey && Number((v as any)?.position) === pos)
+                                const box: React.CSSProperties = { padding: '7px 10px', borderRadius: 7, background: '#0D1117', border: '1px solid #1E2D3D', color: '#fff', fontSize: 13, outline: 'none', boxSizing: 'border-box' as const }
+                                return (
+                                  <div style={{ marginBottom: 14, padding: '12px 14px', borderRadius: 10, border: `1px solid ${on ? 'rgba(212,164,60,.55)' : '#1E2D3D'}`, background: on ? 'rgba(212,164,60,.07)' : 'transparent' }}>
+                                    <label style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer', fontSize: 13, fontWeight: 700, color: on ? '#D4A43C' : '#8B9CB0' }}>
+                                      <input type="checkbox" checked={on} onChange={e => {
+                                        if (e.target.checked) {
+                                          const cur = effectiveOrder(catProducts, selectedData).findIndex((p: any) => p.slug === prodKey) + 1
+                                          setLock(prodKey, { position: cur || 1, contact: '', prix: null, date: new Date().toISOString().slice(0, 10) })
+                                        } else if (confirm('Débloquer la position ? La marque reprendra sa place normale dans le classement.')) {
+                                          setLock(prodKey, null)
+                                        }
+                                      }} style={{ width: 16, height: 16, accentColor: '#D4A43C' }} />
+                                      € Position vendue — bloquée à vie dans ce classement
+                                    </label>
+                                    {on && (
+                                      <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr 120px 150px', gap: 10, marginTop: 10 }}>
+                                        <div>
+                                          <div style={{ fontSize: 11, color: '#8B9CB0', marginBottom: 4 }}>Position</div>
+                                          <input type="number" min={1} value={pos || ''} onChange={e => setLock(prodKey, { ...lock, position: Math.max(1, parseInt(e.target.value) || 1) })} style={{ ...box, width: '100%' }} />
+                                        </div>
+                                        <div>
+                                          <div style={{ fontSize: 11, color: '#8B9CB0', marginBottom: 4 }}>Contact de l'acheteur</div>
+                                          <input value={lock?.contact || ''} onChange={e => setLock(prodKey, { ...lock, contact: e.target.value })} placeholder="Nom, email, téléphone…" style={{ ...box, width: '100%' }} />
+                                        </div>
+                                        <div>
+                                          <div style={{ fontSize: 11, color: '#8B9CB0', marginBottom: 4 }}>Prix HT (€)</div>
+                                          <input type="number" min={0} value={lock?.prix ?? ''} onChange={e => setLock(prodKey, { ...lock, prix: e.target.value === '' ? null : Number(e.target.value) })} placeholder="optionnel" style={{ ...box, width: '100%' }} />
+                                        </div>
+                                        <div>
+                                          <div style={{ fontSize: 11, color: '#8B9CB0', marginBottom: 4 }}>Date de vente</div>
+                                          <input type="date" value={lock?.date || ''} onChange={e => setLock(prodKey, { ...lock, date: e.target.value })} style={{ ...box, width: '100%', colorScheme: 'dark' as const }} />
+                                        </div>
+                                      </div>
+                                    )}
+                                    {clash && <div style={{ marginTop: 8, fontSize: 12, color: '#FC8181' }}>⚠ Une autre marque a déjà acheté la position {pos} dans ce classement.</div>}
+                                    {on && <div style={{ marginTop: 8, fontSize: 11.5, color: '#4A5568' }}>La marque restera à cette position quelles que soient les notes ou l'ordre des autres marques. Pense à Sauvegarder puis Déployer.</div>}
+                                  </div>
+                                )
+                              })()}
                               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
                                 <div>
                                   <div style={{ fontSize: 11, color: '#8B9CB0', fontWeight: 600, textTransform: 'uppercase' as const, marginBottom: 5 }}>🔗 Lien d'affiliation</div>

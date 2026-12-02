@@ -3305,6 +3305,28 @@ h1{{font-family:'{_theme_font_title}',Georgia,serif;font-size:clamp(28px,5vw,44p
                     return (1, -note, _rand_tiebreak(slug))  # note ↓ puis aléatoire stable
                 enriched_products.sort(key=sort_key)
 
+                # Positions VENDUES (sponsoring à vie, dashboard « € position bloquée ») :
+                # la marque est retirée du tri puis replacée à sa position exacte,
+                # quels que soient les notes ou l'ordre manuel des autres marques.
+                _locks = cat_editorial.get("sponsored_positions") or {}
+                if isinstance(_locks, dict) and _locks:
+                    _locked = []
+                    for _ls, _lv in _locks.items():
+                        try:
+                            _pos = int((_lv or {}).get("position") or 0)
+                        except (TypeError, ValueError):
+                            _pos = 0
+                        if _pos >= 1:
+                            _locked.append((_pos, str(_ls)))
+                    if _locked:
+                        _by_slug = {p.get("slug", ""): p for p in enriched_products}
+                        _locked = [(pos, sl) for pos, sl in sorted(_locked) if sl in _by_slug]
+                        _locked_slugs = {sl for _, sl in _locked}
+                        _rest = [p for p in enriched_products if p.get("slug", "") not in _locked_slugs]
+                        for _pos, _sl in _locked:
+                            _rest.insert(min(_pos - 1, len(_rest)), _by_slug[_sl])
+                        enriched_products = _rest
+
                 # Données auteur depuis config
                 author_cfg = config.get("author", {})
                 # Normaliser le path photo : chemin ABSOLU garanti (cf. _author_photo_src)

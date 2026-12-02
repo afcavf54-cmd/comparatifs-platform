@@ -3,6 +3,7 @@ import { useEffect, useState, useMemo, useRef } from 'react'
 
 type Site = { id: string; name: string; domain?: string }
 type Sale = { id: string; site: string; platform: string; price_ht: number; date: string; note?: string }
+type SoldPos = { classement: string; categorie: string; slug: string; marque: string; position: number; contact: string; prix?: number | null; date?: string }
 
 const C = {
   bg: '#0A0E1A', card: '#0D1117', border: '#1E2D3D', accent: '#00D4AA',
@@ -17,6 +18,9 @@ export default function LinkSalesPage() {
   const [removedSites, setRemovedSites] = useState<string[]>([])
   const [registrations, setRegistrations] = useState<Record<string, Record<string, boolean>>>({})
   const [sales, setSales] = useState<Sale[]>([])
+  // Positions vendues dans les classements (registre tenu par l'éditeur de classements)
+  const [soldPos, setSoldPos] = useState<Record<string, SoldPos[]>>({})
+  const [soldFilter, setSoldFilter] = useState('')
   const [loading, setLoading] = useState(true)
   const [dirty, setDirty] = useState(false)
   const [saveMsg, setSaveMsg] = useState('')
@@ -35,7 +39,9 @@ export default function LinkSalesPage() {
     Promise.all([
       fetch('/api/sites').then(r => r.json()).catch(() => ({ sites: [] })),
       fetch('/api/link-sales').then(r => r.json()).catch(() => ({})),
-    ]).then(([sitesData, ls]) => {
+      fetch('/api/sponsored-positions').then(r => r.json()).catch(() => ({ sites: {} })),
+    ]).then(([sitesData, ls, sp]) => {
+      setSoldPos((sp && sp.sites) || {})
       setSites((sitesData.sites || []).map((s: any) => ({ id: s.id, name: s.name, domain: s.domain })))
       setPlatforms(ls.platforms || [])
       setRemovedSites(ls.removed_sites || [])
@@ -429,6 +435,58 @@ export default function LinkSalesPage() {
           </>
         )}
       </div>
+
+      {/* ── Positions vendues dans les classements ─────────────────────────── */}
+      {(() => {
+        const rows = Object.entries(soldPos).flatMap(([site, items]) => (items || []).map(i => ({ ...i, site })))
+          .filter(r => {
+            if (!soldFilter.trim()) return true
+            const q = soldFilter.toLowerCase()
+            return [siteName(r.site), r.categorie, r.marque, r.contact].some(x => (x || '').toLowerCase().includes(q))
+          })
+          .sort((a, b) => siteName(a.site).localeCompare(siteName(b.site)) || (a.categorie || '').localeCompare(b.categorie || '') || a.position - b.position)
+        const total = rows.reduce((t, r) => t + (Number(r.prix) || 0), 0)
+        const count = Object.values(soldPos).reduce((n, l) => n + (l || []).length, 0)
+        return (
+          <div style={{ marginTop: 28, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 4 }}>
+              <h2 style={{ fontSize: 17, color: C.text, margin: 0 }}>🔒 Positions vendues dans les classements</h2>
+              <span style={{ fontSize: 13, color: C.dim }}>{count} position(s) vendue(s){total ? ` · ${euro(total)} HT` : ''}</span>
+            </div>
+            <div style={{ fontSize: 12, color: C.faint, marginBottom: 14 }}>
+              Positions bloquées à vie via « € Position vendue » dans l'éditeur de classements de chaque site. À vérifier avant de revendre une place.
+            </div>
+            {count > 0 && (
+              <input value={soldFilter} onChange={e => setSoldFilter(e.target.value)} placeholder="Filtrer : site, classement, marque, contact…"
+                style={{ ...inputStyle, width: '100%', marginBottom: 12 }} />
+            )}
+            {count === 0 ? (
+              <div style={{ color: C.faint, fontSize: 13, padding: '10px 0' }}>Aucune position vendue pour l'instant.</div>
+            ) : (
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <thead><tr>
+                    {['Site', 'Classement', 'Position', 'Marque', 'Contact acheteur', 'Prix HT', 'Vendu le'].map(h => <th key={h} style={th}>{h}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {rows.map(r => (
+                      <tr key={`${r.site}-${r.classement}-${r.slug}`}>
+                        <td style={td}>{siteName(r.site)}</td>
+                        <td style={td}><a href={`/sites/${r.site}/classements`} style={{ color: C.text, textDecoration: 'none' }}>{r.categorie}</a></td>
+                        <td style={td}><span style={{ fontWeight: 800, color: '#D4A43C' }}>#{r.position}</span></td>
+                        <td style={{ ...td, fontWeight: 600 }}>{r.marque}</td>
+                        <td style={{ ...td, color: C.dim }}>{r.contact || '—'}</td>
+                        <td style={td}>{r.prix != null && r.prix !== ('' as any) ? euro(Number(r.prix)) : '—'}</td>
+                        <td style={{ ...td, color: C.dim }}>{r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )
+      })()}
     </div>
   )
 }
