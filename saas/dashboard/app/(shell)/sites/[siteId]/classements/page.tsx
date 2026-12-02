@@ -3,6 +3,7 @@ import React from 'react'
 import { useEffect, useState, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
+import { md5 } from '../../../../../lib/md5'
 
 
 
@@ -380,12 +381,18 @@ export default function ClassementsPage() {
   // vendues replacées à leur position.
   function effectiveOrder(list: any[], d: any): any[] {
     const om: Record<string, number> = d?.products_order || {}
+    // Départage identique au générateur : à note égale (ou sans note), ordre
+    // « aléatoire stable » = md5("<site>:<catégorie>:<slug>").
+    const catSlug = (selected || '').replace(/^classement-/, '')
+    const tb: Record<string, number> = {}
+    const tie = (slug: string) => (tb[slug] ??= parseInt(md5(`${siteId}:${catSlug}:${slug}`).slice(0, 8), 16) / 0xFFFFFFFF)
     const sorted = [...list].sort((a: any, b: any) => {
       const oa = om[a.slug]; const ob = om[b.slug]
       if (oa != null && ob != null) return oa - ob
       if (oa != null) return -1
       if (ob != null) return 1
-      return (parseFloat(b.note_redaction) || 0) - (parseFloat(a.note_redaction) || 0)
+      const d2 = (parseFloat(b.note_redaction) || 0) - (parseFloat(a.note_redaction) || 0)
+      return d2 !== 0 ? d2 : tie(a.slug) - tie(b.slug)
     })
     const locks = locksOf(d)
     const locked = Object.entries(locks)
