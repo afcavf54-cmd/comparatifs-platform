@@ -222,7 +222,7 @@ export default function ClassementsPage() {
   const [allKeywords, setAllKeywords] = useState<Array<{name:string, slug:string, parent:string, count:number}>>([])
   const [enabledSlugs, setEnabledSlugs] = useState<Set<string>>(new Set())
   const [isLegacyMode, setIsLegacyMode] = useState<boolean>(true)
-  const [enabledCollapsed, setEnabledCollapsed] = useState<boolean>(false)
+  const [enabledCollapsed, setEnabledCollapsed] = useState<boolean>(true)   // fermée par défaut
   const [savingEnabled, setSavingEnabled] = useState<boolean>(false)
   const [enabledMsg, setEnabledMsg] = useState<string>('')
 
