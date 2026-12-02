@@ -3050,8 +3050,8 @@ h1{{font-family:'{_theme_font_title}',Georgia,serif;font-size:clamp(28px,5vw,44p
                     _ed = editorials_fresh.get(f"classement-prod-{_sl}", {})
                     return {
                         "slug": _sl,
-                        "nom": _ed.get("nom") or _ed.get("marque") or _sl.capitalize(),
-                        "marque": _ed.get("marque") or _ed.get("nom") or _sl.capitalize(),
+                        "nom": str(_ed.get("nom_affiche") or "").strip() or _ed.get("nom") or _ed.get("marque") or _sl.capitalize(),
+                        "marque": str(_ed.get("nom_affiche") or "").strip() or _ed.get("marque") or _ed.get("nom") or _sl.capitalize(),
                         "categorie": _cat,
                         "note_redaction": _ed.get("note_redaction", 0),
                         "description": _ed.get("description", ""),
