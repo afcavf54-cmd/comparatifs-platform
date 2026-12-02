@@ -3,7 +3,7 @@ import { useEffect, useState, useMemo, useRef } from 'react'
 
 type Site = { id: string; name: string; domain?: string }
 type Sale = { id: string; site: string; platform: string; price_ht: number; date: string; note?: string }
-type SoldPos = { classement: string; categorie: string; slug: string; marque: string; position: number; contact: string; prix?: number | null; date?: string }
+type SoldPos = { classement: string; categorie: string; slug: string; marque: string; position: number; contact: string; prix?: number | null; date?: string; url?: string }
 
 const C = {
   bg: '#0A0E1A', card: '#0D1117', border: '#1E2D3D', accent: '#00D4AA',
@@ -472,7 +472,14 @@ export default function LinkSalesPage() {
                     {rows.map(r => (
                       <tr key={`${r.site}-${r.classement}-${r.slug}`}>
                         <td style={td}>{siteName(r.site)}</td>
-                        <td style={td}><a href={`/sites/${r.site}/classements`} style={{ color: C.text, textDecoration: 'none' }}>{r.categorie}</a></td>
+                        <td style={td}>
+                          <a href={`/sites/${r.site}/classements`} style={{ color: C.text, textDecoration: 'none' }}>{r.categorie}</a>
+                          {r.url && (
+                            <a href={r.url} target="_blank" rel="noopener noreferrer"
+                               style={{ display: 'block', marginTop: 3, fontSize: 11, color: C.faint, textDecoration: 'none', wordBreak: 'break-all' }}>
+                              {r.url.replace(/^https?:\/\//, '')}</a>
+                          )}
+                        </td>
                         <td style={td}><span style={{ fontWeight: 800, color: '#D4A43C' }}>#{r.position}</span></td>
                         <td style={{ ...td, fontWeight: 600 }}>{r.marque}</td>
                         <td style={{ ...td, color: C.dim }}>{r.contact || '—'}</td>

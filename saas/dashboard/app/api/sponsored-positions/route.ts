@@ -32,8 +32,30 @@ async function read(): Promise<{ sites: Record<string, Item[]>; updated_at?: str
   } catch { return { sites: {} } }
 }
 
+// Adresse publique du site (domaine + préférence www/naked de config.yaml).
+async function siteBase(siteId: string): Promise<string> {
+  const f = await getFile(`platform/sites/${siteId}/config.yaml`)
+  if (!f) return ''
+  const dom = (f.content.match(/^\s*domain:\s*["']?([^"'\s#]+)/m)?.[1] || '').replace(/^https?:\/\//, '').replace(/\/+$/, '')
+  if (!dom) return ''
+  const pref = (f.content.match(/^\s*www_preference:\s*["']?(\w+)/m)?.[1] || 'www').toLowerCase()
+  const naked = dom.replace(/^www\./, '')
+  return `https://${pref === 'naked' ? naked : 'www.' + naked}`
+}
+
 export async function GET() {
-  return NextResponse.json(await read())
+  const data = await read()
+  // URL de chaque page de classement vendue (meilleur-<cat>)
+  const bases: Record<string, string> = {}
+  await Promise.all(Object.keys(data.sites).map(async id => { bases[id] = await siteBase(id) }))
+  const sites: Record<string, (Item & { url?: string })[]> = {}
+  for (const [id, items] of Object.entries(data.sites)) {
+    sites[id] = (items || []).map(i => ({
+      ...i,
+      url: bases[id] ? `${bases[id]}/meilleur-${i.classement.replace(/^classement-/, '')}` : '',
+    }))
+  }
+  return NextResponse.json({ ...data, sites })
 }
 
 export async function PUT(req: NextRequest) {
