@@ -413,7 +413,7 @@ export default function ClassementsPage() {
         const pd: any = (v as any)?.[`prod_${slug}`] || {}
         items.push({
           classement: k, categorie: (v as any)?.categorie || k.replace('classement-', ''),
-          slug, marque: prettyName(pd.nom || pd.marque || slug),
+          slug, marque: pd.nom_affiche || prettyName(pd.nom || pd.marque || slug),
           position: Number(l.position) || 0, contact: l.contact || '', prix: l.prix ?? null, date: l.date || '',
         })
       }
@@ -1298,7 +1298,7 @@ export default function ClassementsPage() {
                             return (
                             <div key={prod.slug} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: lk ? 'rgba(212,164,60,.08)' : '#0A0E1A', borderRadius: 8, border: `1px solid ${lk ? 'rgba(212,164,60,.45)' : '#1E2D3D'}` }}>
                               <span style={{ width: 22, textAlign: 'center' as const, fontSize: 13, fontWeight: 700, color: lk ? '#D4A43C' : hasManual ? '#00D4AA' : '#8B9CB0' }}>{idx + 1}</span>
-                              <span style={{ flex: 1, fontSize: 13, color: '#E5E9F0' }}>{prettyName(prod.nom)}</span>
+                              <span style={{ flex: 1, fontSize: 13, color: '#E5E9F0' }}>{selectedData?.[`prod_${prod.slug}`]?.nom_affiche || prettyName(prod.nom)}</span>
                               {lk && <span title={`Position ${lockedAt} vendue${locks[prod.slug]?.contact ? ' — ' + locks[prod.slug]?.contact : ''}`}
                                 style={{ fontSize: 11, fontWeight: 700, color: '#D4A43C', background: 'rgba(212,164,60,.14)', padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' as const }}>
                                 🔒 € position {lockedAt}{lockedAt !== idx + 1 ? ` (→ ${idx + 1}, classement trop court)` : ''}</span>}
@@ -1412,7 +1412,7 @@ export default function ClassementsPage() {
                           <div onClick={() => setExpandedBrands(p => ({ ...p, [prodKey]: !p[prodKey] }))}
                             style={{ padding: '10px 14px', background: '#0D1117', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
                             <span style={{ color: '#4A5568', fontSize: 12, transition: 'transform .2s', transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)', display: 'inline-block' }}>▶</span>
-                            <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', flex: 1 }}>{prettyName(prod.nom)}</span>
+                            <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', flex: 1 }}>{selectedData?.[`prod_${prod.slug}`]?.nom_affiche || prettyName(prod.nom)}</span>
                             <span style={{ fontSize: 10, color: hasContent ? '#00D4AA' : '#4A5568' }}>{hasContent ? '✓ Contenu' : '⚠ Vide'}</span>
                           </div>
                           {isExpanded && (
@@ -1488,6 +1488,13 @@ export default function ClassementsPage() {
                                   </div>
                                 )
                               })()}
+                              <div style={{ marginBottom: 12 }}>
+                                <div style={{ fontSize: 11, color: '#8B9CB0', fontWeight: 600, textTransform: 'uppercase' as const, marginBottom: 5 }}>🏷 Nom de la marque (affiché sur le site)</div>
+                                <input value={prodData.nom_affiche || ''} onChange={e => updateField(selected, `prod_${prodKey}`, { ...prodData, nom_affiche: e.target.value })}
+                                  placeholder={prettyName(prodData.nom || prodData.marque || prodKey)}
+                                  style={{ width: '100%', padding: '8px 12px', borderRadius: 7, background: '#0D1117', border: '1px solid #1E2D3D', color: '#fff', fontSize: 13, outline: 'none', boxSizing: 'border-box' as const }} />
+                                <div style={{ fontSize: 11, color: '#4A5568', marginTop: 4 }}>Laisse vide pour garder le nom du Sheet. Modifie le nom dans tous les classements de ce site.</div>
+                              </div>
                               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
                                 <div>
                                   <div style={{ fontSize: 11, color: '#8B9CB0', fontWeight: 600, textTransform: 'uppercase' as const, marginBottom: 5 }}>🔗 Lien d'affiliation</div>

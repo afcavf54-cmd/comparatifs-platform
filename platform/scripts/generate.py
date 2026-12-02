@@ -3224,6 +3224,12 @@ h1{{font-family:'{_theme_font_title}',Georgia,serif;font-size:clamp(28px,5vw,44p
                             p["prix_achat"] = prod_ed["prix_achat"]
                         if prod_ed.get("note_redaction") not in (None, ""):
                             p["note_redaction"] = prod_ed["note_redaction"]
+                        # Nom affiché saisi au dashboard : remplace le nom du Sheet
+                        # partout sur la page (titre, alt, CTA par défaut, tableau…).
+                        _nom_aff = str(prod_ed.get("nom_affiche") or "").strip()
+                        if _nom_aff:
+                            p["nom"] = _nom_aff
+                            p["marque"] = _nom_aff
                     # Données éditées manuellement via dashboard (prod_{slug})
                     manual_key = f"prod_{slug}"
                     if manual_key in cat_editorial:
