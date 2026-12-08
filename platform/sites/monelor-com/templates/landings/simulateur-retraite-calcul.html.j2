@@ -1,0 +1,332 @@
+{# ──────────────────────────────────────────────────────────────────────────
+   SIMULATEUR RETRAITE (accès après confirmation de l'email, cf. /api/lead-magnet).
+   Reprend la méthode de la vidéo Monelor « Passé 50 ans, combien faut-il avoir
+   de côté ? » — valeurs par défaut = cas de Romain :
+     écart = budget − pension ; objectif = écart × 250 (ou 300) mois
+     épargne existante capitalisée (1+r)^années ; versements mensuels et ancienne
+     mensualité de crédit (reversée après la dernière échéance) capitalisés au
+     taux mensuel r/12 ; retraits sans rendement, budget constant.
+   noindex + hors sitemap (générateur). Accès : ?acces=ok (lien de l'email),
+   mémorisé dans le navigateur ; sinon renvoi vers la page de capture.
+────────────────────────────────────────────────────────────────────────── #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>{{ lp.seo_title }}</title>
+  <meta name="description" content="{{ lp.meta_description }}">
+  <link rel="canonical" href="{{ lp.canonical }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    // Accès : lien de l'email (?acces=ok) mémorisé ; sinon page de capture.
+    (function(){
+      var ok = /[?&]acces=ok/.test(location.search), mem = false;
+      try { mem = localStorage.getItem("mnl_sim_retraite") === "1"; if (ok) localStorage.setItem("mnl_sim_retraite", "1"); } catch(e){}
+      if (!ok && !mem) { location.replace("/lp-simulateur-retraite"); return; }
+      if (ok && history.replaceState) history.replaceState(null, "", location.pathname);
+    })();
+  </script>
+  <style>
+    :root{--cream:#FAFBF5;--lime:#D9F2B0;--lime2:#EAF7D4;--orange:#FF8A3D;--forest:#234B3C;--forest2:#2E6350;
+      --ink:#1F2A26;--ink2:#53625B;--line:#E4EADF;--red:#C0392B;--r:18px;--r2:12px;--shadow:0 12px 34px rgba(35,75,60,.10);
+      --c1:#2E6350;--c2:#7FB069;--c3:#FF8A3D;--c4:#C9D8C2}
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;font-size:16px}
+    .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 44px}
+    .brand{display:flex;justify-content:center;margin-bottom:10px}
+    .brand img{height:30px;width:auto;display:block}
+    h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:900;color:var(--forest);margin:4px 0 6px;letter-spacing:-.01em}
+    .sub{text-align:center;color:var(--ink2);font-size:15px;margin:0 auto 22px;max-width:640px}
+    .grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+    .card h2{font-size:17px;font-weight:900;color:var(--forest);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+    .grp{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+    .grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+    .grp-t{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--forest2);margin:0 0 10px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .fld{margin-bottom:11px}
+    .fld label{display:block;font-weight:800;font-size:13px;color:var(--ink);margin:0 0 5px}
+    .inp{position:relative}
+    .inp input,.inp select{width:100%;padding:11px 44px 11px 12px;border:1.6px solid var(--line);border-radius:10px;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);background:#fff;outline:none;-moz-appearance:textfield}
+    .inp select{padding-right:12px}
+    .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .inp input:focus,.inp select:focus{border-color:var(--forest2)}
+    .inp .u{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink2);font-weight:800;font-size:13px;pointer-events:none}
+    .hint{font-size:12px;color:var(--ink2);margin:4px 0 0}
+    .reset{background:none;border:0;color:var(--forest2);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0;margin-top:4px;text-decoration:underline}
+
+    /* Résultats */
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    @media(max-width:620px){.kpis{grid-template-columns:1fr}}
+    .kpi{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .kpi .k{font-size:12.5px;font-weight:800;color:var(--ink2)}
+    .kpi .v{font-size:25px;font-weight:900;color:var(--forest);margin-top:3px;line-height:1.15}
+    .kpi .d{font-size:12px;color:var(--ink2);margin-top:4px}
+    .kpi.hl{background:var(--forest);border-color:var(--forest)}
+    .kpi.hl .k,.kpi.hl .d{color:#CFE3D6}.kpi.hl .v{color:#fff}
+
+    .bar-wrap{margin:20px 0 6px}
+    .bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+    .bar-head b{font-size:15px;color:var(--forest)}
+    .bar-head span{font-size:13px;color:var(--ink2);font-weight:700}
+    .bar{position:relative;height:34px;background:#F0F3EC;border-radius:0;display:flex;overflow:visible}
+    .bar i{display:block;height:100%}
+    .bar .tgt{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);}
+    .bar .tgt span{position:absolute;top:-22px;transform:translateX(-50%);font-size:11.5px;font-weight:900;white-space:nowrap;color:var(--ink)}
+    .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--ink2);font-weight:700}
+    .legend em{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;font-style:normal}
+
+    .verdict{margin-top:18px;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;line-height:1.55}
+    .verdict.ok{background:var(--lime2);color:var(--forest)}
+    .verdict.ko{background:#FFF4EB;color:#7A3B0B;border:1px solid #FFD9BD}
+
+    table.steps{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}
+    table.steps td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+    table.steps td.n{text-align:right;font-weight:900;white-space:nowrap;color:var(--ink)}
+    table.steps tr.tot td{border-bottom:0;border-top:2px solid var(--forest);font-weight:900;color:var(--forest);font-size:15.5px}
+    .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+    @media(max-width:620px){.cmp{grid-template-columns:1fr}}
+    .cmp .col{border:1px solid var(--line);border-radius:14px;padding:14px}
+    .cmp .col.alt{border-color:var(--orange);background:#FFFAF5}
+    .cmp .col h3{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--forest)}
+    .cmp .line{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:5px 0}
+    .cmp .line b{white-space:nowrap}
+    .note{font-size:12.5px;color:var(--ink2);margin:12px 0 0;line-height:1.6}
+    .legal-foot{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:24px;line-height:1.6}
+    .legal-foot a{color:var(--forest2)}
+    .warn{color:var(--red);font-size:13px;font-weight:700;margin:6px 0 0}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/landings/monelor-logo.png" alt="Monelor"></div>
+  <h1>Simulateur : combien mettre de côté pour la retraite ?</h1>
+  <p class="sub">Les valeurs déjà remplies sont celles de Romain, l'exemple de la vidéo. Remplacez-les par vos chiffres : les résultats se mettent à jour tout de suite.</p>
+
+  <div class="grid">
+    <!-- ── Saisie ── -->
+    <div class="card">
+      <h2>✏️ Vos informations</h2>
+
+      <div class="grp">
+        <p class="grp-t">Votre âge</p>
+        <div class="row">
+          <div class="fld"><label for="age">Âge actuel</label><div class="inp"><input id="age" type="number" inputmode="numeric" min="18" max="80"><span class="u">ans</span></div></div>
+          <div class="fld"><label for="dep">Âge de départ</label><div class="inp"><input id="dep" type="number" inputmode="numeric" min="50" max="80"><span class="u">ans</span></div></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p class="grp-t">Revenus (en net avant impôt)</p>
+        <div class="fld"><label for="bud">Revenu mensuel à garder à la retraite</label><div class="inp"><input id="bud" type="number" inputmode="numeric" min="0" step="50"><span class="u">€/mois</span></div>
+          <p class="hint">Par exemple votre salaire net actuel, ou le budget qui vous suffira.</p></div>
+        <div class="fld"><label for="pen">Pension estimée</label><div class="inp"><input id="pen" type="number" inputmode="numeric" min="0" step="50"><span class="u">€/mois</span></div>
+          <p class="hint">À relever sur info-retraite.fr, « Mon estimation retraite ».</p></div>
+      </div>
+
+      <div class="grp">
+        <p class="grp-t">Votre épargne</p>
+        <div class="fld"><label for="cap">Épargne déjà placée</label><div class="inp"><input id="cap" type="number" inputmode="numeric" min="0" step="1000"><span class="u">€</span></div></div>
+        <div class="fld"><label for="ver">Somme mise de côté chaque mois</label><div class="inp"><input id="ver" type="number" inputmode="numeric" min="0" step="10"><span class="u">€/mois</span></div></div>
+        <div class="fld"><label for="taux">Rendement annuel supposé</label><div class="inp"><input id="taux" type="number" inputmode="decimal" min="0" max="15" step="0.1"><span class="u">%/an</span></div>
+          <p class="hint">3 % dans la vidéo, avant fiscalité et sans tenir compte de l'inflation.</p></div>
+      </div>
+
+      <div class="grp">
+        <p class="grp-t">Crédit immobilier en cours</p>
+        <div class="row">
+          <div class="fld"><label for="men">Mensualité</label><div class="inp"><input id="men" type="number" inputmode="numeric" min="0" step="10"><span class="u">€</span></div></div>
+          <div class="fld"><label for="rest">Mensualités restantes</label><div class="inp"><input id="rest" type="number" inputmode="numeric" min="0" step="1"><span class="u">mois</span></div></div>
+        </div>
+        <p class="hint">Mettez 0 si vous n'avez pas de crédit. Après la dernière échéance, la mensualité est versée sur votre épargne.</p>
+      </div>
+
+      <div class="grp">
+        <p class="grp-t">Durée de la retraite à financer</p>
+        <div class="fld"><div class="inp"><select id="dur">
+          <option value="250">250 mois (environ 21 ans)</option>
+          <option value="300">300 mois (25 ans, plus de marge)</option>
+        </select></div></div>
+        <button type="button" class="reset" id="reset">↺ Remettre l'exemple de Romain</button>
+      </div>
+    </div>
+
+    <!-- ── Résultats ── -->
+    <div>
+      <div class="card">
+        <h2>📊 Vos résultats</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Il vous manquera chaque mois</div><div class="v" id="kEcart">–</div><div class="d" id="kEcartD"></div></div>
+          <div class="kpi"><div class="k">Capital à viser au départ</div><div class="v" id="kObj">–</div><div class="d" id="kObjD"></div></div>
+          <div class="kpi hl"><div class="k">Épargne nécessaire par mois</div><div class="v" id="kNeed">–</div><div class="d" id="kNeedD"></div></div>
+        </div>
+        <p class="warn" id="warn"></p>
+
+        <div class="bar-wrap">
+          <div class="bar-head"><b>Votre épargne au départ en retraite</b><span id="barTot"></span></div>
+          <div class="bar" id="bar"></div>
+          <div class="legend">
+            <span><em style="background:var(--c1)"></em>Épargne actuelle</span>
+            <span><em style="background:var(--c2)"></em>Versements mensuels</span>
+            <span><em style="background:var(--c3)"></em>Ancienne mensualité du crédit</span>
+            <span><em style="background:var(--ink);width:3px"></em>Objectif</span>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>🧮 Le détail du calcul</h2>
+        <table class="steps"><tbody id="steps"></tbody></table>
+        <p class="note" id="split"></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>⏳ Et si vous partiez un an plus tard ?</h2>
+        <div class="cmp">
+          <div class="col"><h3 id="cA">Départ à – ans</h3><div id="cAbody"></div></div>
+          <div class="col alt"><h3 id="cB">Départ à – ans</h3><div id="cBbody"></div></div>
+        </div>
+        <p class="note">Une année de plus joue sur deux chiffres : votre épargne grossit, et il y a 12 mois de retraits en moins à financer. Si vous avez déjà l'âge légal et tous vos trimestres, une année cotisée en plus peut aussi augmenter votre retraite de base (surcote) : comparez les deux âges sur info-retraite.fr.</p>
+      </div>
+
+      <p class="note" style="text-align:center;margin-top:16px">Hypothèses : rendement constant avant fiscalité, sans inflation ; pendant la retraite, retraits réguliers sans rendement et budget constant. Résultats arrondis, à titre indicatif.</p>
+    </div>
+  </div>
+
+  <p class="legal-foot">
+    Cette simulation donne une méthode de calcul et des ordres de grandeur. Elle ne remplace pas un conseil personnalisé.<br>
+    <a href="/mentions-legales/">Mentions légales</a>
+  </p>
+</div>
+
+<script>
+(function(){
+  var DEF = { age:52, dep:64, bud:2700, pen:1900, cap:50000, ver:400, taux:3, men:550, rest:72, dur:250 };
+  var KEY = "mnl_sim_retraite_vals";
+  var ids = Object.keys(DEF);
+  var el = {}; ids.forEach(function(k){ el[k] = document.getElementById(k); });
+
+  var fmt0 = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+  function eur(n){ return fmt0.format(Math.round(n)) + " €"; }
+  function eur100(n){ return fmt0.format(Math.round(n / 100) * 100) + " €"; }
+  function num(k){ var v = parseFloat(String(el[k].value).replace(",", ".")); return isFinite(v) ? v : 0; }
+
+  function load(){
+    var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+    ids.forEach(function(k){ el[k].value = (s && s[k] != null && s[k] !== "") ? s[k] : DEF[k]; });
+  }
+  function save(){ var o = {}; ids.forEach(function(k){ o[k] = el[k].value; }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+  // Facteur de capitalisation de versements mensuels constants (taux mensuel i).
+  function af(k, i){ if (k <= 0) return 0; return i > 0 ? (Math.pow(1 + i, k) - 1) / i : k; }
+
+  // Calcul complet pour un nombre de mois avant le départ (n).
+  function compute(p, n){
+    var r = p.taux / 100, i = r / 12;
+    var lump = p.cap * Math.pow(1 + r, n / 12);
+    var vers = p.ver * af(n, i);
+    var credEnd = Math.min(p.rest, n);
+    var cred = p.rest > 0 && p.men > 0 ? p.men * af(n - credEnd, i) : 0;
+    var total = lump + vers + cred;
+    var versed = p.cap + p.ver * n + (p.rest > 0 && p.men > 0 ? p.men * (n - credEnd) : 0);
+    return { lump:lump, vers:vers, cred:cred, total:total, versed:versed, gain: total - versed, credEnd:credEnd, af: af(n, i) };
+  }
+
+  function line(label, val, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="n">' + val + '</td></tr>'; }
+  function cline(label, val){ return '<div class="line"><span>' + label + '</span><b>' + val + '</b></div>'; }
+
+  function run(){
+    save();
+    var p = {}; ids.forEach(function(k){ p[k] = num(k); });
+    var warn = document.getElementById("warn"); warn.textContent = "";
+    var years = p.dep - p.age, n = Math.round(years * 12), N = p.dur || 250;
+    if (years <= 0) { warn.textContent = "L'âge de départ doit être supérieur à votre âge actuel."; return; }
+
+    var ecart = Math.max(0, p.bud - p.pen);
+    var obj = ecart * N;
+    var R = compute(p, n);
+    var needNoCredit = Math.max(0, (obj - R.lump) / R.af);
+    var retrait = R.total / N;
+    var revenu = p.pen + retrait;
+    var manque = p.bud - revenu;
+    var extra = Math.max(0, obj - R.total) / R.af;
+
+    // KPI
+    document.getElementById("kEcart").textContent = eur(ecart);
+    document.getElementById("kEcartD").textContent = eur(p.bud) + " voulus − " + eur(p.pen) + " de pension";
+    document.getElementById("kObj").textContent = eur100(obj);
+    document.getElementById("kObjD").textContent = eur(ecart) + " × " + N + " mois";
+    document.getElementById("kNeed").textContent = eur(needNoCredit);
+    document.getElementById("kNeedD").textContent = "pendant " + n + " mois, sans compter votre crédit";
+
+    // Barre : composition de l'épargne vs objectif
+    var maxV = Math.max(obj, R.total) || 1;
+    var seg = function(v, c){ return v > 0 ? '<i style="width:' + (v / maxV * 100).toFixed(2) + '%;background:' + c + '"></i>' : ''; };
+    var tgt = obj > 0 ? '<div class="tgt" title="Objectif" style="left:calc(' + (obj / maxV * 100).toFixed(2) + '% - 1.5px)"></div>' : '';
+    document.getElementById("bar").innerHTML = seg(R.lump, "var(--c1)") + seg(R.vers, "var(--c2)") + seg(R.cred, "var(--c3)") + tgt;
+    document.getElementById("barTot").textContent = "≈ " + eur100(R.total) + " à " + p.dep + " ans" + (obj > 0 ? " · objectif " + eur100(obj) : "");
+
+    // Verdict
+    var v = document.getElementById("verdict");
+    if (ecart === 0) {
+      v.className = "verdict ok";
+      v.innerHTML = "Votre pension estimée couvre déjà le revenu que vous voulez garder. Votre épargne (≈ " + eur100(R.total) + " au départ) sera un bonus ou une réserve pour les imprévus.";
+    } else if (manque <= 0) {
+      v.className = "verdict ok";
+      v.innerHTML = "✓ Objectif atteint. Votre épargne vous permettrait de retirer environ <b>" + eur(retrait) + " par mois</b> pendant " + N + " mois. Avec votre pension, ça fait <b>" + eur(revenu) + " par mois</b>, soit " + eur(-manque) + " de plus que le revenu visé.";
+    } else {
+      v.className = "verdict ko";
+      v.innerHTML = "Votre épargne vous permettrait de retirer environ <b>" + eur(retrait) + " par mois</b>. Avec votre pension, ça fait <b>" + eur(revenu) + " par mois</b> : il vous manque environ <b>" + eur(manque) + " par mois</b>, soit ≈ " + eur100(manque * N) + " de capital. Pour combler l'écart, il faudrait mettre environ <b>" + eur(extra) + " de plus par mois</b> dès aujourd'hui.";
+    }
+
+    // Détail
+    var rows = "";
+    rows += line("Écart mensuel à combler", eur(ecart));
+    rows += line("Capital à viser (" + eur(ecart) + " × " + N + " mois)", eur100(obj));
+    rows += line("Votre épargne actuelle (" + eur(p.cap) + ") dans " + (years % 1 ? years.toFixed(1) : years) + " ans", eur100(R.lump));
+    rows += line("Vos versements de " + eur(p.ver) + " pendant " + n + " mois", eur100(R.vers));
+    if (p.rest > 0 && p.men > 0) {
+      if (R.credEnd < n) {
+        var a = p.age + R.credEnd / 12;
+        rows += line("Mensualité de " + eur(p.men) + " reversée après la fin du crédit (vers " + (a % 1 ? a.toFixed(1) : a) + " ans), pendant " + (n - R.credEnd) + " mois", eur100(R.cred));
+      } else {
+        rows += line("Mensualité du crédit (le crédit se termine après votre départ)", "0 €");
+      }
+    }
+    rows += line("Total au départ à " + p.dep + " ans", "≈ " + eur100(R.total), "tot");
+    document.getElementById("steps").innerHTML = rows;
+    document.getElementById("split").textContent = R.total > 0
+      ? "Sur ces " + eur100(R.total) + ", environ " + eur100(R.versed) + " viennent de l'argent que vous mettez de côté et " + eur100(R.gain) + " du rendement."
+      : "";
+
+    // +1 an
+    var n2 = n + 12, R2 = compute(p, n2), obj2 = Math.max(0, obj - ecart * 12);
+    var bodyFor = function(R_, obj_){
+      var diff = R_.total - obj_;
+      return cline("Épargne au départ", "≈ " + eur100(R_.total)) +
+             cline("Capital à viser", eur100(obj_)) +
+             cline(diff >= 0 ? "Au-dessus de l'objectif" : "Il manque", (diff >= 0 ? "+ " : "") + eur100(Math.abs(diff)));
+    };
+    document.getElementById("cA").textContent = "Départ à " + p.dep + " ans";
+    document.getElementById("cB").textContent = "Départ à " + (p.dep + 1) + " ans";
+    document.getElementById("cAbody").innerHTML = bodyFor(R, obj);
+    document.getElementById("cBbody").innerHTML = bodyFor(R2, obj2);
+  }
+
+  load();
+  ids.forEach(function(k){ el[k].addEventListener("input", run); el[k].addEventListener("change", run); });
+  document.getElementById("reset").addEventListener("click", function(){
+    ids.forEach(function(k){ el[k].value = DEF[k]; }); run();
+  });
+  run();
+})();
+</script>
+</body>
+</html>

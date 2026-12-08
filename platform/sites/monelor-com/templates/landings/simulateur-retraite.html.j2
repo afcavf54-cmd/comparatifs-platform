@@ -1,0 +1,135 @@
+{# ──────────────────────────────────────────────────────────────────────────
+   Landing de CAPTURE « simulateur retraite » (vidéo YouTube Monelor).
+   L'email part vers le HUB /api/lead-magnet (double opt-in) : la personne
+   reçoit un email de confirmation dont le bouton ouvre le simulateur
+   (/lp-simulateur-retraite-calcul). noindex + hors sitemap (générateur).
+────────────────────────────────────────────────────────────────────────── #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>{{ lp.seo_title }}</title>
+  <meta name="description" content="{{ lp.meta_description }}">
+  <link rel="canonical" href="{{ lp.canonical }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#FAFBF5;--lime:#D9F2B0;--lime2:#EAF7D4;--orange:#FF8A3D;--forest:#234B3C;--forest2:#2E6350;
+      --ink:#1F2A26;--ink2:#53625B;--line:#E4EADF;--r:18px;--r2:12px;--shadow:0 12px 34px rgba(35,75,60,.10)}
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:16px}
+    .wrap{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+    .brand{display:flex;justify-content:center;margin-bottom:18px}
+    .brand img{height:30px;width:auto;display:block}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 24px}
+    .tag{display:inline-block;background:var(--lime2);color:var(--forest);font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+    h1{font-size:clamp(23px,5vw,30px);line-height:1.2;font-weight:900;color:var(--forest);margin:0 0 12px;letter-spacing:-.01em}
+    .lead{color:var(--ink2);font-size:15.5px;margin:0 0 18px}
+    ul.pts{list-style:none;padding:0;margin:0 0 22px}
+    ul.pts li{position:relative;padding-left:28px;margin:9px 0;font-size:15px;font-weight:600}
+    ul.pts li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--lime);color:var(--forest);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+    label.f{display:block;font-weight:800;font-size:14px;margin:0 0 7px;color:var(--forest)}
+    input[type=email]{width:100%;padding:14px 15px;border:1.6px solid var(--line);border-radius:var(--r2);font:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none}
+    input[type=email]:focus{border-color:var(--forest2)}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+    .btn{display:block;width:100%;margin-top:12px;background:var(--orange);color:#fff;font-weight:900;font-size:16.5px;text-align:center;border:0;border-radius:999px;padding:15px 20px;cursor:pointer;box-shadow:0 10px 22px rgba(255,138,61,.3);transition:transform .15s;font-family:inherit}
+    .btn:hover{transform:translateY(-1px)}
+    .btn[disabled]{opacity:.65;cursor:wait;transform:none}
+    .small{font-size:12.5px;color:var(--ink2);margin:12px 0 0;text-align:center}
+    .err{color:#C0392B;font-size:13.5px;font-weight:700;margin:10px 0 0;min-height:1px}
+    .notice{background:#FFF4EB;border:1px solid #FFD9BD;color:#7A3B0B;border-radius:var(--r2);padding:11px 14px;font-size:14px;font-weight:600;margin:0 0 16px}
+    .done{text-align:center;padding:10px 4px}
+    .done .ico{width:64px;height:64px;border-radius:50%;background:var(--lime2);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+    .done h2{color:var(--forest);font-size:22px;font-weight:900;margin:0 0 10px}
+    .done p{color:var(--ink2);font-size:15px;margin:0 0 8px}
+    .done .em{font-weight:800;color:var(--ink);word-break:break-all}
+    .legal-foot{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:24px;line-height:1.6}
+    .legal-foot a{color:var(--forest2)}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/landings/monelor-logo.png" alt="Monelor"></div>
+
+  <div class="card" id="formCard">
+    <div id="expired" class="notice" hidden>Ce lien a expiré ou n'est plus valide. Saisissez à nouveau votre email pour recevoir un nouveau lien.</div>
+    <span class="tag">🎁 Simulateur gratuit</span>
+    <h1>Calculez combien mettre de côté pour votre retraite</h1>
+    <p class="lead">Le simulateur de la vidéo, pour refaire le calcul avec vos propres chiffres. Vous indiquez votre âge, votre date de départ, votre pension estimée, votre épargne et votre crédit en cours. Le simulateur fait le reste.</p>
+    <ul class="pts">
+      <li>Ce qui vous manquera chaque mois à la retraite</li>
+      <li>Le capital à viser au moment de votre départ</li>
+      <li>Ce que change la fin de votre crédit immobilier</li>
+      <li>L'effet d'un départ un an plus tard</li>
+    </ul>
+    <form id="f" novalidate>
+      <label class="f" for="email">Votre adresse email</label>
+      <input id="email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="go" type="submit">Recevoir mon accès au simulateur</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="small">🔒 Gratuit. Vous recevrez un email pour confirmer votre adresse, avec le lien du simulateur. Désinscription en un clic.</p>
+    </form>
+  </div>
+
+  <div class="card done" id="doneCard" hidden>
+    <div class="ico">📩</div>
+    <h2>Vérifiez votre boîte mail</h2>
+    <p>Nous venons d'envoyer un email à <span class="em" id="sentTo"></span>.</p>
+    <p>Cliquez sur le bouton de l'email pour confirmer votre adresse et ouvrir le simulateur.</p>
+    <p class="small" style="margin-top:16px">Rien reçu d'ici quelques minutes ? Regardez dans vos courriers indésirables ou l'onglet « Promotions », ou <a href="#" id="retry" style="color:var(--forest2);font-weight:700">réessayez</a>.</p>
+  </div>
+
+  <p class="legal-foot">
+    Simulation à titre indicatif : elle ne constitue pas un conseil en investissement personnalisé.<br>
+    <a href="/mentions-legales/">Mentions légales</a>
+  </p>
+</div>
+
+<script>
+(function(){
+  var API = "https://comparatifs-platform.vercel.app/api/lead-magnet";
+  var f = document.getElementById("f"), btn = document.getElementById("go"), err = document.getElementById("err");
+  if (/[?&]lien=expire/.test(location.search)) document.getElementById("expired").hidden = false;
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    err.textContent = "";
+    var email = (f.email.value || "").trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Saisissez une adresse email valide."; f.email.focus(); return; }
+    btn.disabled = true; btn.textContent = "Envoi en cours…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, magnet: "simulateur-retraite", website: f.website.value }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(d){
+        if (d && d.ok) {
+          document.getElementById("sentTo").textContent = email;
+          document.getElementById("formCard").hidden = true;
+          document.getElementById("doneCard").hidden = false;
+          try { if (window.clicky) clicky.goal("simulateur-retraite-email"); } catch(x){}
+        } else {
+          err.textContent = (d && d.error) || "Une erreur est survenue, réessayez.";
+          btn.disabled = false; btn.textContent = "Recevoir mon accès au simulateur";
+        }
+      })
+      .catch(function(){
+        err.textContent = "Erreur réseau, réessayez.";
+        btn.disabled = false; btn.textContent = "Recevoir mon accès au simulateur";
+      });
+  });
+
+  document.getElementById("retry").addEventListener("click", function(e){
+    e.preventDefault();
+    document.getElementById("doneCard").hidden = true;
+    document.getElementById("formCard").hidden = false;
+    btn.disabled = false; btn.textContent = "Recevoir mon accès au simulateur";
+    f.email.focus();
+  });
+})();
+</script>
+</body>
+</html>
