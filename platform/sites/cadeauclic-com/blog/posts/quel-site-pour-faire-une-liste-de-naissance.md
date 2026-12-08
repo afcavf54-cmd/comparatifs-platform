@@ -2,7 +2,7 @@
 title: Comparatif des sites pour créer une liste de naissance
 slug: quel-site-pour-faire-une-liste-de-naissance
 date: 2026-06-15T22:04:00+02:00
-updated: 2026-12-08T15:47:51
+updated: 2026-12-08T15:48:44
 categorie: Bébé & Naissance
 categories:
 - Bébé & Naissance
@@ -76,16 +76,16 @@ link_anchors:
 <th>Personnalisation</th>
 <th>Cagnotte collective</th>
 <th>Mon avis</th>
-</tr><tr><td>minipouce</td><td>Tous budgets, neuf et seconde main, prix comparés</td><td>Très bonne</td><td>Oui, en option</td><td>Le plus complet</td></tr>
+</tr>
 </thead>
 <tbody>
 <tr>
-<td>Amazon</td>
-<td>Tous budgets</td>
-<td>Faible</td>
-<td>Non (participatif limité)</td>
-<td>Pratique mais froid</td>
-</tr>
+<td>minipouce</td>
+<td>Tous budgets, neuf et seconde main, prix comparés</td>
+<td>Très bonne</td>
+<td>Oui, en option</td>
+<td>Le plus complet</td>
+</tr><tr><td>Amazon</td><td>Tous budgets</td><td>Faible</td><td>Non (participatif limité)</td><td>Pratique mais froid</td></tr>
 <tr>
 <td>Smallable</td>
 <td>Moyen à élevé</td>
