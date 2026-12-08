@@ -2,7 +2,7 @@
 title: Comparatif des sites pour créer une liste de naissance
 slug: quel-site-pour-faire-une-liste-de-naissance
 date: 2026-06-15T22:04:00+02:00
-updated: 2026-11-19T15:53:14
+updated: 2026-12-08T13:30:06
 categorie: Bébé & Naissance
 categories:
 - Bébé & Naissance
@@ -34,7 +34,7 @@ link_anchors:
 
 <p>En plus, la plupart des sites proposent maintenant une <strong>cagnotte collective</strong>, ce qui permet à une famille ou un groupe d'amis de contribuer ensemble à un article plus cher, comme un lit évolutif ou une poussette.</p>
 
-<h2>Comparatif des principales plateformes</h2><p>J'ai testé ou comparé en détail les quatre sites les plus utilisés en France. Voici ce que j'en pense vraiment.</p><h2>Mini Pouce, une liste de naissance gratuite et multi-enseignes</h2><p><img src="/blog/quel-site-pour-faire-une-liste-de-naissance/mini-pouce-1641.png" alt="Mini Pouce"></p>Si tu as déjà repéré une poussette sur un site, un lit bébé sur un autre et quelques pyjamas dans ta boutique préférée,&nbsp;<a href="https://www.minipouce.fr/" target="_blank" rel="noopener noreferrer">Mini Pouce</a>&nbsp;te permet <b>de tout réunir sur une seule liste de naissance</b>. La création est <b>gratuite</b>, et tu peux ajouter tes articles en collant leur lien ou en utilisant le moteur de recherche intégré. Tu peux aussi choisir les couleurs de ta liste, ajouter une photo de couverture et la partager avec tes proches.&nbsp;<br><br>Côté cadeaux, chacun peut <b>acheter un article directement chez le marchand</b> ou <b>participer à la cagnotte</b>. C’est pratique quand plusieurs personnes veulent se cotiser pour une poussette ou un siège auto. Tu peux ensuite récupérer l’argent sur ton compte bancaire.<h3>Smallable Liste de naissance</h3>
+<h2>Comparatif des principales plateformes</h2><p>J'ai testé ou comparé en détail les quatre sites les plus utilisés en France. Voici ce que j'en pense vraiment.</p><h2>Mini Pouce, la liste de naissance gratuite et multi-boutiques</h2><p><img src="/blog/quel-site-pour-faire-une-liste-de-naissance/mini-pouce-1641.png" alt="Mini Pouce"></p><p>Tu as repéré la poussette sur un site, un lit bébé de seconde main et des petits pyjamas dans ta boutique préférée ? Plutôt que d’envoyer trois liens différents à tes proches, la&nbsp;<a href="https://www.minipouce.fr/" target="_blank" rel="noopener noreferrer">liste de naissance minipouce</a>&nbsp;réunit tous tes coups de cœur au même endroit.</p>La liste de naissance minipouce est <b>gratuite</b>, à créer comme à utiliser, sans obligation de passer par la cagnotte. Il te suffit de coller le lien du produit pour l’ajouter. Et si tu ne sais pas encore quoi choisir, le moteur de recherche intégré et les sélections préparées par l’équipe t’aident à trouver des idées selon tes besoins, ton budget et tes envies. Leurs sélections sont vraiment top, c’est un de leur gros points forts.<p>Ta liste se personnalise avec tes couleurs, une photo de couverture et un message pour tes proches.</p><p>Gros avantage budget : pour les produits du catalogue, minipouce compare les prix de plusieurs marchands et affiche les promos en cours.</p><p>Tes invités peuvent offrir sans créer de compte. Ils choisissent de réserver un cadeau et l’achètent directement chez le marchand ou ils participent à la cagnotte naissance pour un cadeau à plusieurs ou un montant de leur choix. La cagnotte reste optionnelle et comporte des frais spécifiques. Chacun donne selon son budget, et tu récupères les sommes collectées sur ton compte bancaire.</p><p>minipouce est également disponible sur les applications iOS et Android. Pratique pour ajouter une idée repérée en magasin et le suivi des achats en temps réel.&nbsp;</p><b>Le point appréciable</b> : réunir tes propres trouvailles et découvrir des idées auxquelles tu n’avais pas pensé, tout en laissant à tes proches le choix entre acheter un cadeau et participer à plusieurs.<h3>Smallable Liste de naissance</h3>
 
 <p>Si tu cherches un univers plus déco, plus "bébé stylé", Smallable est une valeur sûre. Les produits sont beaux, la navigation est agréable, et l'interface de la liste est claire. J'ai une amie qui l'a utilisée pour son troisième et elle était ravie de la présentation.</p>
 
@@ -76,7 +76,7 @@ link_anchors:
 <th>Personnalisation</th>
 <th>Cagnotte collective</th>
 <th>Mon avis</th>
-</tr>
+</tr><tr><td>minipouce</td><td>Tous budgets, neuf et seconde main, prix comparés</td><td>Très bonne</td><td>Oui, en option</td><td>Le plus complet</td></tr>
 </thead>
 <tbody>
 <tr>
@@ -108,16 +108,4 @@ link_anchors:
 <td>Flexible mais complexe</td>
 </tr>
 </tbody>
-</table>
-
-<h2>Mon verdict sans détour</h2>
-
-<p>Si tu veux la solution la plus simple et accessible pour tout le monde, <strong>Amazon reste le choix le plus universel</strong>. Tes proches connaissent déjà le site, la livraison est rapide, et tu peux ajouter des centaines de références en quelques minutes.</p>
-
-<p>Si l'esthétique compte pour toi et que tu as un entourage prêt à mettre un peu plus, Smallable offre une belle expérience. Pour un équilibre entre praticité et prix raisonnables, Bebeboutik mérite vraiment le détour.</p>
-
-<p>Ce que je déconseille : créer plusieurs listes sur des sites différents en espérant tout centraliser. J'ai vu des amies s'y perdre, avec des doublons et des invités qui ne savaient plus où regarder. Choisis une plateforme, fais-la bien, et envoie un seul lien.</p>
-
-<p>Et surtout : mets à jour ta liste régulièrement. Enlève les articles achetés, ajoute des idées au fil des semaines. Une liste bien tenue, c'est la garantie de recevoir des cadeaux qui servent vraiment.</p>
-
-
+</table><h2>Mon verdict sans détour</h2><p>Si tu veux pouvoir choisir librement tes articles sans te compliquer la vie, <b>minipouce est la liste de naissance que je conseille en premier</b>. Tu ajoutes tes coups de coeur depuis n’importe quel site, tu pioches dans leurs sélections quand tu manques d’idées, et tu as une option cagnotte de naissance.</p><p>Si tu préfères miser sur un site que tout le monde connaît déjà, <b>Amazon reste le choix le plus universel</b>. Tes proches connaissent déjà le site, la livraison est rapide, et tu peux ajouter des centaines de références en quelques minutes.</p><p>Si l’esthétique compte pour toi et que tu as un entourage prêt à mettre un peu plus, smallable offre une belle expérience. Pour un équilibre entre praticité et prix raisonnables, Bebeboutik mérite vraiment le détour.</p><p>Ce que je déconseille : créer plusieurs listes sur des sites différents en espérant tout centraliser. J’ai vu des amies s’y perdre, avec des doublons et des invités qui ne savaient plus où regarder. Choisis une plateforme, fais-la bien, et envoie un seul lien.</p>Et surtout : met à jour ta liste régulièrement. Enlève les articles achetés, ajoute des idées au fil des semaines. Une liste bien tenue, c’est la garantie de recevoir des cadeaux qui servent vraiment.<br><br>
