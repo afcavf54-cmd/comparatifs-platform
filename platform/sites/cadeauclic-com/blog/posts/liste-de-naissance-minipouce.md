@@ -2,7 +2,7 @@
 title: Mon avis sur la liste de naissance Minipouce
 slug: liste-de-naissance-minipouce
 date: 2026-06-15T22:19:11+02:00
-updated: 2026-12-08T15:45:54
+updated: 2026-12-08T15:46:16
 categorie: Bébé & Naissance
 categories:
 - Bébé & Naissance
