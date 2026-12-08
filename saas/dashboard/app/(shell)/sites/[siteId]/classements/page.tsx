@@ -27,6 +27,88 @@ function HtmlEditor({ value, onChange, rows = 8, placeholder }: { value: string,
   const editorRef = React.useRef<HTMLDivElement>(null)
   const taRef = React.useRef<HTMLTextAreaElement>(null)
 
+  // ── Liens : insertion / modification / suppression ────────────────────
+  const savedRange = React.useRef<Range | null>(null)
+  const editingA = React.useRef<HTMLAnchorElement | null>(null)
+  const [linkForm, setLinkForm] = React.useState<{ url: string; text: string; blank: boolean; nofollow: boolean; hasSel: boolean } | null>(null)
+  const [bubble, setBubble] = React.useState<{ a: HTMLAnchorElement; top: number; left: number } | null>(null)
+
+  function emitNow() { if (editorRef.current) onChange(editorRef.current.innerHTML) }
+
+  function openLinkForm(a?: HTMLAnchorElement | null) {
+    setBubble(null)
+    if (a) {
+      editingA.current = a; savedRange.current = null
+      setLinkForm({ url: a.getAttribute('href') || '', text: a.textContent || '', blank: a.getAttribute('target') === '_blank',
+        nofollow: /\bnofollow\b/i.test(a.getAttribute('rel') || ''), hasSel: true })
+      return
+    }
+    editingA.current = null
+    const sel = window.getSelection()
+    let range: Range | null = null
+    if (sel && sel.rangeCount && editorRef.current?.contains(sel.anchorNode)) range = sel.getRangeAt(0).cloneRange()
+    savedRange.current = range
+    const txt = range ? range.toString() : ''
+    setLinkForm({ url: 'https://', text: txt, blank: true, nofollow: true, hasSel: !!txt })
+  }
+
+  function applyLink() {
+    if (!linkForm || !editorRef.current) return
+    const url = linkForm.url.trim()
+    if (!url || url === 'https://') { setLinkForm(null); return }
+    const rel = ['noopener', linkForm.nofollow ? 'nofollow' : ''].filter(Boolean).join(' ')
+    const setAttrs = (a: HTMLAnchorElement) => {
+      a.setAttribute('href', url)
+      if (linkForm.blank) a.setAttribute('target', '_blank'); else a.removeAttribute('target')
+      if (linkForm.blank || linkForm.nofollow) a.setAttribute('rel', rel); else a.removeAttribute('rel')
+    }
+    if (editingA.current) {
+      const a = editingA.current
+      setAttrs(a)
+      if (linkForm.text.trim() && linkForm.text !== a.textContent) a.textContent = linkForm.text
+    } else {
+      const a = document.createElement('a')
+      setAttrs(a)
+      const r = savedRange.current
+      if (r && !r.collapsed) {
+        a.appendChild(r.extractContents())
+        r.insertNode(a)
+      } else {
+        a.textContent = linkForm.text.trim() || url
+        if (r) r.insertNode(a); else editorRef.current.appendChild(a)
+      }
+    }
+    setLinkForm(null); editingA.current = null; savedRange.current = null
+    emitNow()
+  }
+
+  function removeLink(a: HTMLAnchorElement) {
+    const parent = a.parentNode
+    if (!parent) return
+    while (a.firstChild) parent.insertBefore(a.firstChild, a)
+    parent.removeChild(a)
+    setBubble(null)
+    emitNow()
+  }
+
+  function onEditorClick(e: React.MouseEvent<HTMLDivElement>) {
+    const t = e.target as HTMLElement
+    const a = t?.closest ? (t.closest('a') as HTMLAnchorElement | null) : null
+    if (a && editorRef.current?.contains(a)) {
+      e.preventDefault()
+      const r = a.getBoundingClientRect()
+      setBubble({ a, top: r.bottom + 6, left: Math.max(8, Math.min(r.left, window.innerWidth - 360)) })
+    } else setBubble(null)
+  }
+
+  React.useEffect(() => {
+    if (!bubble) return
+    const close = () => setBubble(null)
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
+    return () => { window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close) }
+  }, [bubble])
+
   function onVisualInput() {
     if (editorRef.current) onChange(editorRef.current.innerHTML)
   }
@@ -112,6 +194,8 @@ function HtmlEditor({ value, onChange, rows = 8, placeholder }: { value: string,
           <button style={btn} onClick={() => exec('formatBlock', 'p')}>¶</button>
           <span style={{ width: 1, background: '#1E2D3D', margin: '0 2px' }} />
           <button style={btn} onClick={() => exec('insertUnorderedList')}>ul</button>
+          <span style={{ width: 1, background: '#1E2D3D', margin: '0 2px' }} />
+          <button style={{ ...btn, color: '#00D4AA' }} onMouseDown={e => e.preventDefault()} onClick={() => openLinkForm()} title="Insérer un lien (sélectionne d'abord le texte)">🔗 Lien</button>
           <button style={btn} onClick={() => exec('removeFormat')}>✕ Format</button>
         </>) : (<>
           <button style={btn} onClick={() => wrapSource('<strong>', '</strong>')}><b>B</b></button>
@@ -122,6 +206,7 @@ function HtmlEditor({ value, onChange, rows = 8, placeholder }: { value: string,
           <button style={btn} onClick={() => wrapSource('<p>', '</p>\n')}>¶</button>
           <button style={btn} onClick={() => wrapSource('<ul>\n', '\n</ul>\n')}>ul</button>
           <button style={btn} onClick={() => wrapSource('<li>', '</li>')}>li</button>
+          <button style={{ ...btn, color: '#00D4AA' }} onClick={() => wrapSource('<a href="https://" target="_blank" rel="nofollow noopener">', '</a>')}>🔗 a</button>
         </>)}
       </div>
 
@@ -131,8 +216,9 @@ function HtmlEditor({ value, onChange, rows = 8, placeholder }: { value: string,
           className="cls-hedit"
           contentEditable
           suppressContentEditableWarning
-          onInput={onVisualInput}
+          onInput={() => { setBubble(null); onVisualInput() }}
           onPaste={onVisualPaste}
+          onClick={onEditorClick}
           style={{
             minHeight: (rows * 22) + 'px', padding: 14, background: '#0D1117', color: '#E2E8F0',
             fontSize: 16, lineHeight: 1.75, outline: 'none', fontFamily: 'inherit'
@@ -140,6 +226,54 @@ function HtmlEditor({ value, onChange, rows = 8, placeholder }: { value: string,
         />
       )}
       <style>{`.cls-hedit p{margin:0 0 14px}.cls-hedit p:last-child{margin-bottom:0}.cls-hedit ul,.cls-hedit ol{margin:0 0 14px 20px}.cls-hedit li{margin-bottom:4px}.cls-hedit strong{font-weight:700;color:#fff}.cls-hedit a{font-weight:700;text-decoration:underline;text-underline-offset:2px;color:#00D4AA}.cls-hedit h2{font-size:18px;font-weight:700;margin:16px 0 8px}.cls-hedit h3{font-size:15px;font-weight:700;margin:14px 0 6px}.cls-hedit:empty:before{content:attr(data-ph);color:#4A5568}`}</style>
+
+      {bubble && mode === 'visual' && (
+        <div onMouseDown={e => e.preventDefault()}
+             style={{ position: 'fixed', top: bubble.top, left: bubble.left, zIndex: 300, display: 'flex', alignItems: 'center', gap: 6,
+                      padding: '6px 6px 6px 12px', maxWidth: 350, background: '#0D1117', border: '1px solid #1E2D3D', borderRadius: 10,
+                      boxShadow: '0 10px 30px rgba(0,0,0,.45)' }}>
+          <a href={bubble.a.getAttribute('href') || '#'} target="_blank" rel="noopener noreferrer"
+             style={{ color: '#8B9CB0', fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const, flex: 1, minWidth: 0 }}>
+            {bubble.a.getAttribute('href')}
+          </a>
+          <button type="button" onClick={() => openLinkForm(bubble.a)}
+                  style={{ padding: '6px 10px', borderRadius: 7, background: '#1E2D3D', color: '#fff', border: 0, cursor: 'pointer', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' as const }}>✏️ Modifier</button>
+          <button type="button" onClick={() => removeLink(bubble.a)}
+                  style={{ padding: '6px 10px', borderRadius: 7, background: 'rgba(252,129,129,.15)', color: '#FC8181', border: 0, cursor: 'pointer', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' as const }}>✕ Retirer</button>
+        </div>
+      )}
+
+      {linkForm && (
+        <div onClick={() => setLinkForm(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.55)', zIndex: 400, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div onClick={e => e.stopPropagation()} style={{ width: 'min(460px, calc(100vw - 32px))', background: '#0D1117', border: '1px solid #1E2D3D', borderRadius: 12, padding: 20 }}>
+            <div style={{ color: '#fff', fontSize: 16, fontWeight: 700, marginBottom: 14 }}>{editingA.current ? '✏️ Modifier le lien' : '🔗 Insérer un lien'}</div>
+            <div style={{ fontSize: 11, color: '#8B9CB0', fontWeight: 600, marginBottom: 5 }}>URL</div>
+            <input autoFocus value={linkForm.url} onChange={e => setLinkForm({ ...linkForm, url: e.target.value })}
+                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyLink() } }}
+                   style={{ width: '100%', padding: '9px 12px', borderRadius: 8, background: '#0A0E1A', border: '1px solid #1E2D3D', color: '#fff', fontSize: 13, outline: 'none', boxSizing: 'border-box' as const }} />
+            {(!linkForm.hasSel || editingA.current) && (<>
+              <div style={{ fontSize: 11, color: '#8B9CB0', fontWeight: 600, margin: '12px 0 5px' }}>Texte du lien</div>
+              <input value={linkForm.text} onChange={e => setLinkForm({ ...linkForm, text: e.target.value })} placeholder="Texte affiché"
+                     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyLink() } }}
+                     style={{ width: '100%', padding: '9px 12px', borderRadius: 8, background: '#0A0E1A', border: '1px solid #1E2D3D', color: '#fff', fontSize: 13, outline: 'none', boxSizing: 'border-box' as const }} />
+            </>)}
+            <div style={{ display: 'flex', gap: 18, marginTop: 14, fontSize: 13, color: '#8B9CB0' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                <input type="checkbox" checked={linkForm.blank} onChange={e => setLinkForm({ ...linkForm, blank: e.target.checked })} /> Nouvel onglet</label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                <input type="checkbox" checked={linkForm.nofollow} onChange={e => setLinkForm({ ...linkForm, nofollow: e.target.checked })} /> nofollow</label>
+            </div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 18 }}>
+              {editingA.current && (
+                <button type="button" onClick={() => { const a = editingA.current; setLinkForm(null); editingA.current = null; if (a) removeLink(a) }}
+                        style={{ marginRight: 'auto', padding: '9px 14px', borderRadius: 8, background: 'rgba(252,129,129,.15)', color: '#FC8181', border: 0, cursor: 'pointer', fontSize: 13, fontWeight: 700 }}>✕ Retirer le lien</button>
+              )}
+              <button type="button" onClick={() => setLinkForm(null)} style={{ marginLeft: editingA.current ? 0 : 'auto', padding: '9px 14px', borderRadius: 8, background: '#1E2D3D', color: '#fff', border: 0, cursor: 'pointer', fontSize: 13 }}>Annuler</button>
+              <button type="button" onClick={applyLink} style={{ padding: '9px 16px', borderRadius: 8, background: '#00D4AA', color: '#04121C', border: 0, cursor: 'pointer', fontSize: 13, fontWeight: 800 }}>{editingA.current ? 'Enregistrer' : 'Insérer'}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {mode === 'source' && (
         <textarea ref={taRef} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
