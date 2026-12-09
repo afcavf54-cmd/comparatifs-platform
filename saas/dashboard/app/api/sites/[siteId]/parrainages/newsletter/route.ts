@@ -109,7 +109,7 @@ export async function POST(req: NextRequest, { params }: { params: { siteId: str
   }
 
   const origin = req.nextUrl.origin
-  const unsub = (id: string) => `${origin}/api/sites/${CAPTAIN}/parrainages/unsubscribe?id=${encodeURIComponent(id)}`
+  const unsub = (id: string) => `${SITE}/desinscription/?id=${encodeURIComponent(id)}`
 
   if (mode === 'test') {
     const to = String(body.test_email || '').trim()

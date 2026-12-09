@@ -20,9 +20,9 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const CATEGORIES_PATH = 'hub-categories.json'
 
-async function loadCategories(baseUrl: string): Promise<Record<string, string>> {
+async function loadCategories(baseUrl: string, auth = ''): Promise<Record<string, string>> {
   try {
-    const r = await fetch(`${baseUrl}/api/github?path=${encodeURIComponent(CATEGORIES_PATH)}`)
+    const r = await fetch(`${baseUrl}/api/github?path=${encodeURIComponent(CATEGORIES_PATH)}`, { headers: auth ? { authorization: auth } : {} })
     if (!r.ok) return {}
     const d = await r.json()
     if (!d.content) return {}
@@ -40,7 +40,7 @@ async function loadCategories(baseUrl: string): Promise<Record<string, string>> 
 export async function GET(req: NextRequest) {
   try {
     const baseUrl = req.nextUrl.origin
-    const categories = await loadCategories(baseUrl)
+    const categories = await loadCategories(baseUrl, req.headers.get('authorization') || '')
     return NextResponse.json({ ok: true, categories })
   } catch (e: any) {
     return NextResponse.json({ ok: false, error: e?.message || 'Erreur serveur' }, { status: 500 })
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     const baseUrl = req.nextUrl.origin
 
     // 1) Charger les catégories actuelles
-    const current = await loadCategories(baseUrl)
+    const current = await loadCategories(baseUrl, req.headers.get('authorization') || '')
 
     // 2) Pas de no-op : si pas de changement, on ne réécrit pas
     if ((current[siteId] || '') === category) {
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     const newContent = JSON.stringify({ categories: current }, null, 2) + '\n'
     const wr = await fetch(`${baseUrl}/api/github`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', authorization: req.headers.get('authorization') || '' },
       body: JSON.stringify({
         path: CATEGORIES_PATH,
         content: newContent,

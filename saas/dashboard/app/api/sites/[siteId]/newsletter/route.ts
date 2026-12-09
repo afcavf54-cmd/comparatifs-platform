@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   if (!html) return NextResponse.json({ error: 'Contenu requis' }, { status: 400 })
 
   const origin = req.nextUrl.origin
-  const unsub = (id: string) => `${origin}/api/newsletter/unsubscribe?id=${id}`
+  const unsub = (id: string) => `https://www.monelor.com/desinscription/?id=${id}`
 
   // ── TEST : envoi à une seule adresse ──
   if (mode === 'test') {

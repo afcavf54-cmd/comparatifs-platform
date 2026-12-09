@@ -62,7 +62,7 @@ export async function POST(
     let personaPrompt = ''
     let templateId = ''
     try {
-      const cfgRes = await fetch(`${baseUrl}/api/sites/${siteId}/config`)
+      const cfgRes = await fetch(`${baseUrl}/api/sites/${siteId}/config`, { headers: { authorization: req.headers.get('authorization') || '' } })
       if (cfgRes.ok) {
         const cfg = await cfgRes.json()
         personaPrompt = (cfg?.persona_prompt || cfg?.site?.persona_prompt || '').trim()
@@ -75,7 +75,7 @@ export async function POST(
     let globalPrompt = ''
     if (templateId) {
       try {
-        const schemaRes = await fetch(`${baseUrl}/api/schemas/${encodeURIComponent(templateId)}`)
+        const schemaRes = await fetch(`${baseUrl}/api/schemas/${encodeURIComponent(templateId)}`, { headers: { authorization: req.headers.get('authorization') || '' } })
         if (schemaRes.ok) {
           const schemaData = await schemaRes.json()
           globalPrompt = (schemaData?.global_prompt || '').trim()

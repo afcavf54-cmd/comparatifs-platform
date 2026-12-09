@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!supabaseConfigured) return NextResponse.json({ error: 'Supabase non configuré' }, { status: 503 })
 
   const origin = req.nextUrl.origin
-  const unsub = (id: string) => `${origin}/api/newsletter/unsubscribe?id=${id}`
+  const unsub = (id: string) => `https://www.monelor.com/desinscription/?id=${id}`
   const nowIso = new Date().toISOString()
 
   // ════════════════════════════════════════════════════════════════════

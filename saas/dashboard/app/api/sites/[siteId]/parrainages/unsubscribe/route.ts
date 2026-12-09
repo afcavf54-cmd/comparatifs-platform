@@ -23,3 +23,16 @@ export async function GET(req: NextRequest, { params }: { params: { siteId: stri
   if (error) return page('Oups', 'La désinscription a échoué, réessaie un peu plus tard.')
   return page('Vous êtes désinscrit', 'Vous ne recevrez plus la newsletter Captain Parrainage. Vous pouvez la réactiver à tout moment depuis votre espace membre.')
 }
+
+// POST {id} (JSON, CORS) : appelé par la page captain-parrainage.com/desinscription/?id=…
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' }
+export async function OPTIONS() { return new NextResponse(null, { status: 204, headers: CORS }) }
+export async function POST(req: NextRequest, { params }: { params: { siteId: string } }) {
+  if (params.siteId !== CAPTAIN || !captainConfigured) return NextResponse.json({ ok: false, error: 'Lien invalide' }, { status: 400, headers: CORS })
+  const body = await req.json().catch(() => ({})) as { id?: string }
+  const id = String(body.id || '')
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ ok: false, error: 'Lien invalide' }, { status: 400, headers: CORS })
+  const { error } = await captain.from('profiles').update({ newsletter_opt_in: false }).eq('id', id)
+  if (error) return NextResponse.json({ ok: false, error: 'La désinscription a échoué, réessaie un peu plus tard.' }, { status: 500, headers: CORS })
+  return NextResponse.json({ ok: true }, { headers: CORS })
+}

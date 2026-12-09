@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '../../../../lib/supabase'
 
-// GET public : désinscription en un clic depuis l'email (?id=<subscriber_id>)
+// Désinscription en un clic.
+//   POST {id} (JSON, CORS) : appelé par la page monelor.com/desinscription/?id=…
+//   GET ?id=… : anciens emails (lien direct vers le HUB) → page HTML.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' }
+export async function OPTIONS() { return new NextResponse(null, { status: 204, headers: CORS }) }
+export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => ({})) as { id?: string }
+  const id = String(body.id || '').trim()
+  if (!id || id.length > 64) return NextResponse.json({ ok: false, error: 'Lien invalide' }, { status: 400, headers: CORS })
+  if (id === 'test') return NextResponse.json({ ok: true }, { headers: CORS })
+  const { error } = await supabase.from('subscribers').update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() }).eq('id', id)
+  if (error) return NextResponse.json({ ok: false, error: 'Une erreur est survenue, réessayez plus tard.' }, { status: 500, headers: CORS })
+  return NextResponse.json({ ok: true }, { headers: CORS })
+}
+
 export async function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('id')
   const page = (msg: string) => new NextResponse(
