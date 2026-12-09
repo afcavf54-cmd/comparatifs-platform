@@ -1,15 +1,15 @@
 ---
 title: Quel vêtement offrir à un homme pour Noël ?
 slug: quel-vetement-offrir-a-un-homme-pour-noel
-date: 2026-12-08 16:26:24+02:00
-updated: 2026-12-09T08:35:35
+date: 2026-12-09 08:35:54+02:00
+updated: 2026-12-09T08:35:54
 categorie: Idées cadeaux
 categories:
 - Idées cadeaux
 meta_title: Quel vêtement offrir à un homme pour Noël ? Nos idées
 meta_description: "Pull en laine, chemise, pyjama ou veste : découvrez nos idées de vêtements à offrir à un homme pour Noël, selon son style et votre budget."
 featured_image: /blog/quel-vetement-offrir-a-un-homme-pour-noel/featured-25896.jpg
-status: draft
+status: published
 min_words: 1200
 show_toc: true
 ---
