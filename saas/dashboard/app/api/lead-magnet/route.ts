@@ -6,8 +6,10 @@ import { supabase, supabaseConfigured } from '../../../lib/supabase'
 // Lead magnets en DOUBLE OPT-IN (ex. simulateur retraite Monelor).
 //   POST { email, magnet }   → envoie l'email de confirmation (rien n'est
 //                              enregistré tant que l'email n'est pas confirmé)
-//   GET  ?t=<jeton>          → clic dans l'email : inscrit l'abonné + tag
-//                              (newsletter Monelor), puis redirige vers la ressource.
+//   POST { confirm: <jeton> }→ appelé par la page de la ressource (lien de l'email
+//                              = monelor.com/...?t=<jeton>, l'adresse du HUB
+//                              n'apparaît jamais) : inscrit l'abonné + tag.
+//   GET  ?t=<jeton>          → anciens emails : inscrit puis redirige.
 // Jeton = email + magnet + date, signé HMAC (sans stockage), valable 7 jours.
 // Les ressources sont en liste blanche ci-dessous (pas de redirection ouverte).
 // ────────────────────────────────────────────────────────────────────────
@@ -85,7 +87,17 @@ function emailHtml(m: Magnet, link: string) {
 
 // ─── POST : demande d'accès → email de confirmation ─────────────────────
 export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({})) as { email?: string; magnet?: string; website?: string }
+  const body = await req.json().catch(() => ({})) as { email?: string; magnet?: string; website?: string; confirm?: string }
+
+  // Confirmation depuis la page de la ressource (lien de l'email sur monelor.com)
+  if (body.confirm) {
+    const d = readToken(String(body.confirm))
+    const m = d ? MAGNETS[d.m] : null
+    if (!d || !m) return NextResponse.json({ ok: false, error: 'Lien expiré ou invalide' }, { status: 400, headers: CORS })
+    await subscribe(d, m)
+    return NextResponse.json({ ok: true, magnet: d.m }, { headers: CORS })
+  }
+
   if (body.website) return NextResponse.json({ ok: true }, { headers: CORS })          // pot de miel anti-robots
   const email = String(body.email || '').trim().toLowerCase()
   const key = String(body.magnet || '')
@@ -96,7 +108,8 @@ export async function POST(req: NextRequest) {
   }
   if (!RESEND_KEY || !SECRET) return NextResponse.json({ error: 'Envoi indisponible pour le moment' }, { status: 503, headers: CORS })
 
-  const link = `${req.nextUrl.origin}/api/lead-magnet?t=${makeToken(email, key)}`
+  // Lien sur le domaine du site (monelor.com) : la page valide le jeton en arrière-plan.
+  const link = `${m.url}?t=${makeToken(email, key)}`
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -110,15 +123,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ ok: true }, { headers: CORS })
 }
 
-// ─── GET : clic de confirmation → inscription + redirection ─────────────
-export async function GET(req: NextRequest) {
-  const d = readToken(req.nextUrl.searchParams.get('t') || '')
-  const m = d ? MAGNETS[d.m] : null
-  if (!d || !m) {
-    const fallback = MAGNETS['simulateur-retraite'].captureUrl
-    return NextResponse.redirect(`${fallback}?lien=expire`, 302)
-  }
-
+async function subscribe(d: { e: string; m: string }, m: Magnet) {
   if (supabaseConfigured) {
     try {
       const { data: ex } = await supabase.from('subscribers').select('id,status').eq('email', d.e).maybeSingle()
@@ -143,5 +148,16 @@ export async function GET(req: NextRequest) {
       }
     } catch { /* l'accès au simulateur ne dépend pas de l'enregistrement */ }
   }
+}
+
+// ─── GET : anciens liens (pointant vers le HUB) → inscription + redirection ─
+export async function GET(req: NextRequest) {
+  const d = readToken(req.nextUrl.searchParams.get('t') || '')
+  const m = d ? MAGNETS[d.m] : null
+  if (!d || !m) {
+    const fallback = MAGNETS['simulateur-retraite'].captureUrl
+    return NextResponse.redirect(`${fallback}?lien=expire`, 302)
+  }
+  await subscribe(d, m)
   return NextResponse.redirect(`${m.url}?acces=ok`, 302)
 }

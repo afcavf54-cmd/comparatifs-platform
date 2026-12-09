@@ -21,12 +21,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
-    // Accès : lien de l'email (?acces=ok) mémorisé ; sinon page de capture.
+    // Accès : lien de l'email (?t=<jeton>, validé en arrière-plan) puis mémorisé
+    // dans le navigateur ; anciens liens ?acces=ok acceptés ; sinon page de capture.
     (function(){
+      var KEY = "mnl_sim_retraite", CAPTURE = "/lp-simulateur-retraite";
+      var m = location.search.match(/[?&]t=([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)/);
       var ok = /[?&]acces=ok/.test(location.search), mem = false;
-      try { mem = localStorage.getItem("mnl_sim_retraite") === "1"; if (ok) localStorage.setItem("mnl_sim_retraite", "1"); } catch(e){}
-      if (!ok && !mem) { location.replace("/lp-simulateur-retraite"); return; }
-      if (ok && history.replaceState) history.replaceState(null, "", location.pathname);
+      try { mem = localStorage.getItem(KEY) === "1"; if (ok) localStorage.setItem(KEY, "1"); } catch(e){}
+      function clean(){ if (history.replaceState) history.replaceState(null, "", location.pathname); }
+      if (m) {
+        document.documentElement.style.visibility = "hidden";
+        fetch("https://comparatifs-platform.vercel.app/api/lead-magnet", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: m[1] })
+        }).then(function(r){ return r.json().catch(function(){ return {}; }); }).then(function(d){
+          if (d && d.ok) { try { localStorage.setItem(KEY, "1"); } catch(e){} clean(); document.documentElement.style.visibility = ""; }
+          else if (mem) { clean(); document.documentElement.style.visibility = ""; }
+          else location.replace(CAPTURE + "?lien=expire");
+        }).catch(function(){
+          // Réseau indisponible : on ouvre quand même le simulateur (l'inscription se fera au prochain clic).
+          clean(); document.documentElement.style.visibility = "";
+        });
+        return;
+      }
+      if (!ok && !mem) { location.replace(CAPTURE); return; }
+      if (ok) clean();
     })();
   </script>
   <style>
