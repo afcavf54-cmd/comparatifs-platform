@@ -1,13 +1,13 @@
 ---
 title: Mon avis sur la liste de naissance minipouce
 slug: liste-de-naissance-minipouce
-date: 2026-06-15T22:19:11+02:00
-updated: 2026-12-09T11:35:22
+date: 2026-06-15 22:19:11+02:00
+updated: 2026-12-09 11:35:22
 categorie: Bébé & Naissance
 categories:
 - Bébé & Naissance
-meta_title: "Liste de naissance minipouce : Avis {year}"
-meta_description: "Avis honnête sur la liste de naissance Minipouce : interface, fonctionnalités, points forts et limites. Tout ce qu'il faut savoir avant de créer la vôtre."
+meta_title: 'Liste de naissance Minipouce : Avis {year}'
+meta_description: 'Avis honnête sur la liste de naissance Minipouce : interface, fonctionnalités, points forts et limites. Tout ce qu''il faut savoir avant de créer la vôtre.'
 featured_image: /blog/liste-de-naissance-minipouce.jpg
 status: published
 min_words: 750
@@ -94,6 +94,7 @@ link_anchors:
 Rapport qualité-prix : 4/5<br>
 Originalité : 4,5/5<br>
 Facilité à offrir : 4,5/5</p>
+
 
 
 
