@@ -1,14 +1,14 @@
 ---
 title: Saint-Valentin 2027, pourquoi offrir un atelier à faire en couple ?
 slug: saint-valentin-2027-pourquoi-offrir-un-atelier-a-faire-en-couple
-date: 2026-12-14 14:32:08+02:00
-updated: 2026-12-14T14:32:08
+date: 2026-12-14 14:30:30+02:00
+updated: 2026-12-14T14:33:39
 categorie: Idées cadeaux
 categories:
 - Idées cadeaux
 meta_title: "Un atelier à faire en couple : l'idée cadeau tendance pour Saint-Valentin 2027"
 meta_description: Marre des cadeaux Saint-Valentin qui déçoivent ? Découvrez pourquoi offrir un atelier en couple crée de vrais souvenirs et surpasse tous les cadeaux classiques.
-featured_image: ""
+featured_image: /blog/saint-valentin-2027-pourquoi-offrir-un-atelier-a-faire-en-couple/featured-11373.jpg
 status: published
 min_words: 1000
 show_toc: true
