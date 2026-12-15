@@ -125,9 +125,12 @@
       background: #fff; transform: translateX(105%);
       transition: transform .3s cubic-bezier(.4,0,.2,1);
       z-index: 50; flex-direction: column; align-items: flex-start; gap: 26px;
-      overflow-y: auto; box-shadow: -20px 0 60px rgba(0,0,0,.12);
+      overflow-y: auto; box-shadow: none;
     }
-    body.cdc-menu-open .cdc-nav-collapse { transform: translateX(0); }
+    /* Ombre seulement à l'ouverture : fermé, elle débordait en bande grise sur le bord droit de l'écran. */
+    body.cdc-menu-open .cdc-nav-collapse { transform: translateX(0); box-shadow: -20px 0 60px rgba(0,0,0,.12); }
+    /* Le tiroir fermé (hors écran à droite) créait un défilement horizontal sur mobile. */
+    html, body { overflow-x: clip; }
     .cdc-menu { flex-direction: column; gap: 18px; width: 100%; }
     .cdc-menu a { font-size: 1.1rem; padding: 6px 0; }
     .cdc-nav-right { flex-direction: column-reverse; align-items: flex-start; gap: 24px; width: 100%; }
