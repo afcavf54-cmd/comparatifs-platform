@@ -2,7 +2,7 @@
 title: "Offrir un voyage surprise : comment bien l'organiser ?"
 slug: offrir-un-voyage-surprise-comment-bien-l-organiser
 date: 2026-12-14 16:47:43+02:00
-updated: 2026-12-15T15:55:28
+updated: 2026-12-15T15:55:36
 categorie: Idées cadeaux
 categories:
 - Idées cadeaux
