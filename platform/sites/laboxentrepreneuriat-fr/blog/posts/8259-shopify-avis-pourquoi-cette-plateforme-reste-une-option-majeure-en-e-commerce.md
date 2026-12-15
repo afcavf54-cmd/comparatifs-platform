@@ -18,7 +18,8 @@ cta_link: https://shopify.pxf.io/2RMg3z
 cta_enabled: true
 cta_text: Offre exclusive Shopify
 cta_button: En profiter
-related_posts: []
+related_posts:
+- mon-comparatif-des-meilleurs-fournisseurs-de-vetements-de-travail-a-bordeaux
 ---
 <h2>Ce que j'ai vraiment trouvé après des années à conseiller des e-commerçants sur Shopify</h2>
 
