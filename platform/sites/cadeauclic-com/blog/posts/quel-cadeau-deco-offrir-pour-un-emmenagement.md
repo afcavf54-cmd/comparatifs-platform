@@ -1,15 +1,15 @@
 ---
 title: Quel cadeau déco offrir pour un emménagement ?
 slug: quel-cadeau-deco-offrir-pour-un-emmenagement
-date: 2026-12-11 09:51:47+02:00
-updated: 2026-12-17T15:54:07
+date: 2026-12-17 15:54:16+02:00
+updated: 2026-12-17T15:54:16
 categorie: Idées cadeaux
 categories:
 - Idées cadeaux
 meta_title: Quel cadeau déco offrir pour un emménagement ? Idées cadeaux
 meta_description: Quel cadeau déco offrir pour un emménagement ? Découvrez comment choisir un lampadaire de salon à offrir et quelles alternatives privilégier dans un petit espace.
 featured_image: /blog/quel-cadeau-deco-offrir-pour-un-emmenagement/featured-11690.jpg
-status: draft
+status: published
 min_words: 1300
 show_toc: true
 ---
