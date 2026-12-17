@@ -1,15 +1,15 @@
 ---
 title: Comment choisir un bijou en or à offrir sans se tromper ?
 slug: comment-choisir-un-bijou-en-or-a-offrir-sans-se-tromper
-date: 2026-12-17 15:45:32+02:00
-updated: 2026-12-17T15:46:02
+date: 2026-12-17 15:46:12+02:00
+updated: 2026-12-17T15:46:12
 categorie: Idées cadeaux
 categories:
 - Idées cadeaux
 meta_title: "Pourquoi l'or jaune 18 carats est le meilleur choix pour un cadeau bijou ?"
 meta_description: "Choisir un bijou en or à offrir sans se tromper, c'est possible. Découvrez nos conseils sur les carats, les styles et les budgets pour faire le bon choix."
 featured_image: /blog/comment-choisir-un-bijou-en-or-a-offrir-sans-se-tromper/featured-53609.png
-status: draft
+status: published
 min_words: 1000
 show_toc: true
 ---
