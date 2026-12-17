@@ -22,6 +22,10 @@ export default function LinkSalesPage() {
   // Positions vendues dans les classements (registre tenu par l'éditeur de classements)
   const [soldPos, setSoldPos] = useState<Record<string, SoldPos[]>>({})
   const [soldFilter, setSoldFilter] = useState('')
+  // Sites masqués sur le graphique « Évolution du CA par site » (clic sur la légende)
+  const [hiddenSites, setHiddenSites] = useState<string[]>([])
+  // Période du classement horizontal « CA par site »
+  const [barPeriod, setBarPeriod] = useState<'cur' | 'prev' | 'year' | 'all'>('cur')
   const [loading, setLoading] = useState(true)
   const [dirty, setDirty] = useState(false)
   const [saveMsg, setSaveMsg] = useState('')
@@ -98,7 +102,8 @@ export default function LinkSalesPage() {
   }
   const chartMonths = Array.from(monthsSet).sort()
   const chartSites = Object.keys(perSiteMonth).sort((a, b) => (caBySite[b] || 0) - (caBySite[a] || 0))
-  const maxMonthly = Math.max(1, ...chartSites.flatMap(si => chartMonths.map(m => perSiteMonth[si][m] || 0)))
+  const visibleSites = chartSites.filter(si => !hiddenSites.includes(si))
+  const maxMonthly = Math.max(1, ...visibleSites.flatMap(si => chartMonths.map(m => perSiteMonth[si][m] || 0)))
   const SITE_COLORS = ['#00D4AA', '#4C9AFF', '#F5820A', '#E8410A', '#B78AF7', '#F76D82', '#54C7EC', '#F2C744', '#57D9A3', '#FF8AB4']
   const MONTHS_FR = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc']
   const fmtMonth = (m: string) => { const [y, mo] = m.split('-'); return `${MONTHS_FR[parseInt(mo, 10) - 1]} ${y.slice(2)}` }
@@ -429,6 +434,7 @@ export default function LinkSalesPage() {
               ))}
               {/* une courbe par site */}
               {chartSites.map((si, idx) => {
+                if (hiddenSites.includes(si)) return null
                 const col = SITE_COLORS[idx % SITE_COLORS.length]
                 const pts = chartMonths.map((m, i) => `${xAt(i)},${yAt(perSiteMonth[si][m] || 0)}`).join(' ')
                 return (
@@ -444,7 +450,7 @@ export default function LinkSalesPage() {
               {chartMonths.map((m, i) => {
                 const pts = chartSites
                   .map((si, idx) => ({ si, col: SITE_COLORS[idx % SITE_COLORS.length], v: perSiteMonth[si][m] || 0 }))
-                  .filter(p => p.v > 0)
+                  .filter(p => p.v > 0 && !hiddenSites.includes(p.si))
                   .map(p => ({ ...p, py: yAt(p.v) }))
                   .sort((a, b) => a.py - b.py)
                 let prev = -Infinity
@@ -462,17 +468,86 @@ export default function LinkSalesPage() {
             </svg>
             {/* légende */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px', marginTop: 14 }}>
-              {chartSites.map((si, idx) => (
-                <div key={si} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, color: C.dim }}>
-                  <span style={{ width: 12, height: 12, borderRadius: 3, background: SITE_COLORS[idx % SITE_COLORS.length], display: 'inline-block' }} />
-                  {siteName(si)}
-                  <span style={{ color: C.faint }}>· {euro(caBySite[si] || 0)}</span>
+              {chartSites.map((si, idx) => {
+                const off = hiddenSites.includes(si)
+                return (
+                  <div key={si} onClick={() => setHiddenSites(off ? hiddenSites.filter(x => x !== si) : [...hiddenSites, si])}
+                    title={off ? 'Afficher ce site' : 'Masquer ce site'}
+                    style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, color: C.dim, cursor: 'pointer', userSelect: 'none', opacity: off ? 0.4 : 1, textDecoration: off ? 'line-through' : 'none' }}>
+                    <span style={{ width: 12, height: 12, borderRadius: 3, background: off ? 'transparent' : SITE_COLORS[idx % SITE_COLORS.length], border: `2px solid ${SITE_COLORS[idx % SITE_COLORS.length]}`, boxSizing: 'border-box', display: 'inline-block' }} />
+                    {siteName(si)}
+                    <span style={{ color: C.faint }}>· {euro(caBySite[si] || 0)}</span>
+                  </div>
+                )
+              })}
+              {chartSites.length > 1 && (
+                <div style={{ display: 'flex', gap: 10, fontSize: 12, marginLeft: 'auto' }}>
+                  <span onClick={() => setHiddenSites([])} style={{ cursor: 'pointer', color: C.accent }}>Tout afficher</span>
+                  <span onClick={() => setHiddenSites([...chartSites])} style={{ cursor: 'pointer', color: C.faint }}>Tout masquer</span>
                 </div>
-              ))}
+              )}
             </div>
+            <div style={{ fontSize: 11.5, color: C.faint, marginTop: 8 }}>Cliquez sur un site de la légende pour l'afficher ou le masquer.</div>
           </>
         )}
       </div>
+
+      {/* ── CA par site (barres horizontales, par période) ────────────────── */}
+      {(() => {
+        const now = new Date()
+        const ym = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+        const curM = ym(now)
+        const prevM = ym(new Date(now.getFullYear(), now.getMonth() - 1, 1))
+        const yearStart = ym(new Date(now.getFullYear(), now.getMonth() - 11, 1))
+        const inPeriod = (date: string) => {
+          const m = (date || '').slice(0, 7)
+          if (barPeriod === 'all') return true
+          if (!/^\d{4}-\d{2}$/.test(m)) return false
+          if (barPeriod === 'cur') return m === curM
+          if (barPeriod === 'prev') return m === prevM
+          return m >= yearStart && m <= curM
+        }
+        const bySite: Record<string, number> = {}
+        for (const r of revenue) if (inPeriod(r.date)) bySite[r.site] = (bySite[r.site] || 0) + r.price_ht
+        const rows = Object.entries(bySite).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
+        const max = Math.max(1, ...rows.map(r => r[1]))
+        const tot = rows.reduce((t, r) => t + r[1], 0)
+        const colorOf = (si: string) => { const i = chartSites.indexOf(si); return SITE_COLORS[(i < 0 ? 0 : i) % SITE_COLORS.length] }
+        const periods: [typeof barPeriod, string][] = [['cur', 'Mois en cours'], ['prev', 'Mois dernier'], ['year', '12 derniers mois'], ['all', 'Depuis le début']]
+        return (
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, marginTop: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+              <div>
+                <div style={{ fontSize: 15, color: C.text, fontWeight: 600 }}>CA par site</div>
+                <div style={{ fontSize: 12, color: C.faint, marginTop: 4 }}>Chiffre d'affaires HT par site sur la période choisie (ventes de liens + positions vendues). Total : <b style={{ color: C.text }}>{euro(tot)}</b></div>
+              </div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {periods.map(([k, label]) => (
+                  <button key={k} onClick={() => setBarPeriod(k)}
+                    style={{ padding: '6px 12px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
+                      background: barPeriod === k ? C.accent : 'transparent', color: barPeriod === k ? '#0A0E1A' : C.dim,
+                      border: `1px solid ${barPeriod === k ? C.accent : C.border}` }}>{label}</button>
+                ))}
+              </div>
+            </div>
+            {rows.length === 0 ? (
+              <div style={{ fontSize: 13, color: C.faint, padding: 20, textAlign: 'center' }}>Aucune vente sur cette période.</div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {rows.map(([si, v]) => (
+                  <div key={si} style={{ display: 'grid', gridTemplateColumns: 'minmax(120px, 200px) 1fr', alignItems: 'center', gap: 12 }}>
+                    <div style={{ fontSize: 13, color: C.text, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={siteName(si)}>{siteName(si)}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div style={{ height: 22, width: `${Math.max(2, (v / max) * 82)}%`, background: colorOf(si), borderRadius: '0 4px 4px 0' }} />
+                      <span style={{ fontSize: 13, fontWeight: 700, color: C.text, whiteSpace: 'nowrap' }}>{euro(v)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )
+      })()}
 
       {/* ── Positions vendues dans les classements ─────────────────────────── */}
       {(() => {
