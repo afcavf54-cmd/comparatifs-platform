@@ -10,6 +10,7 @@ const C = {
   text: '#fff', dim: '#8B9CB0', faint: '#4A5568', input: '#0A0E1A',
 }
 const euro = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €'
+const frDate = (d?: string) => { const m = (d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || '—') }
 const uid = () => Date.now() + '-' + Math.random().toString(36).slice(2, 8)
 
 export default function LinkSalesPage() {
@@ -135,7 +136,12 @@ export default function LinkSalesPage() {
     setSales([{ id: uid(), site: saleSite, platform: salePlatform, price_ht: price, date: saleDate, note: saleNote.trim() }, ...sales])
     setSalePrice(''); setSaleNote(''); mark()
   }
-  const deleteSale = (id: string) => { setSales(sales.filter(s => s.id !== id)); mark() }
+  const deleteSale = (id: string) => {
+    const s = sales.find(x => x.id === id)
+    if (!s) return
+    if (!confirm(`Supprimer cette vente ?\n\n${frDate(s.date)} · ${siteName(s.site)} · ${s.platform} · ${euro(s.price_ht)} HT${s.note ? `\n${s.note}` : ''}`)) return
+    setSales(sales.filter(x => x.id !== id)); mark()
+  }
 
   // édition d'une vente
   const [editSaleId, setEditSaleId] = useState<string | null>(null)
@@ -349,7 +355,7 @@ export default function LinkSalesPage() {
                 }
                 return (
                   <tr key={s.id}>
-                    <td style={{ ...td, color: C.dim, whiteSpace: 'nowrap' }}>{s.date}</td>
+                    <td style={{ ...td, color: C.dim, whiteSpace: 'nowrap' }}>{frDate(s.date)}</td>
                     <td style={td}>{siteName(s.site)}</td>
                     <td style={td}>{s.platform}</td>
                     <td style={{ ...td, textAlign: 'right', color: C.accent, fontWeight: 600, whiteSpace: 'nowrap' }}>{euro(s.price_ht)}</td>
@@ -516,7 +522,7 @@ export default function LinkSalesPage() {
                         <td style={{ ...td, fontWeight: 600 }}>{r.marque}</td>
                         <td style={{ ...td, color: C.dim }}>{r.contact || '—'}</td>
                         <td style={td}>{r.prix != null && r.prix !== ('' as any) ? euro(Number(r.prix)) : '—'}</td>
-                        <td style={{ ...td, color: C.dim }}>{r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '—'}</td>
+                        <td style={{ ...td, color: C.dim }}>{frDate(r.date)}</td>
                       </tr>
                     ))}
                   </tbody>
