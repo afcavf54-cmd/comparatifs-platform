@@ -66,11 +66,18 @@ export default function LinkSalesPage() {
   }, [platforms, removedSites, registrations, sales])
 
   // ── Totaux CA ─────────────────────────────────────────────────────────────
+  // CA = ventes de liens saisies + positions vendues dans les classements (prix HT renseigné)
+  const SOLD_PLATFORM = 'Positions classements'
+  const soldRevenue: Sale[] = Object.entries(soldPos).flatMap(([site, items]) => (items || [])
+    .filter(i => Number(i.prix) > 0)
+    .map(i => ({ id: `pos-${site}-${i.slug}`, site, platform: SOLD_PLATFORM, price_ht: Number(i.prix), date: (i.date || '').slice(0, 10) })))
+  const revenue: Sale[] = [...sales, ...soldRevenue]
+  const caSold = soldRevenue.reduce((t, r) => t + r.price_ht, 0)
   const caBySite: Record<string, number> = {}
   const caByPlatform: Record<string, number> = {}
   const caMatrix: Record<string, Record<string, number>> = {}
   let caTotal = 0
-  for (const s of sales) {
+  for (const s of revenue) {
     caBySite[s.site] = (caBySite[s.site] || 0) + s.price_ht
     caByPlatform[s.platform] = (caByPlatform[s.platform] || 0) + s.price_ht
     caMatrix[s.site] = caMatrix[s.site] || {}
@@ -81,7 +88,7 @@ export default function LinkSalesPage() {
   // ── Évolution mensuelle du CA par site (pour le graphique) ─────────────────
   const monthsSet = new Set<string>()
   const perSiteMonth: Record<string, Record<string, number>> = {}
-  for (const s of sales) {
+  for (const s of revenue) {
     const m = (s.date || '').slice(0, 7) // YYYY-MM
     if (!/^\d{4}-\d{2}$/.test(m)) continue
     monthsSet.add(m)
@@ -287,6 +294,12 @@ export default function LinkSalesPage() {
           <div style={{ fontSize: 11, color: C.dim, textTransform: 'uppercase', letterSpacing: '0.04em' }}>CA total (HT)</div>
           <div style={{ fontSize: 24, color: C.text, fontWeight: 700, marginTop: 4 }}>{euro(caTotal)}</div>
         </div>
+        {soldRevenue.length > 0 && (
+          <div style={{ background: C.card, border: '1px solid #D4A43C', borderRadius: 12, padding: 16 }}>
+            <div style={{ fontSize: 11, color: C.dim, textTransform: 'uppercase', letterSpacing: '0.04em' }}>🔒 {SOLD_PLATFORM}</div>
+            <div style={{ fontSize: 20, color: C.text, fontWeight: 700, marginTop: 4 }}>{euro(caSold)}</div>
+          </div>
+        )}
         {platforms.map(p => (
           <div key={p} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 16 }}>
             <div style={{ fontSize: 11, color: C.dim, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{p}</div>
@@ -356,7 +369,7 @@ export default function LinkSalesPage() {
       {/* ── CA total mois par mois (colonnes) ─────────────────────────────── */}
       <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, marginTop: 24 }}>
         <div style={{ fontSize: 15, color: C.text, fontWeight: 600, marginBottom: 4 }}>Évolution du CA (mois par mois)</div>
-        <div style={{ fontSize: 12, color: C.faint, marginBottom: 16 }}>Chiffre d'affaires HT total par mois, tous sites confondus.</div>
+        <div style={{ fontSize: 12, color: C.faint, marginBottom: 16 }}>Chiffre d'affaires HT total par mois, tous sites confondus (ventes de liens + positions vendues dans les classements).</div>
         {chartMonths.length === 0 ? (
           <div style={{ fontSize: 13, color: C.faint, padding: 20, textAlign: 'center' }}>Aucune vente enregistrée pour le moment.</div>
         ) : (
@@ -387,7 +400,7 @@ export default function LinkSalesPage() {
       {/* ── Évolution du CA par site (mois par mois) ──────────────────────── */}
       <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, marginTop: 24 }}>
         <div style={{ fontSize: 15, color: C.text, fontWeight: 600, marginBottom: 4 }}>Évolution du CA par site</div>
-        <div style={{ fontSize: 12, color: C.faint, marginBottom: 16 }}>Chiffre d'affaires HT mois par mois, une courbe par site.</div>
+        <div style={{ fontSize: 12, color: C.faint, marginBottom: 16 }}>Chiffre d'affaires HT mois par mois, une courbe par site (ventes de liens + positions vendues dans les classements).</div>
         {chartMonths.length === 0 ? (
           <div style={{ fontSize: 13, color: C.faint, padding: 20, textAlign: 'center' }}>Aucune vente enregistrée pour le moment.</div>
         ) : (
