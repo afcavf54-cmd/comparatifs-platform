@@ -95,7 +95,7 @@ export default function LinkSalesPage() {
   const MONTHS_FR = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc']
   const fmtMonth = (m: string) => { const [y, mo] = m.split('-'); return `${MONTHS_FR[parseInt(mo, 10) - 1]} ${y.slice(2)}` }
   // Géométrie du graphique
-  const CW = 820, CH = 340, ML = 58, MR = 20, MT = 20, MB = 46
+  const CW = 820, CH = 360, ML = 58, MR = 30, MT = 38, MB = 46
   const plotW = CW - ML - MR, plotH = CH - MT - MB
   const xAt = (i: number) => chartMonths.length <= 1 ? ML + plotW / 2 : ML + (i / (chartMonths.length - 1)) * plotW
   const yAt = (v: number) => MT + plotH * (1 - v / maxMonthly)
@@ -308,7 +308,7 @@ export default function LinkSalesPage() {
             </thead>
             <tbody>
               {sales.length === 0 && <tr><td colSpan={6} style={{ ...td, color: C.faint, textAlign: 'center', padding: 20 }}>Aucune vente enregistrée.</td></tr>}
-              {sales.map(s => {
+              {[...sales].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(s => {
                 if (editSaleId === s.id) {
                   const ei: React.CSSProperties = { ...td, padding: '6px 8px' }
                   const eInp: React.CSSProperties = { width: '100%', padding: '6px 8px', background: C.bg, border: `1px solid ${C.border}`, borderRadius: 6, color: C.text, fontSize: 12.5, outline: 'none', boxSizing: 'border-box' }
@@ -420,6 +420,25 @@ export default function LinkSalesPage() {
                     ))}
                   </g>
                 )
+              })}
+              {/* montant de CA sur chaque point (étiquettes espacées pour ne pas se chevaucher) */}
+              {chartMonths.map((m, i) => {
+                const pts = chartSites
+                  .map((si, idx) => ({ si, col: SITE_COLORS[idx % SITE_COLORS.length], v: perSiteMonth[si][m] || 0 }))
+                  .filter(p => p.v > 0)
+                  .map(p => ({ ...p, py: yAt(p.v) }))
+                  .sort((a, b) => a.py - b.py)
+                let prev = -Infinity
+                return pts.map(p => {
+                  const ly = Math.max(p.py - 9, prev + 14)
+                  prev = ly
+                  const anchor = chartMonths.length > 1 && i === 0 ? 'start' : chartMonths.length > 1 && i === chartMonths.length - 1 ? 'end' : 'middle'
+                  const lx = anchor === 'start' ? xAt(i) - 4 : anchor === 'end' ? xAt(i) + 4 : xAt(i)
+                  return (
+                    <text key={m + p.si} x={lx} y={ly} textAnchor={anchor} fontSize={11.5} fontWeight={700} fill={p.col}
+                      stroke={C.card} strokeWidth={3.5} paintOrder="stroke" strokeLinejoin="round">{euro(p.v)}</text>
+                  )
+                })
               })}
             </svg>
             {/* légende */}
