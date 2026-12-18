@@ -1,19 +1,25 @@
 ---
-title: "Merchandising : définition, règles et exemples pour les commerces de proximité"
+title: 'Merchandising : définition, règles et exemples pour les commerces de proximité'
 slug: merchandising-definition-regles-et-exemples-pour-les-commerces-de-proximite
 date: 2026-12-18 08:28:27+02:00
-updated: 2026-12-18T08:28:27
+updated: 2026-12-18 08:28:27
 categorie: Marketing
 categories:
 - Marketing
-meta_title: "Merchandising : définition, règles et exemples en magasin"
-meta_description: "Merchandising : définition, types (organisation, gestion, séduction, cross-merchandising), règle des 5 B, assortiment, présentation et affichage des prix dans un commerce de proximité"
-featured_image: ""
+meta_title: 'Merchandising : définition, règles et exemples en magasin'
+meta_description: 'Merchandising : définition, types (organisation, gestion, séduction,
+  cross-merchandising), règle des 5 B, assortiment, présentation et affichage des
+  prix dans un commerce de proximité'
+featured_image: ''
 status: published
 min_words: 750
 show_toc: true
+related_posts:
+- 3796-invideo-avis-les-forfaits-payants-sont-ils-indispensables-pour-creer-des-videos
+- gobelet-ecocup-personnalise-l-allie-ecologique-et-marketing-pour-vos-evenements
+- 6388-hubspot-avis-j-ai-examine-ses-offres-gratuites-et-payantes-voici-mon-bilan
+- 1719-klaviyo-mon-analyse-des-tarifs-et-du-retour-sur-investissement-avis
 ---
-
 <p><strong>Le merchandising (en français, le marchandisage) est l'ensemble des techniques qui présentent les produits dans un point de vente pour en favoriser l'achat, sans que le vendeur ait besoin d'intervenir.</strong>&nbsp;</p><p>Il repose sur une idée simple résumée par la règle des 5 B : le bon produit, au bon endroit, au bon moment, au bon prix et en bonne quantité. Pour un commerce de proximité, où chaque mètre de rayon compte et où le client vient souvent pour un achat précis, il fait la différence entre un magasin où l'on passe et un magasin où l'on remplit son panier.&nbsp;</p><p>Ce guide explique les différents types de merchandising, les règles de base, des exemples applicables dans un petit commerce et les obligations sur l'affichage des prix.</p><h2>Merchandising : la définition</h2>
 <p>L'Office québécois de la langue française définit le marchandisage comme « l'ensemble des techniques mises en œuvre dans un point de vente afin de présenter les produits aux clients de façon à en favoriser l'achat, indépendamment de toute interaction directe avec ceux-ci ».&nbsp;</p><p>Il précise que le terme anglais merchandising, emprunt intégral, est surtout employé en Europe francophone, et que le marchandisage vise notamment à rendre les produits accessibles, à les présenter de façon attrayante, à aménager le point de vente et à utiliser la publicité sur le lieu de vente.</p>
 <p>Dit autrement, le merchandising fait « vendre le magasin tout seul » : le client trouve ce qu'il cherche, découvre ce qu'il ne cherchait pas, et repart avec un panier plus rempli, sans qu'un vendeur ait eu à le convaincre.</p>
