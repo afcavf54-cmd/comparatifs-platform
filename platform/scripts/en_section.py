@@ -107,6 +107,53 @@ def _inject_fr_hreflang(output_dir: Path, fr_page: str, fr_url: str, en_url: str
         f.write_text(html, encoding="utf-8")
 
 
+FLAG_FR = ('<svg width="18" height="12" viewBox="0 0 3 2" aria-hidden="true" style="vertical-align:-1px;border-radius:2px">'
+           '<rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/>'
+           '<rect x="2" width="1" height="2" fill="#ED2939"/></svg>')
+FLAG_US = ('<svg width="18" height="12" viewBox="0 0 19 10" aria-hidden="true" style="vertical-align:-1px;border-radius:2px">'
+           '<rect width="19" height="10" fill="#B22234"/>'
+           + "".join(f'<rect y="{y}" width="19" height="0.77" fill="#fff"/>' for y in (0.77, 2.31, 3.85, 5.38, 6.92, 8.46))
+           + '<rect width="7.6" height="5.38" fill="#3C3B6E"/></svg>')
+
+
+def lang_switch_html(current: str, fr_href: str, en_href: str, dark: bool = True) -> str:
+    """Petit sélecteur de langue (drapeaux) pour le pied de page."""
+    col = "rgba(255,255,255,.75)" if dark else "#334155"
+    on = "#fff" if dark else "#0F172A"
+    def item(code, flag, label, href, lang):
+        if code == current:
+            return f'<span style="display:inline-flex;align-items:center;gap:6px;color:{on};font-weight:700">{flag}{label}</span>'
+        return (f'<a href="{href}" hreflang="{lang}" lang="{lang}" style="display:inline-flex;align-items:center;gap:6px;'
+                f'color:{col};text-decoration:none">{flag}{label}</a>')
+    return ('<!--lang-switch--><div class="lang-switch" style="display:flex;justify-content:center;gap:18px;'
+            'font-size:13.5px;margin:18px 0 20px">'
+            + item("fr", FLAG_FR, "Français", fr_href, "fr") + item("en", FLAG_US, "English", en_href, "en")
+            + '</div><!--/lang-switch-->')
+
+
+def _inject_fr_lang_switch(output_dir: Path, fr_to_en: dict[str, str], en_home: str) -> int:
+    """Ajoute le sélecteur FR/EN dans le pied de page de toutes les pages FR."""
+    n = 0
+    for f in output_dir.rglob("*.html"):
+        rel = f.relative_to(output_dir).as_posix()
+        if rel.startswith("en/"):
+            continue
+        html = f.read_text(encoding="utf-8", errors="ignore")
+        if "</footer>" not in html:
+            continue
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+        en_href = fr_to_en.get(m.group(1)) if m else None
+        sw = lang_switch_html("fr", m.group(1) if m else "/", en_href or en_home)
+        html = re.sub(r"<!--lang-switch-->.*?<!--/lang-switch-->", "", html, flags=re.S)
+        i = html.rfind("</footer>")
+        j = html.rfind('<div class="footer-bottom"', 0, i)
+        pos = j if j != -1 else i
+        html = html[:pos] + sw + html[pos:]
+        f.write_text(html, encoding="utf-8")
+        n += 1
+    return n
+
+
 def _add_to_sitemap(output_dir: Path, entries: list[tuple[str, str]]) -> None:
     sm = output_dir / "sitemap.xml"
     if not sm.exists() or not entries:
@@ -184,12 +231,14 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
     }
 
     sitemap_entries: list[tuple[str, str]] = []
+    fr_to_en: dict[str, str] = {}
     pages_written = 0
 
     def write(rel: str, tpl: str, page_url: str, fr_page: str | None, extra: dict) -> None:
         nonlocal pages_written
         fr_url = _fr_canonical(output_dir, fr_page) if fr_page is not None else None
-        ctx = dict(ctx_base, page_url=page_url, fr_url=fr_url, **extra)
+        ctx = dict(ctx_base, page_url=page_url, fr_url=fr_url,
+                   lang_switch=lang_switch_html("en", fr_url or f"{domain}/", page_url), **extra)
         html = env.get_template(tpl).render(**ctx)
         dst = output_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -199,6 +248,7 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
             sitemap_entries.append((page_url, extra.get("updated") or ctx_base["build_date"]))
         if fr_url:
             _inject_fr_hreflang(output_dir, fr_page, fr_url, page_url)
+            fr_to_en[fr_url] = page_url
 
     write("en/index.html", "home.html.j2", f"{domain}/en/", "", {"updated": data.get("updated")})
     for c in comps:
@@ -210,6 +260,8 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
                                   "updated": data.get("updated")})
 
     _add_to_sitemap(output_dir, sitemap_entries)
+    n_sw = _inject_fr_lang_switch(output_dir, fr_to_en, f"{domain}/en/")
+    print(f"  🇺🇸 Sélecteur de langue FR/EN ajouté au pied de {n_sw} page(s) FR")
     print(f"  🇺🇸 Section EN : {pages_written} page(s), {len(comps)} comparatif(s)")
     if missing_shots:
         print(f"  🇺🇸 Captures EN manquantes ({len(missing_shots)}) : {', '.join(missing_shots)}")
