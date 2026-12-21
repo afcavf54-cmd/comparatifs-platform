@@ -1,0 +1,172 @@
+{% extends "_layout.html.j2" %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block description %}{{ c.meta }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block jsonld %}
+
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":c.h1,"description":c.meta,"inLanguage":"en-US","datePublished":c.published or c.updated,"dateModified":c.updated,"mainEntityOfPage":page_url,"author":{"@type":"Person","name":en.author.name,"jobTitle":en.author.job_title,"url":domain ~ "/en/our-team"},"publisher":{"@type":"Organization","name":en.brand,"logo":{"@type":"ImageObject","url":domain ~ "/logo.png"}}} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ItemList","name":c.h1,"numberOfItems":c.brands|length,"itemListOrder":"https://schema.org/ItemListOrderDescending","itemListElement":c.ld_items} | tojson_safe }}</script>
+{% set faq = [] %}{% for q in c.faq %}{% set _ = faq.append({"@type":"Question","name":q.q,"acceptedAnswer":{"@type":"Answer","text":q.a}}) %}{% endfor %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":domain ~ "/en/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":domain ~ "/en/#comparisons"},{"@type":"ListItem","position":3,"name":c.category,"item":page_url}]} | tojson_safe }}</script>
+{% endblock %}
+{% block css %}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pick{padding:20px;display:flex;flex-direction:column;gap:8px}
+.pick .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+.pick .name{font-size:19px;font-weight:800}
+.pick p{font-size:15px;color:var(--muted);flex:1}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+.cmp th{background:var(--soft);text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:12px 14px;font-weight:700}
+.cmp td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.cmp td.tool{font-weight:700;white-space:nowrap}
+.cmp td:nth-child(3){min-width:210px}.cmp td:nth-child(4),.cmp td:nth-child(5){min-width:130px}.cmp td.tool a{color:var(--ink)}
+.logo{width:28px;height:28px;border-radius:7px;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-right:10px;overflow:hidden;flex-shrink:0}
+.logo img{width:20px;height:20px}
+.score{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.score .bar{width:64px;height:6px;border-radius:4px;background:#E7EAF1;overflow:hidden}.score .bar i{display:block;height:6px;background:var(--green)}
+.review{padding:26px;margin-top:22px;scroll-margin-top:80px}
+.rv-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rank{width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.rv-head h3{font-size:23px;flex:1;min-width:180px}
+.rv-head .logo{width:40px;height:40px;margin:0}.rv-head .logo img{width:28px;height:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.fact{font-size:13.5px;background:var(--soft);border-radius:8px;padding:6px 10px;color:#2A3245}.fact b{font-weight:700}
+.rv-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:14px;align-items:start}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.ph{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);font-weight:700}
+.shot.ph .logo{width:56px;height:56px;margin:0}.shot.ph .logo img{width:36px;height:36px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.pc ul{list-style:none}.pc li{font-size:15px;padding-left:22px;position:relative;margin-bottom:6px;color:#2A3245}
+.pros h4{color:var(--green)}.pros li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.cons h4{color:var(--red)}.cons li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:800}
+.rv-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.guide .card{padding:20px}.guide h3{font-size:17px;margin-bottom:6px}.guide p{font-size:15px;color:var(--muted)}
+details.faq{border-bottom:1px solid var(--line);padding:16px 0}
+details.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::after{content:"+";color:var(--accent2);font-size:22px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq p{margin-top:10px;color:#2A3245}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.related a{padding:14px 16px;font-weight:600;color:var(--ink)}
+.author{display:flex;gap:16px;align-items:center;padding:20px}
+.author .av{width:54px;height:54px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0}
+@media(max-width:860px){.picks,.guide{grid-template-columns:1fr}.rv-grid{grid-template-columns:1fr}.pc{grid-template-columns:1fr}}
+{% endblock %}
+{% block body %}
+<div class="hero"><div class="wrap">
+  <div class="crumbs"><a href="/en/">Home</a> › <a href="/en/#comparisons">Comparisons</a> › {{ c.category }}</div>
+  <span class="eyebrow">{{ c.category }} · {{ year }}</span>
+  <h1>{{ c.h1 }}</h1>
+  <p class="lead">{{ c.lead }}</p>
+  <div class="meta"><span>By <b>{{ en.author.name }}</b></span><span>Updated <b><time datetime="{{ c.updated }}">{{ c.updated_label }}</time></b></span><span><b>{{ c.brands|length }}</b> tools compared</span></div>
+</div></div>
+<main class="wrap">
+  <p class="disclosure">{{ en.disclosure }}</p>
+
+  <section>
+    <h2>Our top picks</h2>
+    <div class="picks">
+      {% for p in c.picks %}{% set b = (c.brands | selectattr('slug','equalto',p.slug) | first) %}
+      <div class="card pick">
+        <span class="tag">{{ p.label }}</span>
+        <span class="name">{{ b.name }}</span>
+        <p>{{ p.why }}</p>
+        <a class="btn" href="#{{ b.slug }}">Read the review</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>{{ c.category }} compared at a glance</h2>
+    <div class="tbl-wrap"><table class="cmp">
+      <thead><tr><th>#</th><th>Tool</th><th>Best for</th><th>Starting price</th><th>Free option</th><th>Our score</th></tr></thead>
+      <tbody>
+      {% for b in c.brands %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td class="tool"><span class="logo"><img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=64" alt="" width="20" height="20" loading="lazy"></span><a href="#{{ b.slug }}">{{ b.name }}</a></td>
+        <td>{{ b.best_for }}</td>
+        <td>{{ b.price }}</td>
+        <td>{{ b.free }}</td>
+        <td><span class="score">{{ '%.1f' % b.rating }}<span class="bar"><i style="width:{{ (b.rating / 5 * 100) | round(0) }}%"></i></span></span></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="disclosure">Starting prices are list prices in US dollars for the entry paid plan, usually per month and billed annually. Vendors change pricing often: always confirm on the vendor's pricing page.</p>
+  </section>
+
+  <section class="prose">
+    <h2>The best {{ c.category_lower }} in {{ year }}: detailed reviews</h2>
+    {% for p in c.intro %}<p>{{ p }}</p>{% endfor %}
+    {% for b in c.brands %}
+    <article class="card review" id="{{ b.slug }}">
+      <div class="rv-head">
+        <span class="rank">{{ loop.index }}</span>
+        <span class="logo"><img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=64" alt="" width="28" height="28" loading="lazy"></span>
+        <h3>{{ b.name }}</h3>
+        <span class="score">{{ '%.1f' % b.rating }}/5<span class="bar"><i style="width:{{ (b.rating / 5 * 100) | round(0) }}%"></i></span></span>
+      </div>
+      <div class="facts">
+        <span class="fact"><b>Best for:</b> {{ b.best_for }}</span>
+        <span class="fact"><b>Price:</b> {{ b.price }}</span>
+        <span class="fact"><b>Free option:</b> {{ b.free }}</span>
+      </div>
+      <div class="rv-grid">
+        <div>
+          <p>{{ b.summary }}</p>
+          <div class="pc">
+            <div class="pros"><h4>Pros</h4><ul>{% for x in b.pros %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="cons"><h4>Cons</h4><ul>{% for x in b.cons %}<li>{{ x }}</li>{% endfor %}</ul></div>
+          </div>
+          <div class="rv-cta"><a class="btn" href="{{ b.url }}" target="_blank" rel="{{ b.rel or 'noopener' }}">Visit {{ b.name }} ↗</a></div>
+        </div>
+        {% if b.screenshot_url %}
+        <div class="shot"><img src="{{ b.screenshot_url }}" alt="{{ b.name }} interface screenshot" loading="lazy" width="800" height="500"></div>
+        {% else %}
+        <div class="shot ph"><span class="logo"><img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=128" alt="" width="36" height="36" loading="lazy"></span>{{ b.name }}</div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>How we evaluated {{ c.category_lower }}</h2>
+    <div class="prose"><p>{{ en.method }}</p></div>
+    <div class="guide" style="margin-top:16px">
+      {% for g in c.criteria %}<div class="card"><h3>{{ g.h }}</h3><p>{{ g.p }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>How to choose the right {{ c.category_singular }}</h2>
+    <div class="prose"><ul>{% for g in c.choose %}<li>{{ g }}</li>{% endfor %}</ul></div>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    {% for q in c.faq %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+  </section>
+
+  <section>
+    <div class="card author">
+      <div class="av">{{ en.author.name[:1] }}</div>
+      <div><b>{{ en.author.name }}</b> · {{ en.author.job_title }}<br><span style="color:var(--muted);font-size:15px">{{ en.author.short_bio }} <a href="/en/our-team">More about our team</a>.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>More comparisons</h2>
+    <div class="related">
+      {% for o in comparators if o.slug != c.slug %}<a class="card" href="/en/{{ o.slug }}">{{ o.nav_label }}</a>{% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

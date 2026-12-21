@@ -4190,6 +4190,13 @@ h1{{font-family:'{_theme_font_title}',Georgia,serif;font-size:clamp(28px,5vw,44p
         except Exception as e:
             print(f"  ⚠ Normalisation tables a échoué : {e}")
 
+        # Section anglaise /en/ (test marché US) : pages + hreflang FR<->EN + sitemap
+        try:
+            from en_section import generate_en
+            generate_en(site, config, site_dir, output_dir)
+        except Exception as e:
+            print(f"  ⚠ Section EN a échoué : {e}")
+
         # Balises de vérification plateformes (temporaire, via config head_verify)
         try:
             _post_process_inject_head(output_dir, site.get("head_verify", ""))
