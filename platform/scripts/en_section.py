@@ -171,6 +171,11 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
         c.setdefault("updated", data.get("updated"))
         c["updated_label"] = date.fromisoformat(c["updated"]).strftime("%B %-d, %Y")
 
+    if not site.get("logo_img"):
+        for _n in ("logo.png", "logo.svg", "logo.webp", "logo.jpg"):
+            if (site_dir / "public" / _n).exists():
+                site = dict(site, logo_img=f"/{_n}")
+                break
     ctx_base = {
         "site": site, "theme": theme, "en": data, "domain": domain,
         "comparators": comps, "year": date.today().year,

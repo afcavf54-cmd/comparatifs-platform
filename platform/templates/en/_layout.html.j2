@@ -74,7 +74,7 @@ p+p{margin-top:12px}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="nav-logo" href="/en/">{{ site.logo_text }}<span>{{ site.logo_accent }}</span></a>
+  <a class="nav-logo" href="/en/">{% if site.logo_img %}<img src="{{ site.logo_img }}" alt="{{ en.brand }}" style="height:36px;width:auto;object-fit:contain">{% else %}{{ site.logo_text }}<span>{{ site.logo_accent }}</span>{% endif %}</a>
   <nav class="nav-links" aria-label="Main">
     <a class="hide-m" href="/en/#comparisons">Comparisons</a>
     <a class="hide-m" href="/en/about">About</a>
@@ -86,7 +86,7 @@ p+p{margin-top:12px}
 <footer class="footer"><div class="wrap">
   <div class="footer-grid">
     <div>
-      <div class="f-logo">{{ site.logo_text }}<span>{{ site.logo_accent }}</span></div>
+      <div class="f-logo">{% if site.logo_img %}<img src="{{ site.logo_img }}" alt="{{ en.brand }}" style="height:36px;width:auto;object-fit:contain">{% else %}{{ site.logo_text }}<span>{{ site.logo_accent }}</span>{% endif %}</div>
       <p>{{ en.footer_description }}</p>
     </div>
     <div>
