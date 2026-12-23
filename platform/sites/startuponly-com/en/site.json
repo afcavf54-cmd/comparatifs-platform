@@ -18,8 +18,28 @@
    "photo": "/author-photo.png"
   }
  ],
+ "copy": {
+  "picks": "Our top picks",
+  "glance": "{cat} compared at a glance",
+  "read": "Read the review",
+  "reviews": "The best {low} in {year}: detailed reviews",
+  "method_h": "How we evaluated {low}",
+  "choose_h": "How to choose the right {one}",
+  "faq_h": "FAQ",
+  "more_h": "More comparisons",
+  "price_note": "Starting prices are list prices in US dollars for the entry paid plan, usually per month and billed annually. Vendors change pricing often: always confirm on the vendor's pricing page.",
+  "method": "We compared each tool using free plans and trials, vendor documentation, public pricing pages and verified user reviews. Scores out of 5 combine four weighted criteria, adjusted for the needs of small and mid-size businesses.",
+  "disclosure": "Disclosure: Startup Only is reader-supported. We may earn a commission when you buy through some links, and some placements may be sponsored (always labeled). This never changes our pros, cons or scores."
+ },
  "disclosure": "Disclosure: Startup Only is reader-supported. We may earn a commission when you buy through some links, and some placements may be sponsored (always labeled). This never changes our pros, cons or scores.",
  "method": "We compared each tool using free plans and trials, vendor documentation, public pricing pages and verified user reviews. Scores out of 5 combine four weighted criteria, adjusted for the needs of small and mid-size businesses.",
+ "theme_order": [
+  "Sales & CRM",
+  "Marketing, websites & data",
+  "Finance",
+  "HR, recruiting & training",
+  "Workforce & field operations"
+ ],
  "home": {
   "title": "Startup Only: independent software comparisons for startups (2026)",
   "description": "Independent, hands-on comparisons of CRM, email marketing, sales prospecting, finance and website tools for startups and small businesses.",
@@ -108,6 +128,7 @@
   },
   "privacy-policy": {
    "kind": "text",
+   "noindex": true,
    "fr_page": "politique-confidentialite",
    "title": "Privacy policy · Startup Only",
    "description": "How Startup Only collects and uses data, cookies and your rights.",
@@ -167,6 +188,7 @@
   },
   "legal-notice": {
    "kind": "text",
+   "noindex": true,
    "fr_page": "mentions-legales",
    "title": "Legal notice · Startup Only",
    "description": "Publisher, hosting and terms of use of startuponly.com.",
@@ -214,6 +236,7 @@
   },
   "sitemap": {
    "kind": "text",
+   "noindex": true,
    "show_sitemap": true,
    "fr_page": "plan-du-site",
    "title": "Sitemap · Startup Only",

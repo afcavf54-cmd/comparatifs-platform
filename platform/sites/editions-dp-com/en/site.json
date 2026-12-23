@@ -18,8 +18,28 @@
    "photo": "/author-photo.png"
   }
  ],
- "disclosure": "Disclosure: Éditions des Pros is reader-supported. We may earn a commission when you buy through some links, and some placements may be sponsored (always labeled). This never changes our pros, cons or scores.",
- "method": "We compared each tool using free plans and trials, vendor documentation, public pricing pages and verified user reviews. Scores out of 5 combine four weighted criteria, adjusted for the needs of small and mid-size businesses.",
+ "copy": {
+  "picks": "Shortlist",
+  "glance": "Side-by-side: {cat}",
+  "read": "See why",
+  "reviews": "Our {year} ranking of {low}, tool by tool",
+  "method_h": "Our review method",
+  "choose_h": "Buying tips before you pick a {one}",
+  "faq_h": "Common questions about {low}",
+  "more_h": "Related rankings",
+  "price_note": "Prices shown are the lowest published paid plan in USD, generally per month on annual billing. Pricing pages change frequently, so double-check with each vendor before you commit.",
+  "method": "Each ranking is based on hands-on use of trials and free plans, product documentation, published pricing and feedback from verified users. The score blends four criteria, weighted for what matters to owners of small and mid-size companies.",
+  "disclosure": "Transparency note: Éditions des Pros is funded by its readers' purchases. Some links pay us a commission and some spots can be sponsored, in which case they are labeled. Payments have no effect on the strengths, weaknesses or scores we publish."
+ },
+ "disclosure": "Transparency note: Éditions des Pros is funded by its readers' purchases. Some links pay us a commission and some spots can be sponsored, in which case they are labeled. Payments have no effect on the strengths, weaknesses or scores we publish.",
+ "method": "Each ranking is based on hands-on use of trials and free plans, product documentation, published pricing and feedback from verified users. The score blends four criteria, weighted for what matters to owners of small and mid-size companies.",
+ "theme_order": [
+  "HR, recruiting & training",
+  "Workforce & field operations",
+  "Finance",
+  "Sales & CRM",
+  "Marketing, websites & data"
+ ],
  "home": {
   "title": "Éditions des Pros: HR & operations software comparisons (2026)",
   "description": "Independent comparisons of HR, recruiting, time tracking, scheduling, training and field service software for small and mid-size businesses.",
@@ -53,33 +73,33 @@
    "kind": "text",
    "fr_page": "a-propos",
    "title": "About Éditions des Pros: independent software comparisons",
-   "description": "Who we are, how Éditions des Pros reviews software and how we make money.",
+   "description": "What Éditions des Pros publishes, how rankings are built and how the site is funded.",
    "h1": "About Éditions des Pros",
    "lead": null,
    "schema_type": "AboutPage",
    "sections": [
     {
-     "h": "Our mission",
+     "h": "What we do",
      "p": [
-      "Éditions des Pros helps business owners and HR teams choose software for hiring, managing, scheduling and training their people. We compare tools side by side and explain who each one is for."
+      "We publish practical rankings of the software that business owners use to recruit, pay, schedule and train their people, and to run jobs in the field. Each page explains which tool suits which kind of company."
      ]
     },
     {
-     "h": "How we review software",
+     "h": "How a ranking is built",
      "p": [
-      "For each category we shortlist the most relevant tools for small and mid-size businesses, then compare them on ease of use, features, pricing, integrations and support. We use free plans and trials, vendor documentation, public pricing and user feedback."
+      "We start from the products small and mid-size employers actually shortlist, test them through trials and free plans, read the documentation and published prices, and weigh verified user feedback. The final order reflects ease of use, depth of features, value for money and support."
      ]
     },
     {
-     "h": "How we make money",
+     "h": "Funding and independence",
      "p": [
-      "Our content is free to read. We may earn a commission when you buy through some links, and vendors can buy labeled featured placements. Our pros and cons are written independently and are never sold."
+      "Reading our site is free. Part of our revenue comes from commissions on some links and from clearly labeled sponsored spots. Advertisers never write or edit the strengths and weaknesses we list."
      ]
     },
     {
-     "h": "Our French edition",
+     "h": "In French",
      "p": [
-      "Éditions des Pros also publishes in French at <a href=\"/\">editions-dp.com</a>, with guides and comparisons for French entrepreneurs."
+      "Éditions des Pros started as a French-language publication for entrepreneurs. You can read it at <a href=\"/\">editions-dp.com</a>."
      ]
     }
    ]
@@ -91,7 +111,7 @@
    "title": "Our team · Éditions des Pros",
    "description": "Meet the people behind Éditions des Pros's software reviews.",
    "h1": "Our team",
-   "lead": "Our reviewers run real businesses and use the software categories they compare.",
+   "lead": "The people who test and rank HR and operations software for Éditions des Pros.",
    "schema_type": "AboutPage",
    "sections": []
   },
@@ -101,13 +121,14 @@
    "title": "Contact Éditions des Pros",
    "description": "Contact Éditions des Pros: questions, corrections, partnerships and software listing requests.",
    "h1": "Contact us",
-   "lead": "Questions, corrections, partnerships or a software listing request: we read every message.",
+   "lead": "Spotted an error, want to suggest a product or discuss a partnership? Send us a note below.",
    "intro": [
-    "Software vendors: tell us about your product and we will consider it for our next comparison update. Featured placements are available on selected pages and are always labeled."
+    "HR and operations software vendors can ask to be considered for upcoming rankings. Sponsored spots exist on some pages and are always marked as such."
    ]
   },
   "privacy-policy": {
    "kind": "text",
+   "noindex": true,
    "fr_page": "politique-confidentialite",
    "title": "Privacy policy · Éditions des Pros",
    "description": "How Éditions des Pros collects and uses data, cookies and your rights.",
@@ -167,6 +188,7 @@
   },
   "legal-notice": {
    "kind": "text",
+   "noindex": true,
    "fr_page": "mentions-legales",
    "title": "Legal notice · Éditions des Pros",
    "description": "Publisher, hosting and terms of use of editions-dp.com.",
@@ -214,6 +236,7 @@
   },
   "sitemap": {
    "kind": "text",
+   "noindex": true,
    "show_sitemap": true,
    "fr_page": "plan-du-site",
    "title": "Sitemap · Éditions des Pros",

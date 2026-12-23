@@ -51,7 +51,8 @@
       <li><a href="/en/privacy-policy">Privacy policy</a></li>
     </ul>
     <h2>Software comparisons</h2>
-    <ul>{% for c in comparators %}<li><a href="/en/{{ c.slug }}">{{ c.nav_label }}</a></li>{% endfor %}</ul>
+    {% for tname, tcomps in themes %}<h3 style="font-size:17px;margin-top:18px">{{ tname }}</h3>
+    <ul>{% for c in tcomps %}<li><a href="/en/{{ c.slug }}">{{ c.nav_label }}</a></li>{% endfor %}</ul>{% endfor %}
   </div>
   {% endif %}
 </main>

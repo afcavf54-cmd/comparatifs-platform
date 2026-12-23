@@ -69,21 +69,21 @@ details.faq p{margin-top:10px;color:#2A3245}
   <p class="disclosure">{{ en.disclosure }}</p>
 
   <section>
-    <h2>Our top picks</h2>
+    <h2>{{ en.copy.picks }}</h2>
     <div class="picks">
       {% for p in c.picks %}{% set b = (c.brands | selectattr('slug','equalto',p.slug) | first) %}
       <div class="card pick">
         <span class="tag">{{ p.label }}</span>
         <span class="name">{{ b.name }}</span>
         <p>{{ p.why }}</p>
-        <a class="btn" href="#{{ b.slug }}">Read the review</a>
+        <a class="btn" href="#{{ b.slug }}">{{ en.copy.read }}</a>
       </div>
       {% endfor %}
     </div>
   </section>
 
   <section>
-    <h2>{{ c.category }} compared at a glance</h2>
+    <h2>{{ en.copy.glance | replace('{cat}', c.category) }}</h2>
     <div class="tbl-wrap"><table class="cmp">
       <thead><tr><th>#</th><th>Tool</th><th>Best for</th><th>Starting price</th><th>Free option</th><th>Our score</th></tr></thead>
       <tbody>
@@ -99,11 +99,11 @@ details.faq p{margin-top:10px;color:#2A3245}
       {% endfor %}
       </tbody>
     </table></div>
-    <p class="disclosure">Starting prices are list prices in US dollars for the entry paid plan, usually per month and billed annually. Vendors change pricing often: always confirm on the vendor's pricing page.</p>
+    <p class="disclosure">{{ en.copy.price_note }}</p>
   </section>
 
   <section class="prose">
-    <h2>The best {{ c.category_lower }} in {{ year }}: detailed reviews</h2>
+    <h2>{{ en.copy.reviews | replace('{low}', c.category_lower) | replace('{year}', year|string) }}</h2>
     {% for p in c.intro %}<p>{{ p }}</p>{% endfor %}
     {% for b in c.brands %}
     <article class="card review" id="{{ b.slug }}">
@@ -138,7 +138,7 @@ details.faq p{margin-top:10px;color:#2A3245}
   </section>
 
   <section>
-    <h2>How we evaluated {{ c.category_lower }}</h2>
+    <h2>{{ en.copy.method_h | replace('{low}', c.category_lower) }}</h2>
     <div class="prose"><p>{{ en.method }}</p></div>
     <div class="guide" style="margin-top:16px">
       {% for g in c.criteria %}<div class="card"><h3>{{ g.h }}</h3><p>{{ g.p }}</p></div>{% endfor %}
@@ -146,12 +146,12 @@ details.faq p{margin-top:10px;color:#2A3245}
   </section>
 
   <section>
-    <h2>How to choose the right {{ c.category_singular }}</h2>
+    <h2>{{ en.copy.choose_h | replace('{one}', c.category_singular) }}</h2>
     <div class="prose"><ul>{% for g in c.choose %}<li>{{ g }}</li>{% endfor %}</ul></div>
   </section>
 
   <section>
-    <h2>FAQ</h2>
+    <h2>{{ en.copy.faq_h | replace('{low}', c.category_lower) }}</h2>
     {% for q in c.faq %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
   </section>
 
@@ -163,10 +163,13 @@ details.faq p{margin-top:10px;color:#2A3245}
   </section>
 
   <section>
-    <h2>More comparisons</h2>
+    <h2>{{ en.copy.more_h }}</h2>
+    {% for tname, tcomps in themes %}{% set others = tcomps | rejectattr('slug','equalto',c.slug) | list %}{% if others %}
+    <h3 style="font-size:16px;margin:18px 0 10px;color:var(--muted)">{{ tname }}</h3>
     <div class="related">
-      {% for o in comparators if o.slug != c.slug %}<a class="card" href="/en/{{ o.slug }}">{{ o.nav_label }}</a>{% endfor %}
+      {% for o in others %}<a class="card" href="/en/{{ o.slug }}">{{ o.nav_label }}</a>{% endfor %}
     </div>
+    {% endif %}{% endfor %}
   </section>
 </main>
 {% endblock %}

@@ -223,7 +223,12 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
             if (site_dir / "public" / _n).exists():
                 site = dict(site, logo_img=f"/{_n}")
                 break
+    order = data.get("theme_order") or []
+    names = order + [c.get("theme", "More") for c in comps if c.get("theme", "More") not in order]
+    themes = [(n, [c for c in comps if c.get("theme", "More") == n]) for n in dict.fromkeys(names)]
+    themes = [(n, l) for n, l in themes if l]
     ctx_base = {
+        "themes": themes,
         "site": site, "theme": theme, "en": data, "domain": domain,
         "comparators": comps, "year": date.today().year,
         "build_date": date.today().isoformat(),
@@ -236,7 +241,7 @@ def generate_en(site: dict, config: dict, site_dir: Path, output_dir: Path) -> N
 
     def write(rel: str, tpl: str, page_url: str, fr_page: str | None, extra: dict) -> None:
         nonlocal pages_written
-        fr_url = _fr_canonical(output_dir, fr_page) if fr_page is not None else None
+        fr_url = _fr_canonical(output_dir, fr_page) if (fr_page is not None and not extra.get("noindex")) else None
         ctx = dict(ctx_base, page_url=page_url, fr_url=fr_url,
                    lang_switch=lang_switch_html("en", fr_url or f"{domain}/", page_url), **extra)
         html = env.get_template(tpl).render(**ctx)

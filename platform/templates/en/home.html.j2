@@ -14,10 +14,14 @@
 .comp .logos{display:flex;gap:6px;align-items:center}
 .comp .logos img{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;padding:2px}
 .comp .more{font-size:13px;color:var(--muted);margin-left:4px}
+.theme-h{font-size:20px;font-weight:800;margin:30px 0 14px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px}.theme-h span{font-size:13px;font-weight:600;color:var(--muted)}
+.theme-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.theme-nav a{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}.theme-nav a:hover{text-decoration:none;border-color:var(--accent2)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pillar{padding:22px}.pillar h3{font-size:18px;margin-bottom:6px}.pillar p{color:var(--muted);font-size:15px}
 .hero .cta-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-@media(max-width:860px){.pillars{grid-template-columns:1fr}}
+@media(max-width:860px){.theme-h{font-size:20px;font-weight:800;margin:30px 0 14px;display:flex;align-items:baseline;gap:10px;scroll-margin-top:80px}.theme-h span{font-size:13px;font-weight:600;color:var(--muted)}
+.theme-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.theme-nav a{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}.theme-nav a:hover{text-decoration:none;border-color:var(--accent2)}
+.pillars{grid-template-columns:1fr}}
 {% endblock %}
 {% block body %}
 <div class="hero"><div class="wrap">
@@ -29,9 +33,12 @@
 <main class="wrap">
   <section id="comparisons">
     <h2>Our software comparisons</h2>
-    <p style="color:var(--muted);margin-bottom:18px">{{ en.home.comparisons_intro }}</p>
+    <p style="color:var(--muted);margin-bottom:14px">{{ en.home.comparisons_intro }}</p>
+    <nav class="theme-nav" aria-label="Themes">{% for tname, tcomps in themes %}<a href="#{{ tname | lower | replace(' & ', '-') | replace(', ', '-') | replace(' ', '-') }}">{{ tname }}</a>{% endfor %}</nav>
+    {% for tname, tcomps in themes %}
+    <h3 class="theme-h" id="{{ tname | lower | replace(' & ', '-') | replace(', ', '-') | replace(' ', '-') }}">{{ tname }} <span>{{ tcomps|length }} comparison{{ 's' if tcomps|length > 1 }}</span></h3>
     <div class="grid">
-      {% for c in comparators %}
+      {% for c in tcomps %}
       <a class="card comp" href="/en/{{ c.slug }}">
         <span class="k">{{ c.category }}</span>
         <span class="t">{{ c.nav_label }}</span>
@@ -40,6 +47,7 @@
       </a>
       {% endfor %}
     </div>
+    {% endfor %}
   </section>
   <section>
     <h2>{{ en.home.why_title }}</h2>
