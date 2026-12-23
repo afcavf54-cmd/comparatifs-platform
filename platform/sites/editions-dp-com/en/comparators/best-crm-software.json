@@ -47,6 +47,9 @@
    "cons": [
     "Expensive to start",
     "Older-looking interface"
+   ],
+   "details": [
+    "Keap is more expensive than many CRMs because it bundles marketing automation, payments and booking. Plans are based on contacts and users, and onboarding support is included to help set up first campaigns. It works best for coaches, consultants and local service providers that want to automate repetitive follow-ups. Teams focused purely on B2B pipeline management may find better value in Pipedrive or HubSpot. Small teams that grow into it often use it as their entire customer, marketing and billing system."
    ]
   },
   {
@@ -67,7 +70,11 @@
     "Limited value outside Google",
     "Automation on higher plans"
    ],
-   "price_value": 9
+   "price_value": 9,
+   "details": [
+    "Plans are priced per user with discounts for annual billing, and the higher tiers unlock automation, forecasting and integrations with marketing tools. Copper is best for agencies, consultants and B2B service firms whose work happens in Google Workspace and depends on relationships rather than volume. Teams on Microsoft 365 should look elsewhere, since most of Copper's advantages disappear outside Google's ecosystem. A free trial lets you connect your Gmail account and see records created from real conversations.",
+    "Reviews consistently praise how little training new users need."
+   ]
   },
   {
    "slug": "close",
@@ -87,7 +94,10 @@
     "Minimal marketing features",
     "Basic reporting at entry level"
    ],
-   "price_value": 19
+   "price_value": 19,
+   "details": [
+    "Close keeps pricing public and simple, with a Solo plan for individuals and team plans that add sequences, the power dialer and custom reporting. Calling minutes are charged separately at low rates. It is ideal for inside sales and SDR teams that spend most of the day on the phone and in email. Companies that need marketing automation or complex account hierarchies will want a broader platform. Its onboarding team helps import data from spreadsheets or another CRM."
+   ]
   },
   {
    "slug": "freshsales",
@@ -107,7 +117,10 @@
     "Fewer customization options",
     "Some reports on higher plans"
    ],
-   "price_value": 9
+   "price_value": 9,
+   "details": [
+    "Paid plans start low and scale by features rather than steep jumps, and phone credits are bought separately. A free trial lets you test calling and sequences before paying. Freshsales suits small and mid-size businesses that want communication tools included instead of paying for separate dialers and tracking apps. Companies that need complex custom objects or a huge app marketplace may lean toward Salesforce or HubSpot. Freshworks also offers a marketing suite that shares the same contact database."
+   ]
   },
   {
    "slug": "attio",
@@ -127,7 +140,10 @@
     "Smaller integration catalog",
     "Advanced automation on paid plans"
    ],
-   "price_value": 29
+   "price_value": 29,
+   "details": [
+    "The free plan covers small teams, and paid tiers add advanced automations, more records and permissions. Because the data model is so flexible, it pays to plan your objects and attributes before inviting the team. Attio is a strong fit for VC-backed startups, product-led companies and founders who manage investors and customers in one place. Traditional sales teams that need a built-in dialer may find older CRMs more complete. Its Chrome extension and API also let technical teams capture leads from almost anywhere."
+   ]
   },
   {
    "slug": "monday-crm",
@@ -148,7 +164,10 @@
     "Lighter calling and email tools"
    ],
    "price_value": 12,
-   "shot": "monday-crm"
+   "shot": "monday-crm",
+   "details": [
+    "monday CRM is billed in seat bundles, starting at three seats, so a team of four pays for five on some plans. The Standard plan is usually the minimum for email integration and automations. It is a natural choice if your company already runs projects in monday.com, because sales and delivery share one workspace. Teams that make many calls or need deep sales analytics may prefer a sales-first CRM. Its templates for sales pipelines, contact management and post-sale onboarding speed up the first week of setup."
+   ]
   },
   {
    "slug": "zoho-crm",
@@ -169,7 +188,10 @@
     "Support depends on your plan"
    ],
    "price_value": 14,
-   "shot": "zoho-crm"
+   "shot": "zoho-crm",
+   "details": [
+    "The free edition covers three users, and paid plans remain cheaper than most rivals at every tier. Zoho One, which bundles 40-plus apps, can be excellent value for companies that want CRM, books, help desk and HR from one vendor. The trade-offs are a denser interface and support quality that depends on the plan. Zoho CRM suits cost-aware teams that are willing to spend a little time on setup in exchange for a lot of features."
+   ]
   },
   {
    "slug": "salesforce",
@@ -190,7 +212,10 @@
     "More setup than lighter CRMs"
    ],
    "price_value": 25,
-   "shot": "salesforce"
+   "shot": "salesforce",
+   "details": [
+    "The entry price is reasonable, but most companies eventually move to Pro Suite or Enterprise, where per-user costs rise sharply and implementation partners are often needed. Budget for admin time or a consultant if your process is complex. Salesforce is the safest bet for companies that expect rapid growth, multiple teams or strict reporting requirements. For a five-person sales team that just needs a pipeline, it is often more than necessary."
+   ]
   },
   {
    "slug": "pipedrive",
@@ -211,7 +236,10 @@
     "No free tier"
    ],
    "price_value": 14,
-   "shot": "pipedrive"
+   "shot": "pipedrive",
+   "details": [
+    "Plans are priced per user, and add-ons such as Campaigns for email marketing, LeadBooster for lead capture or Smart Docs are billed on top. A 14-day trial lets you import data and test the pipeline with real deals. Pipedrive fits teams of 2 to 50 sellers with a clear, repeatable sales process. If you need marketing automation and service tickets in the same tool, a broader suite like HubSpot or Zoho may be a better long-term home."
+   ]
   },
   {
    "slug": "hubspot-crm",
@@ -232,7 +260,10 @@
     "Some reports require paid hubs"
    ],
    "price_value": 15,
-   "shot": "hubspot"
+   "shot": "hubspot",
+   "details": [
+    "Pricing is the point to watch. The free CRM is genuinely useful, Starter seats are affordable, but Professional tiers cost several hundred dollars per month and add onboarding fees. Plan your next two years before committing. HubSpot suits companies that want one vendor for sales, marketing and support, and that value polish and training content over the lowest possible price. Very small sales-only teams may find Pipedrive or Zoho cheaper for similar day-to-day pipeline work."
+   ]
   }
  ],
  "criteria": [

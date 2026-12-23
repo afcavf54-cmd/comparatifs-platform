@@ -48,7 +48,11 @@
     "Invoicing is limited",
     "Advanced features need higher plans"
    ],
-   "price_value": 9
+   "price_value": 9,
+   "details": [
+    "Toggl Track offers one-click timers, browser extensions for 100+ tools, idle detection, reminders and manual entries. Reports break time down by client, project, task and team member, and billable rates show profitability. Toggl Track also offers a desktop app with automatic tracking suggestions. Its Pomodoro timer and calendar integration help individuals plan focused work, and team dashboards show workload balance. Toggl Track's privacy-first approach avoids screenshots and keystroke monitoring. Setup takes minutes for any team size.",
+    "Our verdict: the best overall time tracker for most teams."
+   ]
   },
   {
    "slug": "clockify",
@@ -68,7 +72,11 @@
     "Interface less polished",
     "Some features scattered across plans"
    ],
-   "price_value": 3.99
+   "price_value": 3.99,
+   "details": [
+    "Clockify offers timers, timesheets, kiosks for shared devices, project budgets, invoicing, scheduling, expenses and GPS tracking on higher plans. Integrations connect to many project management tools. Its reports can be exported to PDF, CSV or Excel and shared with clients, and its approval workflows support payroll and billing. Mobile and desktop apps work offline and sync automatically. Setup takes minutes, and its interface is available in many languages for international teams.",
+    "Our verdict: the best free time tracker for teams of any size, with affordable upgrades."
+   ]
   },
   {
    "slug": "harvest",
@@ -88,7 +96,11 @@
     "Free plan very limited",
     "No advanced scheduling"
    ],
-   "price_value": 11
+   "price_value": 11,
+   "details": [
+    "Harvest tracks time and expenses, sets project budgets and alerts, and turns billable hours into invoices that can be paid online. Integrations with Asana, Trello, Jira and QuickBooks are well established. Its Forecast add-on schedules people across projects, helping agencies plan capacity. Mobile apps let users track time and expenses on the go, including receipt photos. A free trial lets you test invoicing and budgets with real projects.",
+    "Our verdict: the best choice for agencies that invoice clients from tracked hours."
+   ]
   },
   {
    "slug": "hubstaff",
@@ -107,6 +119,10 @@
    "cons": [
     "Monitoring features can feel intrusive",
     "Costs grow with add-ons"
+   ],
+   "details": [
+    "Hubstaff tracks time with optional activity levels, screenshots, app and URL tracking, and GPS for mobile teams. Payroll, invoicing, scheduling and attendance features help manage remote and field workforces. Its geofencing automatically starts and stops timers when employees arrive at job sites, and its payroll features pay workers based on tracked hours. Integrations connect project tools and payment providers. A free trial lets you test tracking and payroll with your team.",
+    "Our verdict: a strong option for managing remote and field teams with proof of work."
    ]
   },
   {
@@ -127,7 +143,11 @@
     "Monitoring may hurt trust",
     "Interface dated in places"
    ],
-   "price_value": 5.9
+   "price_value": 5.9,
+   "details": [
+    "Time Doctor combines time tracking with productivity analytics, distraction alerts, screenshots and payroll integrations. It works offline and offers reports on focus time and work patterns. Its integrations with project management tools like Asana, Trello and Jira let employees track time against tasks. Reports show productive and unproductive time based on configurable categories. A free trial lets you test its productivity analytics with your team before buying.",
+    "Our verdict: detailed productivity data for remote teams and outsourcing firms."
+   ]
   },
   {
    "slug": "timecamp",
@@ -147,7 +167,11 @@
     "Reports less flexible than Toggl",
     "Fewer integrations"
    ],
-   "price_value": 2.99
+   "price_value": 2.99,
+   "details": [
+    "TimeCamp offers automatic time tracking, timesheets, attendance, billing rates and invoices. Integrations connect many project tools, and the free plan works well for small teams. Its productivity tracking shows how much time is spent on different applications and websites, and its attendance module tracks absences and leave. Integrations cover Asana, Trello, Jira and many more tools. A free trial unlocks paid features, and setup takes only minutes for small teams.",
+    "Our verdict: a budget-friendly tracker with useful automatic tracking features."
+   ]
   },
   {
    "slug": "everhour",
@@ -167,7 +191,11 @@
     "Best with supported PM tools",
     "Fewer features standalone"
    ],
-   "price_value": 8.5
+   "price_value": 8.5,
+   "details": [
+    "Everhour adds timers inside Asana, ClickUp, Trello, Jira, Basecamp and other tools, and tracks budgets, estimates and invoices on the same projects. Its estimates and budgets alert you when tasks or projects go over plan, and its reports can be customized and shared with clients. Resource planning helps managers balance workloads. A free trial lets you test it inside your project tool with your own team.",
+    "Our verdict: the best time tracker for teams that work inside project management tools."
+   ]
   },
   {
    "slug": "quickbooks-time",
@@ -187,7 +215,11 @@
     "Best only within QuickBooks",
     "Per-user costs add up"
    ],
-   "price_value": 20
+   "price_value": 20,
+   "details": [
+    "QuickBooks Time provides a mobile time clock with GPS, job codes, scheduling and timesheet approvals, syncing hours to QuickBooks payroll and invoicing. Its geofencing reminders prompt employees to clock in at job sites, and its scheduling tools let managers assign shifts and jobs. Reports help prepare payroll and job costing. A free trial lets you test its mobile time clock and scheduling features with your own crews. Its reports simplify job costing.",
+    "Our verdict: the best choice for hourly crews already using QuickBooks payroll."
+   ]
   },
   {
    "slug": "timely",
@@ -206,6 +238,10 @@
    "cons": [
     "Higher price",
     "Needs review habit to stay accurate"
+   ],
+   "details": [
+    "Timely records activity automatically across apps and documents and uses AI to draft timesheets for review. Project dashboards and team planning features help track capacity. Its Memory tracker records time spent in apps and documents privately, and users decide what to share with managers. Capacity planning and project dashboards help teams avoid overload. A free trial lets you see AI-drafted timesheets based on your own work before paying anything.",
+    "Our verdict: the best automatic time tracker for people who hate timers."
    ]
   },
   {
@@ -225,6 +261,10 @@
    "cons": [
     "Interface less modern",
     "Fewer integrations"
+   ],
+   "details": [
+    "ClickTime focuses on timesheets, approvals, budgets and resource planning, including grant tracking for nonprofits. Its timesheet approvals, overtime rules and leave tracking support compliance, and resource management helps plan staffing across projects. Reports cover utilization, budgets and billable hours. A free trial lets you test timesheets and approvals with your team, and implementation support helps configure projects, budgets and overtime rules.",
+    "Our verdict: a reliable timesheet and resource planning tool for professional services firms and nonprofits that need strong approvals and budget control."
    ]
   }
  ],

@@ -47,6 +47,10 @@
    "cons": [
     "Pricing on request",
     "Needs admin time"
+   ],
+   "details": [
+    "Pricing is not public and depends on modules and seat count, usually on annual terms. Salesloft is designed for sales organizations that want a polished experience and strong coaching tools. Smaller teams or founders running outbound alone should look at lighter, flat-priced tools first. Its focus on user experience helps adoption among reps, and integrations with Salesforce, Dynamics and HubSpot are mature. It competes directly with Outreach, and many teams choose based on interface preference and pricing negotiations.",
+    "Bottom line: polished, powerful and priced for scale."
    ]
   },
   {
@@ -66,6 +70,10 @@
    "cons": [
     "Annual contracts",
     "Too much for small teams"
+   ],
+   "details": [
+    "Pricing is custom and usually involves annual contracts with minimum seat counts, plus onboarding services. Outreach is built for mid-market and enterprise sales organizations with dedicated SDR and AE teams and RevOps support. Startups with a handful of reps will find it heavy and expensive for their needs. Implementation support and a large partner ecosystem help large teams roll it out across regions. Its analytics help sales leaders understand which activities actually drive revenue, which justifies the investment for many organizations.",
+    "Best for large teams."
    ]
   },
   {
@@ -87,7 +95,10 @@
     "Data quality varies"
    ],
    "price_value": 49,
-   "shot": "apollo"
+   "shot": "apollo",
+   "details": [
+    "The free plan includes monthly credits and basic sequences, while paid plans add more credits, advanced filters and integrations. Deliverability features are less advanced than specialist tools, so many teams pair Apollo data with Instantly or Smartlead for sending. Apollo is a popular all-in-one starting point for startups building their first outbound process. Its huge user base means plenty of tutorials and templates, and the free plan is enough to test whether outbound works for your business before spending money. Many startups keep Apollo as their main prospecting database for years."
+   ]
   },
   {
    "slug": "mailshake",
@@ -107,7 +118,11 @@
     "Priced per user",
     "Limited deliverability tooling"
    ],
-   "price_value": 29
+   "price_value": 29,
+   "details": [
+    "Pricing is per user, with the cheaper plan focused on email and the higher one adding phone and social steps. Mailshake is a friendly entry point for small sales teams launching outbound for the first time. As volume grows, teams often look for tools with unlimited inboxes and stronger rotation features. Its training resources, including sales engagement courses, help beginners learn outbound best practices while using the tool. Setup takes minutes, and the interface is easy for non-technical users.",
+    "Simple and reliable."
+   ]
   },
   {
    "slug": "woodpecker",
@@ -127,7 +142,11 @@
     "Fewer channels",
     "Dated look"
    ],
-   "price_value": 29
+   "price_value": 29,
+   "details": [
+    "Plans scale with the number of contacted prospects, and add-ons cover warm-up, verification and LinkedIn steps. The interface is functional but less modern than newer rivals. Woodpecker is suited to B2B companies that send moderate volumes and value deliverability safety over advanced features. High-volume senders may get more for their money with Instantly or Saleshandy. Its team has long experience in cold email, and its blog and guides help beginners avoid the most common deliverability mistakes. The agency panel simplifies reporting for client work.",
+    "Setup is quick."
+   ]
   },
   {
    "slug": "reply-io",
@@ -146,6 +165,10 @@
    "cons": [
     "Pricing can be hard to follow",
     "LinkedIn steps need care"
+   ],
+   "details": [
+    "Pricing combines plans for email volume, multichannel seats and the AI SDR, which can be confusing at first. A trial lets you test sequences and AI features. Reply.io suits sales teams that want automation across several channels and are open to AI-assisted prospecting. Users should keep LinkedIn activity at sensible volumes to avoid account restrictions. Its AI assistant can handle common replies and book meetings, which saves time for small sales teams with high volumes. Support and onboarding resources are well rated.",
+    "Templates speed up first campaigns."
    ]
   },
   {
@@ -167,7 +190,10 @@
     "Simple reports"
    ],
    "price_value": 25,
-   "shot": "saleshandy-logiciel-de-cold-emailing-outreach"
+   "shot": "saleshandy-logiciel-de-cold-emailing-outreach",
+   "details": [
+    "Plans are among the cheapest in the category, with prospect limits rather than per-seat charges. Agency features are available on higher tiers. Saleshandy is a great choice for startups and freelancers who want solid deliverability features without committing to an expensive tool. Teams that need advanced CRM synchronization or LinkedIn automation may outgrow it. Its documentation and responsive chat support help small teams set up domains, authentication and warm-up correctly from day one. Prices remain low even as you add many sending accounts and prospects."
+   ]
   },
   {
    "slug": "lemlist",
@@ -188,7 +214,10 @@
     "Best features on upper plans"
    ],
    "price_value": 39,
-   "shot": "lemlist-logiciel-de-cold-emailing-outreach"
+   "shot": "lemlist-logiciel-de-cold-emailing-outreach",
+   "details": [
+    "Pricing is per user, with higher plans adding multichannel steps and more database credits. Lemwarm is included or available as an add-on depending on the plan. lemlist suits teams that prefer fewer, highly personalized messages over sheer volume. Agencies with many sending inboxes may find flat-priced tools like Instantly or Smartlead cheaper at scale. Analytics compare performance by step and channel, and the active lemlist community shares tips on outreach and deliverability. It remains one of the most recognized brands in cold outreach."
+   ]
   },
   {
    "slug": "smartlead",
@@ -209,7 +238,10 @@
     "Support speed varies"
    ],
    "price_value": 39,
-   "shot": "smartlead-ai-logiciel-de-cold-emailing-outreach"
+   "shot": "smartlead-ai-logiciel-de-cold-emailing-outreach",
+   "details": [
+    "Plans are based on active leads and emails sent, with white-label options on higher tiers. The interface packs many options, so expect a few days of learning. Smartlead is ideal for lead generation agencies and growth teams running campaigns for several brands. A single founder sending a few hundred emails a week may find simpler tools more pleasant. Its community, documentation and agency-focused features such as client reporting and billing make it a favorite of lead generation shops. Volume-based plans keep costs predictable as campaigns grow across many clients."
+   ]
   },
   {
    "slug": "instantly",
@@ -230,7 +262,10 @@
     "Lighter analytics"
    ],
    "price_value": 37,
-   "shot": "instantly-ai-logiciel-de-cold-emailing-outreach"
+   "shot": "instantly-ai-logiciel-de-cold-emailing-outreach",
+   "details": [
+    "Instantly's flat pricing is its biggest advantage: unlimited email accounts and warm-up are included on all plans, while lead credits and the CRM are separate subscriptions. A trial lets you test warm-up before launching. It is the go-to tool for founders and agencies sending thousands of emails a day across many domains. Enterprise teams that need deep Salesforce workflows may prefer Outreach or Salesloft. Its active community and frequent product updates are appreciated by agencies that rely on it every day."
+   ]
   }
  ],
  "criteria": [

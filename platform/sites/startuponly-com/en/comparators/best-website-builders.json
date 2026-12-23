@@ -49,7 +49,10 @@
     "Ads on the free plan"
    ],
    "price_value": 17,
-   "shot": "wix-logiciel-de-creation-de-site-web"
+   "shot": "wix-logiciel-de-creation-de-site-web",
+   "details": [
+    "Wix Studio and the classic editor let you place elements freely, while Wix ADI or its AI builder can generate a first version of your site from a few questions. Built-in apps cover bookings, online stores, restaurants, events and member areas, and SEO tools include custom meta tags, structured data and redirects. Hosting, SSL and a mobile editor are included. Wix also offers marketing tools such as email campaigns, social posts and a logo maker."
+   ]
   },
   {
    "slug": "squarespace",
@@ -70,7 +73,10 @@
     "Fewer third-party apps than Wix"
    ],
    "price_value": 16,
-   "shot": "squarespace-logiciel-de-creation-de-site-web"
+   "shot": "squarespace-logiciel-de-creation-de-site-web",
+   "details": [
+    "Squarespace's Fluid Engine editor makes layout adjustments simple, and templates are designed by professionals for portfolios, restaurants, shops and service businesses. Built-in features include blogging, appointment scheduling, member areas, online courses, email campaigns and commerce with inventory management. Analytics show traffic sources and sales in one dashboard. Integrations with Google Workspace, Mailchimp and social networks extend its capabilities, and its domain registration and email marketing tools are tightly integrated. Mobile apps let you edit content and track orders on the go."
+   ]
   },
   {
    "slug": "webflow",
@@ -91,7 +97,11 @@
     "Pricing structure has many layers"
    ],
    "price_value": 14,
-   "shot": "webflow-logiciel-de-creation-de-site-web"
+   "shot": "webflow-logiciel-de-creation-de-site-web",
+   "details": [
+    "Webflow's Designer exposes the box model, flexbox and grid visually, so designers build responsive sites without writing code. The CMS handles blogs, case studies and dynamic content, interactions create animations, and Localization adds multilingual sites. Clean exported code and fast hosting on a global CDN help SEO and Core Web Vitals. Its marketplace offers templates and Libraries of components, and Webflow Analyze and Optimize add analytics and A/B testing.",
+    "Ideal for performance-minded teams."
+   ]
   },
   {
    "slug": "framer",
@@ -112,7 +122,11 @@
     "Smaller app ecosystem"
    ],
    "price_value": 10,
-   "shot": "framer-logiciel-de-creation-de-site-web"
+   "shot": "framer-logiciel-de-creation-de-site-web",
+   "details": [
+    "Framer combines a design canvas similar to Figma with a publishing engine, so layouts, animations and responsive breakpoints are handled visually. AI tools generate page sections and translate content, the CMS powers blogs and changelogs, and hosting includes analytics and A/B testing on higher plans. Collaboration lets designers and marketers edit together, and plugins add forms, maps and integrations. Pages load quickly thanks to built-in optimization, and SEO settings cover meta tags and sitemaps.",
+    "Fast, modern and fun to use."
+   ]
   },
   {
    "slug": "wordpress-com",
@@ -133,7 +147,11 @@
     "More maintenance than closed builders"
    ],
    "price_value": 4,
-   "shot": "wordpress-org-logiciel-de-creation-de-site-web"
+   "shot": "wordpress-org-logiciel-de-creation-de-site-web",
+   "details": [
+    "WordPress.com provides hosted WordPress with automatic updates, backups and security. Lower plans focus on blogging with themes and the block editor, while Business and Commerce plans unlock plugins, custom themes and WooCommerce. Built-in SEO tools and Jetpack features help with performance and stats. Its block editor makes layout changes easier than classic WordPress, and newsletters and paid subscriptions can be added to any site. Thousands of themes cover almost every type of website. Free plans exist for personal blogs.",
+    "Unbeatable for content-first sites."
+   ]
   },
   {
    "slug": "hostinger-website-builder",
@@ -154,7 +172,11 @@
     "Less design flexibility"
    ],
    "price_value": 2.99,
-   "shot": "hostinger-website-builder-logiciel-de-creation-de-site-web"
+   "shot": "hostinger-website-builder-logiciel-de-creation-de-site-web",
+   "details": [
+    "Hostinger's builder offers drag-and-drop editing, AI-generated sites, an AI writer, a logo maker and an online store on higher plans. Hosting, SSL, email accounts and a free domain for the first year on annual plans are bundled. Templates cover common small business needs. Built-in SEO tools, Google Analytics integration and an online store with payment options cover the needs of most small businesses. Sites load quickly thanks to Hostinger's infrastructure.",
+    "Our verdict: unbeatable value for a simple site."
+   ]
   },
   {
    "slug": "shopify",
@@ -175,7 +197,11 @@
     "Apps add to monthly cost"
    ],
    "price_value": 29,
-   "shot": "shopify-logiciel-de-creation-de-site-web"
+   "shot": "shopify-logiciel-de-creation-de-site-web",
+   "details": [
+    "Shopify handles product catalogs, inventory, checkout, shipping labels, taxes and payments, with thousands of themes and apps. Pages and blogs let you publish content, and Shopify POS connects in-person sales. Markets and multi-currency features help sell internationally. Shopify Payments, Shop Pay and built-in fraud analysis simplify checkout, and the admin app lets you manage orders from your phone. Shopify Magic adds AI help for product descriptions and emails.",
+    "The default choice for online stores."
+   ]
   },
   {
    "slug": "duda",
@@ -195,7 +221,11 @@
     "Less known to end users",
     "Higher plans needed for team features"
    ],
-   "price_value": 19
+   "price_value": 19,
+   "details": [
+    "Duda offers white-label editors, client permissions, reusable templates and widgets, and a team workspace for agencies. Sites are built for speed and score well on Core Web Vitals. APIs let SaaS platforms embed Duda as their own website builder. Its widget library covers forms, booking, ecommerce and multilingual content, and sites can be updated in bulk across clients. Built-in analytics and client reporting help agencies show value. Free trials are available.",
+    "Our verdict: a strong platform for agencies that build many client sites."
+   ]
   },
   {
    "slug": "godaddy-websites",
@@ -214,6 +244,10 @@
    "cons": [
     "Limited design control",
     "Upsells across the platform"
+   ],
+   "details": [
+    "GoDaddy's builder uses AI to create a site from a few questions, then lets you edit sections with simple controls. Marketing tools include email campaigns, social posts and SEO suggestions, and appointments and online store features are available on higher plans. Built-in SEO guidance, appointment booking and a simple store cover common local business needs. The mobile app lets owners edit their site and respond to messages on the go.",
+    "Fine for very simple needs."
    ]
   },
   {
@@ -233,6 +267,10 @@
    "cons": [
     "One-page sites only",
     "No blog or ecommerce"
+   ],
+   "details": [
+    "Carrd builds responsive one-page sites from templates for profiles, landing pages and forms. Pro plans add custom domains, forms, embeds, Google Analytics and payment widgets through Stripe or PayPal. Templates cover landing pages, profiles, portfolios and forms, and the editor makes it easy to adjust colors, fonts and sections. Sites are lightweight and load very quickly on mobile. A free plan covers basic one-page sites with Carrd branding.",
+    "Our verdict: the best value on the web for single-page sites, launches and personal profiles."
    ]
   }
  ],

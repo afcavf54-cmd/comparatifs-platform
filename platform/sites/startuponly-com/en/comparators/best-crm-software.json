@@ -49,7 +49,10 @@
     "Advanced reporting locked behind higher plans"
    ],
    "price_value": 15,
-   "shot": "hubspot"
+   "shot": "hubspot",
+   "details": [
+    "In daily use, reps log calls and emails from Gmail or Outlook with the HubSpot extension, and every interaction appears on the contact timeline automatically. Deal boards, tasks and meeting links come standard, while Starter adds simple sequences and the ability to remove HubSpot branding from forms and emails. Growing teams can turn on Marketing Hub or Service Hub later without migrating data, which is the main reason many startups begin here and stay for years."
+   ]
   },
   {
    "slug": "pipedrive",
@@ -70,7 +73,10 @@
     "Marketing features are paid add-ons"
    ],
    "price_value": 14,
-   "shot": "pipedrive"
+   "shot": "pipedrive",
+   "details": [
+    "Each deal card shows its value, owner, age and next activity, and the board highlights deals that have no follow-up planned. Email sync, a meeting scheduler, web forms and a chatbot are available, and the AI assistant suggests the next best action based on past wins. Workflow automations can move deals, assign owners or send templates when stages change. The Marketplace offers hundreds of integrations, from calling tools to invoicing apps."
+   ]
   },
   {
    "slug": "salesforce",
@@ -91,7 +97,10 @@
     "Often needs an admin or consultant"
    ],
    "price_value": 25,
-   "shot": "salesforce"
+   "shot": "salesforce",
+   "details": [
+    "Starter Suite bundles lead and opportunity management, email integration, simple marketing emails and case management in one guided setup. Higher editions add forecasting, territory management, advanced approval processes and Einstein AI features that score leads and summarize calls. Reports and dashboards are among the most flexible on the market, and admins can build custom objects and automations with Flow without writing code. Thousands of certified consultants and a huge Trailhead learning library make it easy to find help when you need it."
+   ]
   },
   {
    "slug": "zoho-crm",
@@ -112,7 +121,10 @@
     "Support quality varies by plan"
    ],
    "price_value": 14,
-   "shot": "zoho-crm"
+   "shot": "zoho-crm",
+   "details": [
+    "Zoho CRM includes workflow rules, assignment rules, web forms, sales sequences called Cadences, and Zia, an assistant that predicts deal outcomes and suggests the best time to contact leads. Canvas lets you redesign record layouts visually, and the Blueprint feature enforces each step of a sales process. Native apps cover phone, email, social and inventory, and the mobile app works offline. Data can be imported from spreadsheets or other CRMs with a guided migration tool."
+   ]
   },
   {
    "slug": "monday-crm",
@@ -133,7 +145,10 @@
     "Email and calling are less advanced than sales-first CRMs"
    ],
    "price_value": 12,
-   "shot": "monday-crm"
+   "shot": "monday-crm",
+   "details": [
+    "Boards can be shaped for leads, contacts, accounts and deals, with column types for status, dates, amounts and files. Automations such as sending a templated email when a deal reaches a stage, or creating a project board when a deal is won, are built with simple recipes. Email sync with Gmail and Outlook, activity timelines and sales forecasting are available on higher plans. A free trial lets you build a pipeline with your own deals before choosing a plan."
+   ]
   },
   {
    "slug": "attio",
@@ -153,7 +168,11 @@
     "Younger product with fewer integrations",
     "Advanced automations need higher plans"
    ],
-   "price_value": 29
+   "price_value": 29,
+   "details": [
+    "Attio syncs your email and calendar to create people and company records automatically, then enriches them with data such as headcount, funding and social profiles. Lists can be built for any process, from fundraising to hiring partners, and views switch between table and board layouts. Workflows, sequences and reporting have matured quickly, and the API makes it easy to push product usage data into the CRM.",
+    "Teams can usually be up and running within a single afternoon."
+   ]
   },
   {
    "slug": "freshsales",
@@ -173,7 +192,10 @@
     "Customization is more limited than Salesforce",
     "Some reports require higher tiers"
    ],
-   "price_value": 9
+   "price_value": 9,
+   "details": [
+    "Freshsales gives each rep a built-in phone line with call recording, email tracking with open alerts, and website chat that feeds leads straight into the CRM. Freddy AI scores contacts, forecasts revenue and flags deals at risk. Sales sequences automate follow-ups across email and SMS, and territory rules distribute leads fairly. Integration with Freshdesk shows support tickets on the contact record. Mobile apps let field sellers log visits and check deal history between meetings."
+   ]
   },
   {
    "slug": "close",
@@ -193,7 +215,10 @@
     "Fewer marketing features",
     "Reporting is basic on entry plans"
    ],
-   "price_value": 19
+   "price_value": 19,
+   "details": [
+    "Close includes a power dialer and predictive dialer, call recording and coaching, two-way SMS, and email sequences that mix calls and emails. Smart Views filter leads by any criteria and turn into calling lists in one click. Built-in reporting covers activity, funnel and rep performance, and integrations with Zapier and Segment connect the rest of the stack. Templates and snippets let reps personalize emails quickly, and every activity is logged automatically."
+   ]
   },
   {
    "slug": "copper",
@@ -213,7 +238,10 @@
     "Less useful outside Google Workspace",
     "Limited automation on entry plans"
    ],
-   "price_value": 9
+   "price_value": 9,
+   "details": [
+    "Copper adds a sidebar to Gmail and Google Calendar that shows the contact's history and lets you create leads, opportunities and tasks without leaving the inbox. Files from Google Drive attach to records automatically, and Google Sheets reports can be refreshed from CRM data. Pipelines support different sales processes, and simple automations assign tasks when deals change stage. Its interface needs almost no training, which keeps adoption high in small teams that dislike data entry."
+   ]
   },
   {
    "slug": "keap",
@@ -232,6 +260,9 @@
    "cons": [
     "Expensive entry price",
     "Interface less modern than competitors"
+   ],
+   "details": [
+    "Keap's campaign builder lets you design follow-up sequences visually, with triggers such as form submissions, purchases or appointment bookings. Quotes, invoices, recurring payments and a simple online store sit next to the CRM, so a service business can take payment and trigger onboarding emails automatically. Text messaging and a business phone line are also available in North America. Templates for common campaigns, such as lead nurturing or appointment reminders, help new users get started in days."
    ]
   }
  ],

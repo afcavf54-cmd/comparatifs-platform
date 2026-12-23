@@ -48,7 +48,11 @@
     "Client limits on lower plans",
     "Full accounting is lighter than QuickBooks"
    ],
-   "price_value": 21
+   "price_value": 21,
+   "details": [
+    "FreshBooks lets you create branded invoices, set up recurring billing, track time and expenses, send estimates and proposals, and accept card and ACH payments. Automatic late-payment reminders and deposits help cash flow, and reports cover profit and loss and sales tax. Mobile apps let you invoice from anywhere. Its client portal lets customers view invoices, approve estimates and pay in a few clicks. A 30-day free trial requires no credit card.",
+    "Our verdict: the most pleasant invoicing experience for service-based small businesses."
+   ]
   },
   {
    "slug": "quickbooks-online",
@@ -69,7 +73,11 @@
     "Frequent price increases"
    ],
    "price_value": 38,
-   "shot": "quickbooks-logiciel-de-facturation"
+   "shot": "quickbooks-logiciel-de-facturation",
+   "details": [
+    "QuickBooks Online offers invoices, estimates, bank feeds, expense tracking, reports and sales tax tools, with add-ons for payroll and time tracking. Online payments through QuickBooks Payments let clients pay by card or ACH, and the app ecosystem covers most industries. Mobile apps let you snap receipts and send invoices on the go, and automatic categorization speeds up bookkeeping. Its marketplace connects hundreds of apps. A free trial or introductory discount is usually offered.",
+    "Our verdict: the safest choice when you need invoicing and full accounting."
+   ]
   },
   {
    "slug": "xero",
@@ -89,7 +97,11 @@
     "Invoice limits on the entry plan",
     "US payroll via partner"
    ],
-   "price_value": 20
+   "price_value": 20,
+   "details": [
+    "Xero provides invoices, quotes, bank reconciliation, bills, expense claims and reporting, with unlimited users on all plans. Online payments through Stripe and GoCardless, recurring invoices and automatic reminders speed up collections. The app marketplace adds inventory, payroll and CRM integrations. Mobile apps support invoicing, receipts and reconciliation, and Hubdoc captures bills automatically. Multi-currency is available on higher plans. A free trial lets you test bank feeds and invoicing with real data.",
+    "Our verdict: a clean, capable QuickBooks alternative with unlimited users on every plan."
+   ]
   },
   {
    "slug": "zoho-invoice",
@@ -110,7 +122,11 @@
     "Full accounting requires Zoho Books"
    ],
    "price_value": 0,
-   "shot": "zoho-invoice-logiciel-de-facturation"
+   "shot": "zoho-invoice-logiciel-de-facturation",
+   "details": [
+    "Zoho Invoice offers customizable templates, estimates, recurring invoices, payment reminders, time tracking, expenses and a client portal, all for free. It accepts online payments through gateways such as Stripe and PayPal and supports multiple currencies and languages. Its time tracking and expense features let you bill projects accurately, and mobile apps support invoicing on the go. Automated workflows send thank-you notes and reminders. No credit card is required to start using it today.",
+    "Our verdict: the best completely free invoicing tool available."
+   ]
   },
   {
    "slug": "wave",
@@ -130,7 +146,11 @@
     "Limited support on free plan",
     "Fewer integrations"
    ],
-   "price_value": 16
+   "price_value": 16,
+   "details": [
+    "Wave offers unlimited invoices, estimates, receipts and basic double-entry accounting for free. Payments by card and bank transfer are processed for a fee, and the Pro plan adds automatic bank imports, receipt scanning and recurring billing with auto-payments. Its receipt scanning, reports and bank connections cover the essentials of small business bookkeeping. Payments land in your bank account within a few business days. Sign-up takes minutes and requires no card.",
+    "Our verdict: great free bookkeeping and invoicing for solo businesses."
+   ]
   },
   {
    "slug": "square-invoices",
@@ -151,7 +171,11 @@
     "Basic reporting"
    ],
    "price_value": 0,
-   "shot": ""
+   "shot": "",
+   "details": [
+    "Square Invoices lets you send invoices, estimates and recurring billing for free, with clients paying online by card, ACH or digital wallets. It integrates with Square POS, appointments and Square Banking, so payments land in one place. Clients can save cards on file for recurring billing, and you can track invoice status in real time from your phone. Estimates convert into invoices in one click. Invoices can include deposits and milestones.",
+    "Our verdict: an easy, free option for existing Square users."
+   ]
   },
   {
    "slug": "stripe-invoicing",
@@ -171,7 +195,11 @@
     "Per-invoice fees on top of payment fees",
     "Less friendly for non-technical users"
    ],
-   "shot": "stripe-billing-logiciel-de-gestion-abonnements"
+   "shot": "stripe-billing-logiciel-de-gestion-abonnements",
+   "details": [
+    "Stripe Invoicing creates one-off and recurring invoices from the dashboard or API, supports many payment methods and currencies, and automatically retries failed payments. Hosted invoice pages, reminders and accounting integrations reduce manual work. Its no-code dashboard makes it usable by non-developers for simple needs, and revenue recovery tools reduce failed payments. Integrations with accounting software like QuickBooks and Xero are available. There is no monthly subscription fee.",
+    "Our verdict: the best invoicing option for tech companies already on Stripe."
+   ]
   },
   {
    "slug": "honeybook",
@@ -191,7 +219,11 @@
     "US and Canada only",
     "Less suited to product businesses"
    ],
-   "price_value": 36
+   "price_value": 36,
+   "details": [
+    "HoneyBook combines proposals, contracts, invoices, payment schedules and scheduling into client workflows. Automations send reminders and follow-ups, and a client portal keeps all documents in one place. Templates are designed for photographers, planners, designers and coaches. Payment reminders, autopay and installment plans help clients pay on time, and AI tools draft emails and proposals. Integrations connect Google Calendar, QuickBooks and Zapier. A free trial covers all core features.",
+    "Our verdict: the best client-flow tool for creative service businesses in North America."
+   ]
   },
   {
    "slug": "bonsai",
@@ -211,7 +243,11 @@
     "Fewer integrations",
     "Advanced features on higher plans"
    ],
-   "price_value": 21
+   "price_value": 21,
+   "details": [
+    "Bonsai covers proposals, contracts, client portals, time tracking, invoicing, expense tracking and simple tax estimates. Contract templates are written for freelancers, and automatic reminders reduce late payments. Bonsai's tax tools estimate quarterly payments and track write-offs, which is helpful for US freelancers. Client portals and automatic reminders keep projects organized and invoices paid on time. A free trial lets you send your first proposals and invoices to real clients.",
+    "Our verdict: a well-rounded business toolkit for freelancers that covers the whole client lifecycle from proposal to payment."
+   ]
   },
   {
    "slug": "invoice-ninja",
@@ -230,6 +266,10 @@
    "cons": [
     "Interface less polished",
     "Support mainly community-based on free plan"
+   ],
+   "details": [
+    "Invoice Ninja supports quotes, recurring invoices, time tracking, expenses, a client portal and more than 40 payment gateways. It can be used in the cloud or self-hosted, and its source code is open. Its client portal lets customers view, approve and pay quotes and invoices, and recurring billing supports subscriptions. Time tracking and expenses can be converted into invoices with a few clicks. Self-hosting is free for unlimited clients.",
+    "Our verdict: a flexible, open-source option with lots of payment choices."
    ]
   }
  ],

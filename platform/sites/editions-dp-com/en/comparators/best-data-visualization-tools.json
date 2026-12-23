@@ -47,6 +47,10 @@
    "cons": [
     "Not for deep analysis",
     "Advanced features paid"
+   ],
+   "details": [
+    "The free plan covers a few data sources and dashboards, and paid plans unlock more connections and features. Databox is perfect for marketing teams and agencies reporting on KPIs. It is not designed for complex data modeling or ad hoc analysis. Agencies use its client accounts and white-label options to deliver monthly reports quickly. It complements rather than replaces a full BI tool for companies with complex data needs. Its free plan is generous for small teams.",
+    "Bottom line: ideal for agencies and marketing teams that report on KPIs every week."
    ]
   },
   {
@@ -68,7 +72,11 @@
     "Limits on very large data"
    ],
    "price_value": 24,
-   "shot": "zoho-analytics-logiciel-de-data-visualisation"
+   "shot": "zoho-analytics-logiciel-de-data-visualisation",
+   "details": [
+    "Plans are affordable and scale by users and rows. Zoho Analytics is an excellent choice for small businesses that want BI without enterprise prices, especially if they use other Zoho apps. Very large datasets may hit plan limits. Its pricing makes it one of the most accessible BI tools for small companies, and Zoho's broader suite means many data sources connect natively. Support quality depends on the plan. A free trial unlocks premium features for testing.",
+    "Bottom line: strong value for money, especially for companies that already rely on other Zoho applications."
+   ]
   },
   {
    "slug": "thoughtspot",
@@ -87,6 +95,10 @@
    "cons": [
     "Needs clean models",
     "Premium price"
+   ],
+   "details": [
+    "Pricing is custom and positioned above SMB tools. ThoughtSpot works best on well-modeled cloud data and for organizations that want broad self-service. Companies with messy data should invest in modeling first. Its search-first approach appeals to executives and business users who do not want to learn a BI tool. Success depends on a well-modeled data layer, so plan time with your data team. Its embedded offering suits SaaS product teams.",
+    "Bottom line: impressive natural language analytics that shine once your data model is clean and well documented."
    ]
   },
   {
@@ -106,6 +118,10 @@
    "cons": [
     "Needs a warehouse",
     "Pricing on request"
+   ],
+   "details": [
+    "Pricing is custom and assumes you already have a cloud data warehouse. Sigma is a great fit for companies that want finance and operations teams to analyze warehouse data in a familiar way. Companies without a warehouse should start elsewhere. Its familiarity for Excel users speeds adoption in finance and operations teams. Security inherits warehouse permissions, which simplifies governance for data teams responsible for compliance. Its pricing is negotiated directly with the sales team.",
+    "Bottom line: a great fit for finance and operations teams who think in spreadsheets but work with warehouse-scale data."
    ]
   },
   {
@@ -125,6 +141,10 @@
    "cons": [
     "Unpredictable credit pricing",
     "Costly at scale"
+   ],
+   "details": [
+    "Pricing is based on consumption credits, which can make budgeting difficult. Domo suits business teams that want an all-in-one cloud platform without building a data stack. Cost-conscious teams should model credit usage carefully before signing. Customer success and training help teams adopt the platform, and its mobile experience is often cited as one of the best. A free trial helps estimate credit consumption before committing to a contract. It suits teams that prefer one vendor for everything.",
+    "Bottom line: impressive breadth and connectors, best for business teams without a dedicated data engineering function."
    ]
   },
   {
@@ -146,7 +166,11 @@
     "Fine permissions on paid plans"
    ],
    "price_value": 85,
-   "shot": "metabase-cloud-logiciel-de-data-visualisation"
+   "shot": "metabase-cloud-logiciel-de-data-visualisation",
+   "details": [
+    "Metabase Cloud plans start with a small team allowance, and Pro adds permissions, SSO and embedding features. It is ideal for startups that want analytics on their database within an afternoon. Visual polish and advanced governance are less extensive than enterprise BI tools. A large open-source community contributes connectors and answers questions, and the cloud version removes the need to manage servers. Self-hosting keeps data fully under your control.",
+    "Bottom line: free, fast and friendly, an ideal first BI tool for small data-driven teams."
+   ]
   },
   {
    "slug": "qlik-sense",
@@ -166,7 +190,11 @@
     "Less intuitive at first",
     "Complex pricing"
    ],
-   "shot": "qlik-sense-business-logiciel-de-data-visualisation"
+   "shot": "qlik-sense-business-logiciel-de-data-visualisation",
+   "details": [
+    "Pricing includes a Starter plan for small teams and capacity-based enterprise options. Qlik suits organizations that combine many data sources and want exploratory analysis. Newcomers may need training to get comfortable with the interface. Its partner network and training resources help organizations roll it out widely. Customers often praise its speed on large data volumes, while noting that building polished dashboards takes practice. Training courses are widely available.",
+    "Bottom line: fast and flexible, but expect a learning curve before users feel comfortable building their own analyses."
+   ]
   },
   {
    "slug": "looker",
@@ -186,7 +214,11 @@
     "Requires modeling skills",
     "Enterprise pricing"
    ],
-   "shot": "looker-studio-google-logiciel-de-data-visualisation"
+   "shot": "looker-studio-google-logiciel-de-data-visualisation",
+   "details": [
+    "Looker requires a modeling effort and is priced for mid-size and large companies, while Looker Studio is free and quick to start. Looker suits data teams on Google Cloud that want governed self-service. Marketing teams that just need dashboards from Google tools can stay on Looker Studio. Its integration with Gemini AI helps users ask questions in natural language, and Google Cloud customers can often bundle it into existing agreements. Setup requires LookML skills.",
+    "Bottom line: a strong governed BI choice for BigQuery users willing to invest in modeling."
+   ]
   },
   {
    "slug": "tableau",
@@ -207,7 +239,11 @@
     "Governance needs setup"
    ],
    "price_value": 75,
-   "shot": "tableau-explorer-logiciel-de-data-visualisation"
+   "shot": "tableau-explorer-logiciel-de-data-visualisation",
+   "details": [
+    "Licensing distinguishes Creator, Explorer and Viewer roles, and Creator seats are expensive. Tableau suits organizations with dedicated analysts who need advanced visual exploration. Companies looking mainly for low-cost sharing of standard reports may prefer Power BI. Tableau Public lets anyone learn the tool for free and publish visualizations, and the community regularly shares workbooks, which makes hiring skilled analysts easier. Training is widely available online.",
+    "Bottom line: powerful and beautiful, but best justified when analysts will use it daily to explore data and build dashboards for others."
+   ]
   },
   {
    "slug": "power-bi",
@@ -228,7 +264,11 @@
     "DAX takes practice"
    ],
    "price_value": 14,
-   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation"
+   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation",
+   "details": [
+    "Pro licenses are inexpensive per user, Premium Per User adds larger datasets and advanced features, and Fabric capacity covers enterprise needs. Power BI is the most cost-effective option for organizations already on Microsoft 365. Mac users need workarounds, and mastering DAX takes time. Its monthly updates regularly add new visuals, connectors and AI features, and a huge community shares templates and tutorials.",
+    "Bottom line: hard to beat on price, features and ecosystem for any team already working in Excel and Teams."
+   ]
   }
  ],
  "criteria": [

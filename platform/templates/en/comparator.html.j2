@@ -121,6 +121,7 @@ details.faq p{margin-top:10px;color:#2A3245}
       <div class="rv-grid">
         <div>
           <p>{{ b.summary }}</p>
+          {% for d in b.details or [] %}<p>{{ d }}</p>{% endfor %}
           <div class="pc">
             <div class="pros"><h4>Pros</h4><ul>{% for x in b.pros %}<li>{{ x }}</li>{% endfor %}</ul></div>
             <div class="cons"><h4>Cons</h4><ul>{% for x in b.cons %}<li>{{ x }}</li>{% endfor %}</ul></div>

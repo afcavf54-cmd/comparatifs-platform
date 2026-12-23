@@ -49,7 +49,11 @@
     "DAX formulas take time to master"
    ],
    "price_value": 14,
-   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation"
+   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation",
+   "details": [
+    "Power BI Desktop lets analysts model data, write DAX measures and design reports, then publish them to the Power BI service for sharing. Copilot features draft reports and explain visuals, and Power Query connects to hundreds of sources from Excel to SQL Server and Salesforce. Row-level security and workspaces support governance. Mobile apps and Teams integration make dashboards easy to share across the company.",
+    "Our verdict: the best value BI platform for Microsoft-centric companies."
+   ]
   },
   {
    "slug": "tableau",
@@ -70,7 +74,11 @@
     "Governance setup takes effort"
    ],
    "price_value": 75,
-   "shot": "tableau-explorer-logiciel-de-data-visualisation"
+   "shot": "tableau-explorer-logiciel-de-data-visualisation",
+   "details": [
+    "Tableau Desktop and Tableau Cloud let analysts drag fields to build visualizations, combine data sources and design interactive dashboards. Tableau Pulse sends AI-generated metric summaries to business users, and Tableau Prep cleans data before analysis. Its public gallery and community are a rich source of inspiration. Its integration with Salesforce brings CRM data into analysis easily, and extensions add custom visuals. Free trials are available for every edition.",
+    "Our verdict: the gold standard for visual analytics, best suited to teams with skilled analysts."
+   ]
   },
   {
    "slug": "looker",
@@ -90,7 +98,11 @@
     "Looker requires LookML skills",
     "Enterprise pricing"
    ],
-   "shot": "looker-studio-google-logiciel-de-data-visualisation"
+   "shot": "looker-studio-google-logiciel-de-data-visualisation",
+   "details": [
+    "Looker's LookML modeling layer defines metrics once so everyone uses the same calculations. Users explore data through a governed interface, schedule reports and embed analytics into other applications. Looker Studio, the free sibling, creates dashboards from Google Analytics, Ads, Sheets and BigQuery. Embedded analytics features let SaaS companies offer dashboards to their own customers. A Google Cloud free trial covers initial testing.",
+    "Our verdict: excellent for consistent metrics on Google Cloud, with Looker Studio as a free entry point."
+   ]
   },
   {
    "slug": "qlik-sense",
@@ -110,7 +122,11 @@
     "Interface less intuitive for beginners",
     "Pricing can be complex"
    ],
-   "shot": "qlik-sense-business-logiciel-de-data-visualisation"
+   "shot": "qlik-sense-business-logiciel-de-data-visualisation",
+   "details": [
+    "Qlik Sense's associative engine highlights related and unrelated values as users click, revealing patterns that query-based tools may miss. It offers AI-generated insights, alerting, a data integration platform and strong governance features for large deployments. Mobile apps, alerts and a large library of extensions extend its reach, and Qlik's data integration products handle pipelines from many sources. Governance features suit regulated industries. A free trial lets you test it on your own data.",
+    "Our verdict: a powerful exploratory tool for organizations with many data sources."
+   ]
   },
   {
    "slug": "metabase",
@@ -131,7 +147,11 @@
     "Advanced permissions on paid plans"
    ],
    "price_value": 85,
-   "shot": "metabase-cloud-logiciel-de-data-visualisation"
+   "shot": "metabase-cloud-logiciel-de-data-visualisation",
+   "details": [
+    "Metabase lets users ask questions with a visual query builder or SQL, build dashboards and set alerts. It connects to PostgreSQL, MySQL, BigQuery, Snowflake and more, and supports embedding analytics into products. The open-source edition can be self-hosted at no cost. Its models and metrics features help teams standardize definitions, and dashboards can be shared publicly or embedded. Setup on your own server takes under an hour.",
+    "Our verdict: the quickest route to self-serve analytics for startups with a database."
+   ]
   },
   {
    "slug": "domo",
@@ -150,6 +170,10 @@
    "cons": [
     "Credit-based pricing hard to predict",
     "Can be expensive at scale"
+   ],
+   "details": [
+    "Domo covers data integration with over a thousand connectors, data pipelines, dashboards, alerts and low-code apps. Mobile dashboards are a strength, and AI features help explain metrics and generate visuals. Domo's Magic ETL lets business users transform data with a drag-and-drop interface, and its app framework builds custom workflows on top of data. Governance features include certified data and permissions. A free trial covers core features before you buy credits.",
+    "Our verdict: a complete cloud platform, but model credit costs carefully."
    ]
   },
   {
@@ -169,6 +193,10 @@
    "cons": [
     "Requires a cloud data warehouse",
     "Pricing not public"
+   ],
+   "details": [
+    "Sigma provides a spreadsheet-like interface on top of Snowflake, Databricks, BigQuery and Redshift, with live queries that never extract data. Users write familiar formulas, build pivot tables and create dashboards and data apps with input tables. Input tables let users add data such as forecasts directly into the warehouse, enabling planning workflows. Embedded analytics let companies share dashboards with customers securely. A free trial is available for teams with a warehouse.",
+    "Our verdict: the best spreadsheet-style analytics on top of a modern data warehouse."
    ]
   },
   {
@@ -188,6 +216,10 @@
    "cons": [
     "Needs well-modeled data",
     "Higher price point"
+   ],
+   "details": [
+    "ThoughtSpot's search interface lets users type questions in plain language, while Spotter, its AI analyst, suggests follow-up questions and explains changes. Liveboards share insights, and embedded analytics bring the experience into other products. Monitor alerts users when key metrics change, and integrations with Snowflake, Databricks, BigQuery and Redshift keep data live. Embedded options allow SaaS companies to add AI analytics to their products. A free trial lets you connect your own warehouse.",
+    "Our verdict: leading AI search analytics for well-modeled data."
    ]
   },
   {
@@ -209,7 +241,11 @@
     "Performance limits on large datasets"
    ],
    "price_value": 24,
-   "shot": "zoho-analytics-logiciel-de-data-visualisation"
+   "shot": "zoho-analytics-logiciel-de-data-visualisation",
+   "details": [
+    "Zoho Analytics offers drag-and-drop reports, pivot tables, dashboards and Zia, an AI assistant that answers questions in natural language. Hundreds of connectors cover business apps, files and databases, and white-label options suit agencies. Its data blending combines sources such as CRM, accounting and ad platforms into unified reports, and scheduled emails deliver dashboards automatically. Mobile apps and embedding options are available. A free plan covers two users and basic reporting needs.",
+    "Our verdict: an excellent, affordable BI choice for small and mid-size businesses."
+   ]
   },
   {
    "slug": "databox",
@@ -228,6 +264,10 @@
    "cons": [
     "Not built for deep data analysis",
     "Advanced features on paid plans"
+   ],
+   "details": [
+    "Databox connects to tools like Google Analytics, HubSpot, Facebook Ads and QuickBooks to build KPI dashboards in minutes. Goals, alerts, scheduled snapshots and benchmarks help teams track performance, and agencies can manage client accounts from one place. Its Metric Builder creates custom metrics from connected sources without code, and benchmarks show how your KPIs compare with similar companies. Mobile apps and TV display modes keep teams aligned. Setup takes minutes with ready-made templates.",
+    "Our verdict: the fastest way to build KPI dashboards from popular SaaS tools."
    ]
   }
  ],
