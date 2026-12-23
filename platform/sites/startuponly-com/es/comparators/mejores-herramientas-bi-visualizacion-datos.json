@@ -1,0 +1,312 @@
+{
+ "category": "Herramientas de BI y visualización de datos",
+ "category_lower": "herramientas de BI",
+ "category_singular": "una herramienta de BI",
+ "nav_label": "Las mejores herramientas de BI",
+ "card": "Power BI, Tableau, Looker, Qlik, Metabase y más: cuadros de mando, precios y facilidad de uso.",
+ "title": "Las 10 mejores herramientas de BI y visualización de datos (2026)",
+ "meta": "Comparamos Power BI, Tableau, Looker, Qlik Sense, Metabase y más: precios, conectores, cuadros de mando, funciones de IA y facilidad de uso.",
+ "h1": "Las 10 mejores herramientas de BI y visualización de datos en 2026",
+ "lead": "Del primer informe de ventas al análisis de toda la empresa: hemos comparado diez herramientas de BI por facilidad de uso, conectores, visualizaciones, gobierno del dato y precio.",
+ "intro": [
+  "Las herramientas de business intelligence convierten los datos de contabilidad, CRM, tienda online y bases de datos en cuadros de mando que todo el mundo entiende. La oferta va desde soluciones open source gratuitas hasta plataformas corporativas.",
+  "La elección depende de tu infraestructura (Microsoft, Google o un data warehouse), del número de usuarios y de si quieres que los equipos de negocio creen sus propios informes."
+ ],
+ "picks": [
+  {
+   "slug": "power-bi",
+   "label": "La mejor relación calidad-precio",
+   "why": "Análisis potentes a bajo precio por usuario, ideal en entornos Microsoft."
+  },
+  {
+   "slug": "tableau",
+   "label": "Las mejores visualizaciones",
+   "why": "La solución más flexible para gráficos exploratorios y atractivos."
+  },
+  {
+   "slug": "metabase",
+   "label": "La mejor para startups",
+   "why": "Gratis si la alojas tú, con preguntas sin escribir SQL."
+  }
+ ],
+ "brands": [
+  {
+   "slug": "power-bi",
+   "name": "Microsoft Power BI",
+   "url": "https://www.microsoft.com/power-platform/products/power-bi",
+   "price": "Desde 14 $/usuario/mes (Pro)",
+   "free": "Power BI Desktop gratuito",
+   "rating": 4.6,
+   "best_for": "Empresas en el ecosistema Microsoft",
+   "summary": "Power BI es la herramienta de BI más utilizada y se integra de forma nativa con Excel, Teams, SharePoint y Azure. Por un precio bajo por usuario, las empresas obtienen modelos de datos potentes, informes interactivos y funciones de IA.",
+   "pros": [
+    "Precio bajo por usuario",
+    "Integración profunda con Microsoft",
+    "Modelado de datos potente"
+   ],
+   "cons": [
+    "DAX requiere aprendizaje",
+    "Escritorio solo para Windows"
+   ],
+   "price_value": 14,
+   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation",
+   "details": [
+    "Con Power Query se limpian y combinan datos de cientos de fuentes, y DAX permite calcular indicadores complejos. Copilot crea páginas de informe y responde preguntas en lenguaje natural, y Microsoft Fabric amplía la plataforma hasta un ecosistema de datos completo. Los informes se integran en Teams y SharePoint, lo que facilita su difusión. DAX tiene su curva de aprendizaje y la aplicación de escritorio solo funciona en Windows. En resumen: la mejor relación calidad-precio para la mayoría de empresas."
+   ]
+  },
+  {
+   "slug": "tableau",
+   "name": "Tableau",
+   "url": "https://www.tableau.com",
+   "price": "Desde 75 $/usuario/mes (Creator)",
+   "free": "Prueba gratuita",
+   "rating": 4.5,
+   "best_for": "Analistas de datos y exploración visual",
+   "summary": "Tableau es el estándar de la visualización de datos. Los analistas exploran datos arrastrando campos y construyen cuadros de mando expresivos e interactivos conectados a casi cualquier fuente.",
+   "pros": [
+    "Visualizaciones excepcionales",
+    "Análisis intuitivo de arrastrar y soltar",
+    "Gran comunidad"
+   ],
+   "cons": [
+    "Caro por usuario",
+    "Preparación de datos inferior a Power BI"
+   ],
+   "price_value": 75,
+   "shot": "tableau-explorer-logiciel-de-data-visualisation",
+   "details": [
+    "La herramienta revela patrones combinando libremente dimensiones y medidas, y Tableau Pulse entrega resúmenes de los indicadores clave generados con IA. Al formar parte de Salesforce, la integración con el CRM es estrecha, y su comunidad comparte miles de ejemplos en Tableau Public. Las licencias Creator, Explorer y Viewer permiten escalonar el gasto, aunque el coste crece rápido con muchos editores. En resumen: la primera opción para equipos que de verdad quieren explorar sus datos."
+   ]
+  },
+  {
+   "slug": "looker",
+   "name": "Looker (Google Cloud)",
+   "url": "https://cloud.google.com/looker",
+   "price": "Precio a consultar; Looker Studio gratuito",
+   "free": "Looker Studio gratuito",
+   "rating": 4.3,
+   "best_for": "Empresas orientadas a datos en Google Cloud",
+   "summary": "Looker, de Google, se basa en un modelo semántico central (LookML) que define los indicadores una sola vez. Así todos los departamentos trabajan con las mismas cifras, algo muy valioso en empresas en crecimiento.",
+   "pros": [
+    "Modelo de datos central y coherente",
+    "Nativo sobre data warehouses",
+    "Looker Studio gratis para empezar"
+   ],
+   "cons": [
+    "LookML requiere desarrolladores",
+    "Precios no públicos"
+   ],
+   "shot": "looker-studio-google-logiciel-de-data-visualisation",
+   "details": [
+    "Las consultas se ejecutan directamente en el warehouse, ya sea BigQuery, Snowflake o Redshift, sin copiar datos. La analítica embebida lleva los cuadros de mando a productos propios, y Gemini responde preguntas en lenguaje natural. El gratuito Looker Studio basta para informes de marketing sencillos con Google Analytics y Google Ads. Configurar LookML exige perfiles técnicos y un warehouse bien estructurado. En resumen: ideal para empresas con equipo de datos que priorizan la coherencia."
+   ]
+  },
+  {
+   "slug": "qlik-sense",
+   "name": "Qlik Sense",
+   "url": "https://www.qlik.com/us/products/qlik-sense",
+   "price": "Desde unos 200 $/mes (Starter)",
+   "free": "Prueba gratuita",
+   "rating": 4.3,
+   "best_for": "Empresas medianas con datos complejos",
+   "summary": "Qlik Sense se basa en un motor asociativo que muestra las relaciones entre todos los datos, incluso las que no estabas buscando. Tiene una larga presencia en empresas industriales y de distribución.",
+   "pros": [
+    "Motor de análisis asociativo",
+    "Nube o instalación local",
+    "Integración de datos sólida"
+   ],
+   "cons": [
+    "Curva de aprendizaje en scripts",
+    "Precios poco claros"
+   ],
+   "shot": "qlik-sense-business-logiciel-de-data-visualisation",
+   "details": [
+    "Al hacer clic en un gráfico, los valores relacionados y no relacionados se resaltan con colores, lo que acelera el análisis exploratorio. La IA sugiere visualizaciones y detecta anomalías, y Qlik Talend añade integración y calidad de datos. La plataforma se ofrece en la nube o en local. Dominar los scripts y modelos lleva tiempo, y su modelo de precios ha cambiado varias veces. En resumen: una opción potente para análisis complejos en la mediana empresa."
+   ]
+  },
+  {
+   "slug": "metabase",
+   "name": "Metabase",
+   "url": "https://www.metabase.com",
+   "price": "Open source gratis; Cloud desde 85 $/mes",
+   "free": "Open source gratuito",
+   "rating": 4.5,
+   "best_for": "Startups y equipos con base de datos propia",
+   "summary": "Metabase es una herramienta de BI open source que permite a cualquier empleado hacer preguntas a la base de datos sin saber SQL. Autoalojada es gratuita, lo que explica su popularidad entre startups.",
+   "pros": [
+    "Gratis como open source",
+    "Preguntas sin SQL",
+    "Puesta en marcha rápida"
+   ],
+   "cons": [
+    "Modelado de datos limitado",
+    "Autoalojarlo exige conocimientos"
+   ],
+   "price_value": 85,
+   "shot": "metabase-cloud-logiciel-de-data-visualisation",
+   "details": [
+    "El editor de consultas guía al usuario con clics por filtros, agrupaciones y gráficos, mientras que los analistas pueden escribir SQL cuando lo necesitan. Incluye cuadros de mando, alertas e informes programados por email o Slack, y la analítica puede embeberse en aplicaciones propias. Es compatible con PostgreSQL, MySQL, BigQuery, Snowflake y muchas otras fuentes. Para modelos muy complejos y gobierno corporativo le faltan algunas funciones. En resumen: el camino más rápido y barato hacia los dashboards para equipos técnicos."
+   ]
+  },
+  {
+   "slug": "domo",
+   "name": "Domo",
+   "url": "https://www.domo.com",
+   "price": "Precio a consultar (por créditos)",
+   "free": "Prueba gratuita",
+   "rating": 4.2,
+   "best_for": "Empresas que quieren unir BI, integración y apps",
+   "summary": "Domo es una plataforma en la nube que reúne integración de datos, visualización y aplicaciones de datos propias. Con más de 1.000 conectores, centraliza información de casi cualquier sistema.",
+   "pros": [
+    "Más de 1.000 conectores",
+    "Excelentes dashboards móviles",
+    "Apps de datos sin código"
+   ],
+   "cons": [
+    "Modelo de créditos difícil de prever",
+    "Excesivo para equipos pequeños"
+   ],
+   "details": [
+    "Magic ETL limpia y combina datos sin código, los cuadros de mando están optimizados para móvil y la IA detecta tendencias y desviaciones. Con App Studio se crean aplicaciones a medida a partir de los datos de la empresa. Los directivos valoran poder consultar sus indicadores desde el móvil con claridad. La facturación por créditos dificulta prever el coste exacto. En resumen: una plataforma completa para empresas que buscan algo más que cuadros de mando."
+   ]
+  },
+  {
+   "slug": "sigma-computing",
+   "name": "Sigma Computing",
+   "url": "https://www.sigmacomputing.com",
+   "price": "Precio a consultar",
+   "free": "Prueba gratuita",
+   "rating": 4.5,
+   "best_for": "Equipos que analizan en formato hoja de cálculo sobre el warehouse",
+   "summary": "Sigma ofrece una interfaz similar a una hoja de cálculo que trabaja directamente sobre el data warehouse en la nube. Quien domina Excel puede analizar miles de millones de filas sin aprender SQL.",
+   "pros": [
+    "Manejo similar a Excel",
+    "Análisis en vivo sobre el warehouse",
+    "Escritura de datos posible"
+   ],
+   "cons": [
+    "Requiere data warehouse",
+    "Precios no públicos"
+   ],
+   "details": [
+    "Fórmulas, tablas dinámicas y gráficos funcionan como en Excel, pero en vivo sobre Snowflake, Databricks o BigQuery. Las tablas de entrada permiten escribir datos de planificación, y la IA genera análisis a petición. El equipo de datos mantiene el control de permisos y fuentes. Los departamentos de finanzas y control de gestión lo usan para presupuestos y previsiones que antes vivían en enormes Excel. Sin un warehouse en la nube no tiene sentido. En resumen: el mejor puente entre la cultura Excel y el stack de datos moderno."
+   ]
+  },
+  {
+   "slug": "thoughtspot",
+   "name": "ThoughtSpot",
+   "url": "https://www.thoughtspot.com",
+   "price": "Precio a consultar",
+   "free": "Prueba gratuita",
+   "rating": 4.3,
+   "best_for": "Empresas que quieren preguntar en lenguaje natural",
+   "summary": "ThoughtSpot apuesta por el análisis basado en búsquedas: escribes una pregunta y obtienes al instante el gráfico adecuado. Su agente de IA, Spotter, acerca el análisis a empleados sin formación en datos.",
+   "pros": [
+    "Búsqueda y agente de IA en lenguaje natural",
+    "Explicaciones automáticas",
+    "Buena integración en productos"
+   ],
+   "cons": [
+    "Requiere modelado cuidadoso",
+    "Caro para equipos pequeños"
+   ],
+   "details": [
+    "Las consultas se ejecutan sobre warehouses en la nube, los Liveboards resumen indicadores de forma interactiva y los insights automáticos explican por qué ha cambiado un valor. Con ThoughtSpot Embedded la analítica se integra en productos propios. Para que la búsqueda funcione bien, el modelo de datos debe estar cuidadosamente preparado. La facturación depende de usuarios o volumen de consultas. En resumen: muy potente para democratizar el análisis en grandes empresas."
+   ]
+  },
+  {
+   "slug": "zoho-analytics",
+   "name": "Zoho Analytics",
+   "url": "https://www.zoho.com/analytics/",
+   "price": "Desde 24 $/mes",
+   "free": "Plan gratuito",
+   "rating": 4.3,
+   "best_for": "Pymes con presupuesto ajustado",
+   "summary": "Zoho Analytics es una solución de BI de autoservicio asequible, con cientos de conectores y un asistente de IA llamado Zia. Resulta especialmente atractiva para pymes que ya usan productos Zoho.",
+   "pros": [
+    "Planes económicos",
+    "Cientos de conectores",
+    "Asistente de IA Zia"
+   ],
+   "cons": [
+    "Menos potente con grandes datos",
+    "Interfaz algo recargada"
+   ],
+   "price_value": 24,
+   "shot": "zoho-analytics-logiciel-de-data-visualisation",
+   "details": [
+    "Los datos de Zoho CRM, Zoho Books, Google Ads, Shopify y bases de datos se sincronizan automáticamente. Zia responde preguntas en lenguaje natural y crea informes, y los cuadros de mando se comparten o se insertan en webs. La preparación de datos y las fórmulas no requieren programación, y un plan gratuito para dos usuarios permite probarla. Con grandes volúmenes y modelos complejos llega antes a sus límites que Power BI. En resumen: una excelente relación calidad-precio para pequeñas empresas."
+   ]
+  },
+  {
+   "slug": "databox",
+   "name": "Databox",
+   "url": "https://databox.com",
+   "price": "Plan gratuito; planes de pago disponibles",
+   "free": "Plan gratuito",
+   "rating": 4.4,
+   "best_for": "Pymes y agencias que quieren KPI claros",
+   "summary": "Databox reúne indicadores de más de 100 herramientas de marketing, ventas y finanzas en cuadros de mando sencillos. Está pensado para equipos sin analistas de datos que quieren ver sus KPI de un vistazo.",
+   "pros": [
+    "Configuración muy rápida",
+    "Más de 100 integraciones",
+    "Comparativas con otras empresas"
+   ],
+   "cons": [
+    "Sin análisis profundo",
+    "Personalización de gráficos limitada"
+   ],
+   "details": [
+    "Las plantillas para Google Analytics, HubSpot, Facebook Ads o Stripe se configuran en minutos. Los objetivos, las comparativas con empresas similares y los informes automáticos por email o Slack ayudan a seguir los resultados. Las agencias gestionan varias cuentas de clientes desde un único acceso, lo que les ahorra mucho tiempo en los informes mensuales. No está pensado para análisis profundos ni modelos complejos. En resumen: el camino más sencillo hacia cuadros de mando de KPI claros."
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "h": "Facilidad de uso",
+   "p": "Lo fácil que es para usuarios de negocio crear informes sin un equipo de datos."
+  },
+  {
+   "h": "Conexión de datos",
+   "p": "Conectores con bases de datos, warehouses y herramientas SaaS."
+  },
+  {
+   "h": "Visualización",
+   "p": "Tipos de gráfico, interactividad y diseño de cuadros de mando."
+  },
+  {
+   "h": "Coste y gobierno",
+   "p": "Precio por usuario, gestión de permisos y escalabilidad."
+  }
+ ],
+ "choose": [
+  "Entorno Microsoft 365: Power BI es casi siempre la opción natural.",
+  "Visualizaciones exigentes y analistas de datos: Tableau.",
+  "Google Cloud y BigQuery: Looker o el gratuito Looker Studio.",
+  "Poco presupuesto y base de datos propia: Metabase.",
+  "KPI de marketing sin equipo de datos: Databox."
+ ],
+ "faq": [
+  {
+   "q": "¿Power BI o Tableau?",
+   "a": "Power BI es más barato y se integra de forma nativa con Microsoft 365 y Excel. Tableau ofrece visualizaciones más libres y expresivas y gusta a los analistas, pero cuesta bastante más por usuario."
+  },
+  {
+   "q": "¿Hay herramientas de BI gratuitas?",
+   "a": "Sí: Looker Studio de Google es gratuito, Metabase puede autoalojarse como open source y Power BI Desktop es gratis para uso individual."
+  },
+  {
+   "q": "¿Necesito un data warehouse?",
+   "a": "Para empezar no: la mayoría de herramientas se conectan directamente a Excel, bases de datos o aplicaciones SaaS. Con varias fuentes y grandes volúmenes, un warehouse como BigQuery o Snowflake empieza a compensar."
+  },
+  {
+   "q": "¿Qué es el BI de autoservicio?",
+   "a": "Significa que los usuarios de negocio crean sus propios informes y análisis sin depender de TI o del equipo de datos. Las herramientas modernas lo facilitan con arrastrar y soltar y preguntas en lenguaje natural."
+  }
+ ],
+ "fr_page": "meilleur-logiciel-de-data-visualisation",
+ "updated": "2026-12-21",
+ "theme": "Marketing, webs y datos",
+ "published": "2026-12-21",
+ "key": "best-data-visualization-tools"
+}
