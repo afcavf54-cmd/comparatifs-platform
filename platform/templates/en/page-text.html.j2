@@ -2,7 +2,7 @@
 {% block title %}{{ pg.title }}{% endblock %}
 {% block description %}{{ pg.description }}{% endblock %}
 {% block jsonld %}
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":pg.schema_type or "WebPage","name":pg.h1,"url":page_url,"inLanguage":"en-US"} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":pg.schema_type or "WebPage","name":pg.h1,"url":page_url,"inLanguage":lm.inlang} | tojson_safe }}</script>
 {% endblock %}
 {% block css %}
 .page{max-width:820px;margin:0 auto;padding:40px 24px 0}
@@ -17,7 +17,7 @@
 {% endblock %}
 {% block body %}
 <div class="hero"><div class="wrap">
-  <div class="crumbs"><a href="/en/">Home</a> › {{ pg.h1 }}</div>
+  <div class="crumbs"><a href="{{ L.home }}">{{ t.home }}</a> › {{ pg.h1 }}</div>
   <h1>{{ pg.h1 }}</h1>
   {% if pg.lead %}<p class="lead">{{ pg.lead }}</p>{% endif %}
 </div></div>
@@ -41,18 +41,18 @@
   {% endif %}
   {% if pg.show_sitemap %}
   <div class="prose">
-    <h2>Pages</h2>
+    <h2>{{ t.pages }}</h2>
     <ul>
-      <li><a href="/en/">Home</a></li>
-      <li><a href="/en/about">About us</a></li>
-      <li><a href="/en/our-team">Our team</a></li>
-      <li><a href="/en/contact">Contact us</a></li>
-      <li><a href="/en/legal-notice">Legal notice</a></li>
-      <li><a href="/en/privacy-policy">Privacy policy</a></li>
+      <li><a href="{{ L.home }}">{{ t.home }}</a></li>
+      <li><a href="{{ L.about }}">{{ t.f_about_us }}</a></li>
+      <li><a href="{{ L.team }}">{{ t.f_team }}</a></li>
+      <li><a href="{{ L.contact }}">{{ t.f_contact }}</a></li>
+      <li><a href="{{ L.legal }}">{{ t.f_legal }}</a></li>
+      <li><a href="{{ L.privacy }}">{{ t.f_privacy }}</a></li>
     </ul>
-    <h2>Software comparisons</h2>
+    <h2>{{ t.software_comparisons }}</h2>
     {% for tname, tcomps in themes %}<h3 style="font-size:17px;margin-top:18px">{{ tname }}</h3>
-    <ul>{% for c in tcomps %}<li><a href="/en/{{ c.slug }}">{{ c.nav_label }}</a></li>{% endfor %}</ul>{% endfor %}
+    <ul>{% for c in tcomps %}<li><a href="{{ c.url }}">{{ c.nav_label }}</a></li>{% endfor %}</ul>{% endfor %}
   </div>
   {% endif %}
 </main>

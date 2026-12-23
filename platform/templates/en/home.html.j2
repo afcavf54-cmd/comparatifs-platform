@@ -2,7 +2,7 @@
 {% block title %}{{ en.home.title }}{% endblock %}
 {% block description %}{{ en.home.description }}{% endblock %}
 {% block jsonld %}
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"WebSite","name":en.brand,"url":domain ~ "/en/","inLanguage":"en-US","description":en.home.description} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"WebSite","name":en.brand,"url":L.home,"inLanguage":lm.inlang,"description":en.home.description} | tojson_safe }}</script>
 {% endblock %}
 {% block css %}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -28,22 +28,22 @@
   <span class="eyebrow">{{ en.home.eyebrow }}</span>
   <h1>{{ en.home.h1 }}</h1>
   <p class="lead">{{ en.home.lead }}</p>
-  <div class="cta-row"><a class="btn" href="#comparisons">Browse comparisons</a><a class="btn btn-ghost" href="/en/about">How we review</a></div>
+  <div class="cta-row"><a class="btn" href="#comparisons">{{ t.browse }}</a><a class="btn btn-ghost" href="{{ L.about }}">{{ t.how_review }}</a></div>
 </div></div>
 <main class="wrap">
   <section id="comparisons">
-    <h2>Our software comparisons</h2>
+    <h2>{{ t.our_comparisons }}</h2>
     <p style="color:var(--muted);margin-bottom:14px">{{ en.home.comparisons_intro }}</p>
     <nav class="theme-nav" aria-label="Themes">{% for tname, tcomps in themes %}<a href="#{{ tname | lower | replace(' & ', '-') | replace(', ', '-') | replace(' ', '-') }}">{{ tname }}</a>{% endfor %}</nav>
     {% for tname, tcomps in themes %}
-    <h3 class="theme-h" id="{{ tname | lower | replace(' & ', '-') | replace(', ', '-') | replace(' ', '-') }}">{{ tname }} <span>{{ tcomps|length }} comparison{{ 's' if tcomps|length > 1 }}</span></h3>
+    <h3 class="theme-h" id="{{ tname | lower | replace(' & ', '-') | replace(', ', '-') | replace(' ', '-') }}">{{ tname }} <span>{{ tcomps|length }} {{ t.comparisons_word }}</span></h3>
     <div class="grid">
       {% for c in tcomps %}
-      <a class="card comp" href="/en/{{ c.slug }}">
+      <a class="card comp" href="{{ c.url }}">
         <span class="k">{{ c.category }}</span>
         <span class="t">{{ c.nav_label }}</span>
         <span class="d">{{ c.card }}</span>
-        <span class="logos">{% for b in c.brands[:5] %}<img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=64" alt="{{ b.name }}" title="{{ b.name }}" loading="lazy" width="22" height="22">{% endfor %}<span class="more">{{ c.brands|length }} tools</span></span>
+        <span class="logos">{% for b in c.brands[:5] %}<img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=64" alt="{{ b.name }}" title="{{ b.name }}" loading="lazy" width="22" height="22">{% endfor %}<span class="more">{{ c.brands|length }} {{ t.tools }}</span></span>
       </a>
       {% endfor %}
     </div>
@@ -58,7 +58,7 @@
   <section class="prose">
     <h2>{{ en.home.about_title }}</h2>
     {% for p in en.home.about %}<p>{{ p }}</p>{% endfor %}
-    <p><a href="/en/about">Learn more about us</a> · <a href="/en/contact">Get in touch</a></p>
+    <p><a href="{{ L.about }}">{{ t.learn_more }}</a> · <a href="{{ L.contact }}">{{ t.get_in_touch }}</a></p>
   </section>
 </main>
 {% endblock %}

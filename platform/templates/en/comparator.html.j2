@@ -4,11 +4,11 @@
 {% block og_type %}article{% endblock %}
 {% block jsonld %}
 
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":c.h1,"description":c.meta,"inLanguage":"en-US","datePublished":c.published or c.updated,"dateModified":c.updated,"mainEntityOfPage":page_url,"author":{"@type":"Person","name":en.author.name,"jobTitle":en.author.job_title,"url":domain ~ "/en/our-team"},"publisher":{"@type":"Organization","name":en.brand,"logo":{"@type":"ImageObject","url":domain ~ "/logo.png"}}} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":c.h1,"description":c.meta,"inLanguage":lm.inlang,"datePublished":c.published or c.updated,"dateModified":c.updated,"mainEntityOfPage":page_url,"author":{"@type":"Person","name":en.author.name,"jobTitle":en.author.job_title,"url":L.team},"publisher":{"@type":"Organization","name":en.brand,"logo":{"@type":"ImageObject","url":domain ~ "/logo.png"}}} | tojson_safe }}</script>
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ItemList","name":c.h1,"numberOfItems":c.brands|length,"itemListOrder":"https://schema.org/ItemListOrderDescending","itemListElement":c.ld_items} | tojson_safe }}</script>
 {% set faq = [] %}{% for q in c.faq %}{% set _ = faq.append({"@type":"Question","name":q.q,"acceptedAnswer":{"@type":"Answer","text":q.a}}) %}{% endfor %}
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq} | tojson_safe }}</script>
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":domain ~ "/en/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":domain ~ "/en/#comparisons"},{"@type":"ListItem","position":3,"name":c.category,"item":page_url}]} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":t.home,"item":L.home},{"@type":"ListItem","position":2,"name":t.nav_comparisons,"item":L.home ~ "#comparisons"},{"@type":"ListItem","position":3,"name":c.category,"item":page_url}]} | tojson_safe }}</script>
 {% endblock %}
 {% block css %}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -59,33 +59,33 @@ details.faq p{margin-top:10px;color:#2A3245}
 {% endblock %}
 {% block body %}
 <div class="hero"><div class="wrap">
-  <div class="crumbs"><a href="/en/">Home</a> › <a href="/en/#comparisons">Comparisons</a> › {{ c.category }}</div>
+  <div class="crumbs"><a href="{{ L.home }}">{{ t.home }}</a> › <a href="{{ L.home }}#comparisons">{{ t.nav_comparisons }}</a> › {{ c.category }}</div>
   <span class="eyebrow">{{ c.category }} · {{ year }}</span>
   <h1>{{ c.h1 }}</h1>
   <p class="lead">{{ c.lead }}</p>
-  <div class="meta"><span>By <b>{{ en.author.name }}</b></span><span>Updated <b><time datetime="{{ c.updated }}">{{ c.updated_label }}</time></b></span><span><b>{{ c.brands|length }}</b> tools compared</span></div>
+  <div class="meta"><span>{{ t.by }} <b>{{ en.author.name }}</b></span><span>{{ t.updated }} <b><time datetime="{{ c.updated }}">{{ c.updated_label }}</time></b></span><span><b>{{ c.brands|length }}</b> {{ t.tools_compared }}</span></div>
 </div></div>
 <main class="wrap">
   <p class="disclosure">{{ en.disclosure }}</p>
 
   <section>
-    <h2>{{ en.copy.picks }}</h2>
+    <h2>{{ cp.picks }}</h2>
     <div class="picks">
       {% for p in c.picks %}{% set b = (c.brands | selectattr('slug','equalto',p.slug) | first) %}
       <div class="card pick">
         <span class="tag">{{ p.label }}</span>
         <span class="name">{{ b.name }}</span>
         <p>{{ p.why }}</p>
-        <a class="btn" href="#{{ b.slug }}">{{ en.copy.read }}</a>
+        <a class="btn" href="#{{ b.slug }}">{{ cp.read }}</a>
       </div>
       {% endfor %}
     </div>
   </section>
 
   <section>
-    <h2>{{ en.copy.glance | replace('{cat}', c.category) }}</h2>
+    <h2>{{ cp.glance | replace('{cat}', c.category) }}</h2>
     <div class="tbl-wrap"><table class="cmp">
-      <thead><tr><th>#</th><th>Tool</th><th>Best for</th><th>Starting price</th><th>Free option</th><th>Our score</th></tr></thead>
+      <thead><tr><th>#</th><th>{{ t.th_tool }}</th><th>{{ t.th_best }}</th><th>{{ t.th_price }}</th><th>{{ t.th_free }}</th><th>{{ t.th_score }}</th></tr></thead>
       <tbody>
       {% for b in c.brands %}
       <tr>
@@ -99,11 +99,11 @@ details.faq p{margin-top:10px;color:#2A3245}
       {% endfor %}
       </tbody>
     </table></div>
-    <p class="disclosure">{{ en.copy.price_note }}</p>
+    <p class="disclosure">{{ cp.price_note }}</p>
   </section>
 
   <section class="prose">
-    <h2>{{ en.copy.reviews | replace('{low}', c.category_lower) | replace('{year}', year|string) }}</h2>
+    <h2>{{ cp.reviews | replace('{low}', c.category_lower) | replace('{year}', year|string) }}</h2>
     {% for p in c.intro %}<p>{{ p }}</p>{% endfor %}
     {% for b in c.brands %}
     <article class="card review" id="{{ b.slug }}">
@@ -114,22 +114,22 @@ details.faq p{margin-top:10px;color:#2A3245}
         <span class="score">{{ '%.1f' % b.rating }}/5<span class="bar"><i style="width:{{ (b.rating / 5 * 100) | round(0) }}%"></i></span></span>
       </div>
       <div class="facts">
-        <span class="fact"><b>Best for:</b> {{ b.best_for }}</span>
-        <span class="fact"><b>Price:</b> {{ b.price }}</span>
-        <span class="fact"><b>Free option:</b> {{ b.free }}</span>
+        <span class="fact"><b>{{ t.best_for }}:</b> {{ b.best_for }}</span>
+        <span class="fact"><b>{{ t.price }}:</b> {{ b.price }}</span>
+        <span class="fact"><b>{{ t.free_option }}:</b> {{ b.free }}</span>
       </div>
       <div class="rv-grid">
         <div>
           <p>{{ b.summary }}</p>
           {% for d in b.details or [] %}<p>{{ d }}</p>{% endfor %}
           <div class="pc">
-            <div class="pros"><h4>Pros</h4><ul>{% for x in b.pros %}<li>{{ x }}</li>{% endfor %}</ul></div>
-            <div class="cons"><h4>Cons</h4><ul>{% for x in b.cons %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="pros"><h4>{{ t.pros }}</h4><ul>{% for x in b.pros %}<li>{{ x }}</li>{% endfor %}</ul></div>
+            <div class="cons"><h4>{{ t.cons }}</h4><ul>{% for x in b.cons %}<li>{{ x }}</li>{% endfor %}</ul></div>
           </div>
-          <div class="rv-cta"><a class="btn" href="{{ b.url }}" target="_blank" rel="{{ b.rel or 'noopener' }}">Visit {{ b.name }} ↗</a></div>
+          <div class="rv-cta"><a class="btn" href="{{ b.url }}" target="_blank" rel="{{ b.rel or 'noopener' }}">{{ t.visit }} {{ b.name }} ↗</a></div>
         </div>
         {% if b.screenshot_url %}
-        <div class="shot"><img src="{{ b.screenshot_url }}" alt="{{ b.name }} interface screenshot" loading="lazy" width="800" height="500"></div>
+        <div class="shot"><img src="{{ b.screenshot_url }}" alt="{{ t.screenshot_alt | replace('{name}', b.name) }}" loading="lazy" width="800" height="500"></div>
         {% else %}
         <div class="shot ph"><span class="logo"><img src="https://www.google.com/s2/favicons?domain={{ b.domain }}&sz=128" alt="" width="36" height="36" loading="lazy"></span>{{ b.name }}</div>
         {% endif %}
@@ -139,7 +139,7 @@ details.faq p{margin-top:10px;color:#2A3245}
   </section>
 
   <section>
-    <h2>{{ en.copy.method_h | replace('{low}', c.category_lower) }}</h2>
+    <h2>{{ cp.method_h | replace('{low}', c.category_lower) }}</h2>
     <div class="prose"><p>{{ en.method }}</p></div>
     <div class="guide" style="margin-top:16px">
       {% for g in c.criteria %}<div class="card"><h3>{{ g.h }}</h3><p>{{ g.p }}</p></div>{% endfor %}
@@ -147,28 +147,28 @@ details.faq p{margin-top:10px;color:#2A3245}
   </section>
 
   <section>
-    <h2>{{ en.copy.choose_h | replace('{one}', c.category_singular) }}</h2>
+    <h2>{{ cp.choose_h | replace('{one}', c.category_singular) }}</h2>
     <div class="prose"><ul>{% for g in c.choose %}<li>{{ g }}</li>{% endfor %}</ul></div>
   </section>
 
   <section>
-    <h2>{{ en.copy.faq_h | replace('{low}', c.category_lower) }}</h2>
+    <h2>{{ cp.faq_h | replace('{low}', c.category_lower) }}</h2>
     {% for q in c.faq %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
   </section>
 
   <section>
     <div class="card author">
       <div class="av">{{ en.author.name[:1] }}</div>
-      <div><b>{{ en.author.name }}</b> · {{ en.author.job_title }}<br><span style="color:var(--muted);font-size:15px">{{ en.author.short_bio }} <a href="/en/our-team">More about our team</a>.</span></div>
+      <div><b>{{ en.author.name }}</b> · {{ en.author.job_title }}<br><span style="color:var(--muted);font-size:15px">{{ en.author.short_bio }} <a href="{{ L.team }}">{{ t.more_team }}</a>.</span></div>
     </div>
   </section>
 
   <section>
-    <h2>{{ en.copy.more_h }}</h2>
+    <h2>{{ cp.more_h }}</h2>
     {% for tname, tcomps in themes %}{% set others = tcomps | rejectattr('slug','equalto',c.slug) | list %}{% if others %}
     <h3 style="font-size:16px;margin:18px 0 10px;color:var(--muted)">{{ tname }}</h3>
     <div class="related">
-      {% for o in others %}<a class="card" href="/en/{{ o.slug }}">{{ o.nav_label }}</a>{% endfor %}
+      {% for o in others %}<a class="card" href="{{ o.url }}">{{ o.nav_label }}</a>{% endfor %}
     </div>
     {% endif %}{% endfor %}
   </section>

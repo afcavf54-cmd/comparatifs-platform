@@ -2,7 +2,7 @@
 {% block title %}{{ pg.title }}{% endblock %}
 {% block description %}{{ pg.description }}{% endblock %}
 {% block jsonld %}
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ContactPage","name":pg.h1,"url":page_url,"inLanguage":"en-US"} | tojson_safe }}</script>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ContactPage","name":pg.h1,"url":page_url,"inLanguage":lm.inlang} | tojson_safe }}</script>
 {% endblock %}
 {% block css %}
 .page{max-width:760px;margin:0 auto;padding:40px 24px 0}
@@ -18,7 +18,7 @@ button.btn{border:0;cursor:pointer;align-self:flex-start}
 {% endblock %}
 {% block body %}
 <div class="hero"><div class="wrap">
-  <div class="crumbs"><a href="/en/">Home</a> › {{ pg.h1 }}</div>
+  <div class="crumbs"><a href="{{ L.home }}">{{ t.home }}</a> › {{ pg.h1 }}</div>
   <h1>{{ pg.h1 }}</h1>
   <p class="lead">{{ pg.lead }}</p>
 </div></div>
@@ -27,45 +27,45 @@ button.btn{border:0;cursor:pointer;align-self:flex-start}
   {% if contact_form_key %}
   <form class="card" id="cf" novalidate>
     <input type="hidden" name="access_key" value="{{ contact_form_key }}">
-    <input type="hidden" name="from_name" value="{{ en.brand }} (EN)">
-    <input type="hidden" name="subject" id="cf-subject" value="{{ en.brand }} (EN) - New message">
+    <input type="hidden" name="from_name" value="{{ en.brand }} ({{ lm.code|upper }})">
+    <input type="hidden" name="subject" id="cf-subject" value="{{ en.brand }} ({{ lm.code|upper }}) - New message">
     <div class="row">
-      <div><label for="cf-name">Full name *</label><input id="cf-name" name="name" required autocomplete="name"></div>
-      <div><label for="cf-email">Work email *</label><input id="cf-email" type="email" name="email" required autocomplete="email"></div>
+      <div><label for="cf-name">{{ t.cf_name }} *</label><input id="cf-name" name="name" required autocomplete="name"></div>
+      <div><label for="cf-email">{{ t.cf_email }} *</label><input id="cf-email" type="email" name="email" required autocomplete="email"></div>
     </div>
     <div class="row">
-      <div><label for="cf-company">Company</label><input id="cf-company" name="company" autocomplete="organization"></div>
-      <div><label for="cf-topic">Topic *</label>
+      <div><label for="cf-company">{{ t.cf_company }}</label><input id="cf-company" name="company" autocomplete="organization"></div>
+      <div><label for="cf-topic">{{ t.cf_topic }} *</label>
         <select id="cf-topic" name="topic" required>
-          <option value="">Choose…</option>
-          <option>Get my software listed</option>
-          <option>Featured placement / partnership</option>
-          <option>Correction or update</option>
-          <option>General question</option>
+          <option value="">{{ t.cf_choose }}</option>
+          <option>{{ t.cf_t1 }}</option>
+          <option>{{ t.cf_t2 }}</option>
+          <option>{{ t.cf_t3 }}</option>
+          <option>{{ t.cf_t4 }}</option>
         </select></div>
     </div>
-    <div><label for="cf-msg">Message *</label><textarea id="cf-msg" name="message" required></textarea></div>
-    <div><label for="cf-cap">Anti-spam: what is <b id="cf-q">3 + 4</b>? *</label><input id="cf-cap" inputmode="numeric" autocomplete="off" style="max-width:120px"></div>
+    <div><label for="cf-msg">{{ t.cf_message }} *</label><textarea id="cf-msg" name="message" required></textarea></div>
+    <div><label for="cf-cap">{{ t.cf_antispam }} <b id="cf-q">3 + 4</b>? *</label><input id="cf-cap" inputmode="numeric" autocomplete="off" style="max-width:120px"></div>
     <div class="hp" aria-hidden="true"><input type="text" name="botcheck" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit" id="cf-btn">Send message</button>
+    <button class="btn" type="submit" id="cf-btn">{{ t.cf_send }}</button>
     <div class="status" id="cf-status" role="status" aria-live="polite"></div>
   </form>
   <script>
   (function(){var f=document.getElementById('cf'),st=document.getElementById('cf-status'),bt=document.getElementById('cf-btn');
   var a,b,exp;function q(){a=2+Math.floor(Math.random()*7);b=2+Math.floor(Math.random()*7);exp=a+b;document.getElementById('cf-q').textContent=a+' + '+b}q();
   f.addEventListener('submit',async function(e){e.preventDefault();st.className='status';st.textContent='';
-    if(parseInt(document.getElementById('cf-cap').value,10)!==exp){st.className='status err';st.textContent='Wrong anti-spam answer.';return}
-    var E=f.elements;if(!E['name'].value||!E['email'].value||!E['topic'].value||!E['message'].value){st.className='status err';st.textContent='Please fill in all required fields.';return}
-    if(E['botcheck'].value){st.className='status ok';st.textContent='Thanks, your message has been sent.';f.reset();return}
-    document.getElementById('cf-subject').value='{{ en.brand }} (EN) - '+E['topic'].value;
-    bt.disabled=true;bt.textContent='Sending…';
+    if(parseInt(document.getElementById('cf-cap').value,10)!==exp){st.className='status err';st.textContent={{ t.cf_e_spam|tojson }};return}
+    var E=f.elements;if(!E['name'].value||!E['email'].value||!E['topic'].value||!E['message'].value){st.className='status err';st.textContent={{ t.cf_e_req|tojson }};return}
+    if(E['botcheck'].value){st.className='status ok';st.textContent={{ t.cf_ok|tojson }};f.reset();return}
+    document.getElementById('cf-subject').value='{{ en.brand }} ({{ lm.code|upper }}) - '+E['topic'].value;
+    bt.disabled=true;bt.textContent={{ t.cf_sending|tojson }};
     try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});var d=await r.json();
-      if(r.ok&&d.success){st.className='status ok';st.textContent='Thanks, your message has been sent. We reply within 2 business days.';f.reset();q()}
-      else{st.className='status err';st.textContent='Sending failed: '+(d.message||'please try again')}}
-    catch(err){st.className='status err';st.textContent='Network error, please try again.'}
-    bt.disabled=false;bt.textContent='Send message'});})();
+      if(r.ok&&d.success){st.className='status ok';st.textContent={{ t.cf_ok2|tojson }};f.reset();q()}
+      else{st.className='status err';st.textContent={{ t.cf_e_fail|tojson }}}}
+    catch(err){st.className='status err';st.textContent={{ t.cf_e_net|tojson }}}
+    bt.disabled=false;bt.textContent={{ t.cf_send|tojson }}});})();
   </script>
   {% endif %}
-  <div class="prose" style="margin-top:22px"><p>You can also email us at <a href="mailto:{{ en.contact_email }}">{{ en.contact_email }}</a>.</p></div>
+  <div class="prose" style="margin-top:22px"><p>{{ t.cf_also }} <a href="mailto:{{ en.contact_email }}">{{ en.contact_email }}</a>.</p></div>
 </main>
 {% endblock %}
