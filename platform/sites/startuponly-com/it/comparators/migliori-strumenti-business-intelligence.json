@@ -1,0 +1,312 @@
+{
+ "category": "Strumenti di business intelligence e dashboard",
+ "category_lower": "strumenti di business intelligence",
+ "category_singular": "uno strumento di BI",
+ "nav_label": "Migliori strumenti di BI",
+ "card": "Power BI, Tableau, Looker, Metabase, Databox e altri: trasforma i dati in decisioni.",
+ "title": "I 10 migliori strumenti di business intelligence e dashboard nel 2026",
+ "meta": "Confronto BI 2026: Power BI, Tableau, Looker, Qlik Sense, Metabase, Domo, Sigma, ThoughtSpot, Zoho Analytics e Databox. Prezzi, punti di forza e limiti.",
+ "h1": "I migliori strumenti di business intelligence e dashboard nel 2026",
+ "lead": "Dal cruscotto KPI alla piattaforma analitica aziendale: confrontiamo dieci strumenti per visualizzare vendite, marketing e finanza con chiarezza.",
+ "intro": [
+  "Molte startup hanno i dati sparsi tra CRM, gestionale, e-commerce e fogli Excel. Uno strumento di business intelligence li collega e mostra in tempo reale come va l'azienda.",
+  "Abbiamo confrontato connettori, facilità d'uso per chi non è analista, qualità delle visualizzazioni, funzioni IA e costo quando aumentano utenti e volumi di dati."
+ ],
+ "picks": [
+  {
+   "slug": "power-bi",
+   "label": "Miglior scelta complessiva",
+   "why": "BI completa a basso costo per chi usa Microsoft 365."
+  },
+  {
+   "slug": "tableau",
+   "label": "Il migliore per le visualizzazioni",
+   "why": "Grafici interattivi di altissimo livello."
+  },
+  {
+   "slug": "metabase",
+   "label": "Il migliore open source",
+   "why": "Domande ai dati senza SQL e nessun costo di licenza."
+  }
+ ],
+ "brands": [
+  {
+   "slug": "power-bi",
+   "name": "Microsoft Power BI",
+   "url": "https://www.microsoft.com/power-platform/products/power-bi",
+   "price": "Da circa 14 $/utente/mese (Pro)",
+   "free": "Power BI Desktop gratuito",
+   "rating": 4.6,
+   "best_for": "Aziende che usano Microsoft 365",
+   "summary": "Power BI è lo strumento di BI più diffuso al mondo e si integra naturalmente con Excel, Teams e SharePoint, a un prezzo per utente molto basso.",
+   "pros": [
+    "Prezzo basso",
+    "Integrazione Microsoft",
+    "Modellazione potente"
+   ],
+   "cons": [
+    "DAX da imparare",
+    "Desktop solo Windows"
+   ],
+   "price_value": 14,
+   "shot": "power-bi-pro-microsoft-logiciel-de-data-visualisation",
+   "details": [
+    "Power Query pulisce dati da centinaia di fonti, DAX calcola indicatori complessi e Copilot crea pagine di report su richiesta. Microsoft Fabric estende la piattaforma a un ecosistema dati completo. DAX richiede apprendimento e l'app desktop funziona solo su Windows. Per una PMI italiana è spesso il passo naturale dopo Excel, con abbondante formazione disponibile anche in lingua. In sintesi: la scelta naturale per chi lavora con Microsoft."
+   ]
+  },
+  {
+   "slug": "tableau",
+   "name": "Tableau",
+   "url": "https://www.tableau.com",
+   "price": "Da circa 75 $/utente/mese (Creator)",
+   "free": "Prova gratuita",
+   "rating": 4.5,
+   "best_for": "Analisti esigenti sulle visualizzazioni",
+   "summary": "Tableau è sinonimo di visualizzazione dei dati: trascinando i campi si ottengono grafici interattivi ed espressivi da quasi qualsiasi fonte.",
+   "pros": [
+    "Visualizzazioni eccellenti",
+    "Grande community",
+    "Riepiloghi IA"
+   ],
+   "cons": [
+    "Costoso per creatore",
+    "Preparazione dati meno forte"
+   ],
+   "price_value": 75,
+   "shot": "tableau-explorer-logiciel-de-data-visualisation",
+   "details": [
+    "Tableau Pulse riassume gli indicatori con l'IA, la grande community condivide esempi su Tableau Public e le licenze distinguono chi crea da chi consulta. Le dashboard si integrano in siti e intranet, sul cloud o in locale. I costi salgono in fretta con molti creatori. Dal 2019 fa parte di Salesforce, con integrazioni sempre più strette con il CRM. In sintesi: il migliore per analisi visive di alto livello."
+   ]
+  },
+  {
+   "slug": "looker",
+   "name": "Looker (Google Cloud)",
+   "url": "https://cloud.google.com/looker",
+   "price": "Prezzo su richiesta; Looker Studio gratuito",
+   "free": "Looker Studio gratuito",
+   "rating": 4.3,
+   "best_for": "Aziende data-driven su Google Cloud",
+   "summary": "Looker si basa su un modello semantico centrale: gli indicatori si definiscono una volta e valgono ovunque, eliminando le discussioni sui numeri diversi.",
+   "pros": [
+    "Indicatori coerenti",
+    "Direttamente sul warehouse",
+    "Looker Studio gratuito"
+   ],
+   "cons": [
+    "Richiede sviluppatori",
+    "Prezzi non pubblici"
+   ],
+   "shot": "looker-studio-google-logiciel-de-data-visualisation",
+   "details": [
+    "Le query girano direttamente nel data warehouse, l'analisi integrata porta dashboard nei prodotti e Gemini risponde a domande in linguaggio naturale. Permessi per riga e versioni Git garantiscono controllo. Per report di marketing semplici basta spesso il gratuito Looker Studio; LookML richiede sviluppatori. I modelli condivisi riducono il lavoro di manutenzione dei report a lungo termine. In sintesi: ideale con un team dati e infrastruttura Google."
+   ]
+  },
+  {
+   "slug": "qlik-sense",
+   "name": "Qlik Sense",
+   "url": "https://www.qlik.com/us/products/qlik-sense",
+   "price": "Da circa 200 $/mese (Starter)",
+   "free": "Prova gratuita",
+   "rating": 4.3,
+   "best_for": "Aziende medie con dati complessi",
+   "summary": "Qlik Sense è diffuso da anni nell'industria e nel retail. Il motore associativo mostra a ogni selezione quali dati sono collegati e quali no.",
+   "pros": [
+    "Analisi associativa",
+    "Cloud o locale",
+    "Integrazione dati"
+   ],
+   "cons": [
+    "Formazione necessaria",
+    "Prezzi instabili"
+   ],
+   "shot": "qlik-sense-business-logiciel-de-data-visualisation",
+   "details": [
+    "Questa logica velocizza l'analisi esplorativa, l'IA suggerisce visualizzazioni e Qlik Talend aggiunge integrazione e qualità dei dati. Funziona in cloud o in locale, con app mobile e partner in Italia. Script e modelli richiedono formazione e il listino è cambiato più volte. Gli utenti finali esplorano i dati con un clic, senza scrivere formule. In sintesi: potente per analisi complesse nelle medie imprese."
+   ]
+  },
+  {
+   "slug": "metabase",
+   "name": "Metabase",
+   "url": "https://www.metabase.com",
+   "price": "Open source gratuito; Cloud da circa 85 $/mese",
+   "free": "Open source gratuito",
+   "rating": 4.5,
+   "best_for": "Team tecnici con database proprio",
+   "summary": "Metabase è una soluzione open source che permette a chiunque di interrogare il database senza scrivere SQL. In self-hosting non ha costi di licenza.",
+   "pros": [
+    "Gratuito open source",
+    "Domande senza SQL",
+    "Rapido da installare"
+   ],
+   "cons": [
+    "Self-hosting tecnico",
+    "Governance limitata"
+   ],
+   "price_value": 85,
+   "shot": "metabase-cloud-logiciel-de-data-visualisation",
+   "details": [
+    "Un editor grafico guida tra filtri e raggruppamenti, gli analisti possono usare SQL e il pacchetto include dashboard, avvisi e report programmati. Supporta PostgreSQL, MySQL, BigQuery, Snowflake e molte altre fonti; la versione cloud evita la gestione dei server. Per la governance di un grande gruppo mancano alcune funzioni. La community è molto attiva. In sintesi: imbattibile nel prezzo per team tecnici."
+   ]
+  },
+  {
+   "slug": "domo",
+   "name": "Domo",
+   "url": "https://www.domo.com",
+   "price": "Prezzo su richiesta (a crediti)",
+   "free": "Prova gratuita",
+   "rating": 4.2,
+   "best_for": "Aziende che vogliono integrazione e dashboard insieme",
+   "summary": "Domo riunisce integrazione, preparazione dei dati, dashboard e app su misura in una piattaforma cloud con oltre mille connettori.",
+   "pros": [
+    "Oltre mille connettori",
+    "Ottime dashboard mobili",
+    "App senza codice"
+   ],
+   "cons": [
+    "Costi poco prevedibili",
+    "Troppo per piccoli team"
+   ],
+   "details": [
+    "Magic ETL pulisce i dati senza codice, le dashboard mobili sono tra le migliori e App Studio crea applicazioni dati personalizzate. L'IA individua tendenze e anomalie e gli avvisi segnalano le soglie superate. Il modello a crediti rende difficile prevedere i costi. Le connessioni pronte con software di marketing, vendite e finanza riducono molto i tempi di integrazione. È una piattaforma pensata per aziende medio-grandi. In sintesi: completo per chi vuole più dei semplici report."
+   ]
+  },
+  {
+   "slug": "sigma-computing",
+   "name": "Sigma Computing",
+   "url": "https://www.sigmacomputing.com",
+   "price": "Prezzo su richiesta",
+   "free": "Prova gratuita",
+   "rating": 4.5,
+   "best_for": "Finanza e controllo di gestione sul data warehouse",
+   "summary": "Sigma porta il classico foglio di calcolo nel data warehouse in cloud: controller e analisti usano formule e tabelle pivot come in Excel, ma su miliardi di righe.",
+   "pros": [
+    "Uso simile a Excel",
+    "Tempo reale sul warehouse",
+    "Pianificazione integrata"
+   ],
+   "cons": [
+    "Richiede un warehouse",
+    "Prezzi non pubblici"
+   ],
+   "details": [
+    "I calcoli avvengono in tempo reale su Snowflake, Databricks o BigQuery, le tabelle di input permettono budget e scenari e l'IA genera analisi su richiesta. Commenti e cronologia delle versioni favoriscono la collaborazione. Senza un data warehouse non si può usare. In sintesi: il miglior ponte tra Excel e lo stack dati moderno."
+   ]
+  },
+  {
+   "slug": "thoughtspot",
+   "name": "ThoughtSpot",
+   "url": "https://www.thoughtspot.com",
+   "price": "Prezzo su richiesta",
+   "free": "Prova gratuita",
+   "rating": 4.3,
+   "best_for": "Aziende che vogliono analisi per tutti",
+   "summary": "ThoughtSpot funziona come un motore di ricerca per i dati aziendali: si scrive una domanda e compare subito il grafico. L'agente IA Spotter spiega anche perché i valori cambiano.",
+   "pros": [
+    "Ricerca in linguaggio naturale",
+    "Spiegazioni IA",
+    "Analisi integrata"
+   ],
+   "cons": [
+    "Dati da curare bene",
+    "Costoso per PMI"
+   ],
+   "details": [
+    "Le query girano su warehouse come Snowflake o BigQuery, i Liveboard raccolgono gli indicatori in modo interattivo e l'analisi si integra nelle applicazioni. Serve però un modello dati ben curato e per le PMI il costo è spesso elevato. Esiste anche una versione per sviluppatori. In sintesi: molto potente per aprire i dati a tutto il team."
+   ]
+  },
+  {
+   "slug": "zoho-analytics",
+   "name": "Zoho Analytics",
+   "url": "https://www.zoho.com/analytics/",
+   "price": "Da circa 24 $/mese",
+   "free": "Piano gratuito",
+   "rating": 4.3,
+   "best_for": "Piccole imprese con molte fonti di dati",
+   "summary": "Zoho Analytics è una piattaforma self-service economica per report e dashboard, con centinaia di connettori e l'assistente IA Zia.",
+   "pros": [
+    "Prezzi bassi",
+    "Molti connettori",
+    "Assistente IA"
+   ],
+   "cons": [
+    "Interfaccia carica",
+    "Limiti con molti dati"
+   ],
+   "price_value": 24,
+   "shot": "zoho-analytics-logiciel-de-data-visualisation",
+   "details": [
+    "I dati di CRM, contabilità, Shopify, piattaforme pubblicitarie e database si sincronizzano automaticamente, Zia risponde in linguaggio naturale e le dashboard si condividono o integrano. Il piano gratuito per due utenti consente di provare. Con grandi volumi l'interfaccia diventa un po' pesante. L'interfaccia è disponibile anche in italiano, e la versione on-premise è un'opzione per chi vuole tenere i dati in sede. Si collega in modo nativo agli altri prodotti Zoho. In sintesi: tanta analisi per un piccolo budget."
+   ]
+  },
+  {
+   "slug": "databox",
+   "name": "Databox",
+   "url": "https://databox.com",
+   "price": "Piano gratuito; piani a pagamento disponibili",
+   "free": "Piano gratuito",
+   "rating": 4.4,
+   "best_for": "PMI e agenzie senza analisti",
+   "summary": "Databox è la via più rapida per un cruscotto KPI chiaro: oltre cento connettori portano numeri da Google Analytics, HubSpot, Facebook Ads o Stripe.",
+   "pros": [
+    "Configurazione rapida",
+    "Oltre cento connettori",
+    "Obiettivi e benchmark"
+   ],
+   "cons": [
+    "Niente analisi profonde",
+    "Personalizzazione limitata"
+   ],
+   "details": [
+    "I modelli si configurano in pochi minuti, obiettivi e benchmark mostrano dove ti trovi e i report automatici arrivano al team via e-mail o Slack. Le agenzie gestiscono tutti i clienti da un unico account. Non è fatto per analisi approfondite o modelli complessi. Il piano gratuito basta per provare con poche fonti di dati. In sintesi: perfetto per chi vuole solo vedere i propri numeri."
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "h": "Facilità d'uso",
+   "p": "Tempo per creare la prima dashboard utile."
+  },
+  {
+   "h": "Connettori",
+   "p": "Collegamento a CRM, gestionali, database e fogli di calcolo."
+  },
+  {
+   "h": "Visualizzazione",
+   "p": "Qualità dei grafici, interattività e mobile."
+  },
+  {
+   "h": "Prezzo",
+   "p": "Costo per utente e per volume di dati."
+  }
+ ],
+ "choose": [
+  "Azienda su Microsoft 365: Power BI.",
+  "Analisti che vogliono grafici avanzati: Tableau.",
+  "Team tecnico con database proprio: Metabase.",
+  "Cruscotti KPI senza competenze di dati: Databox.",
+  "Dati in un data warehouse e cultura del foglio di calcolo: Sigma."
+ ],
+ "faq": [
+  {
+   "q": "Che differenza c'è tra BI e dashboard?",
+   "a": "Una dashboard mostra pochi indicatori scelti. La BI comprende anche preparazione, modellazione e analisi approfondita dei dati."
+  },
+  {
+   "q": "Serve saper programmare?",
+   "a": "Con Power BI, Zoho Analytics o Databox no. Per Looker o per installare Metabase servono competenze tecniche."
+  },
+  {
+   "q": "Quanto costa uno strumento di BI?",
+   "a": "Si va dal gratuito (Metabase open source, Power BI Desktop) a oltre 70 $ per utente al mese per le licenze da creatore."
+  },
+  {
+   "q": "I dati sono al sicuro?",
+   "a": "I fornitori principali offrono crittografia, permessi per riga e data center europei. Verifica dove sono ospitati i dati per il GDPR."
+  }
+ ],
+ "fr_page": "meilleur-logiciel-de-data-visualisation",
+ "updated": "2026-12-21",
+ "theme": "Marketing, siti e dati",
+ "published": "2026-12-21",
+ "key": "best-data-visualization-tools"
+}
